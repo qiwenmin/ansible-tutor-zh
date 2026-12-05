@@ -20,6 +20,8 @@
     /tmp/labX 必须满足 X == NN，避免学员照着 lab 跑时产物散落到别处。
   - 练习答案文件约定（v0.10.207 起）：讲义练习里提到"写 exercise.yml / 新文件"并说
     "见 lab/exercise-answer.yml"的单元，lab/ 下必须真的有这个文件。
+  - lab YAML 里出现 Tab 缩进（v0.10.209 起）：直接报行号。
+    （YAML 解析器也会报，但报错信息不含行号指向，这里补一条"可读版"。）
 """
 import glob
 import os
@@ -461,8 +463,19 @@ for f in sorted(glob.glob(os.path.join(root, "units/*/README.md"))):
         print(f"MISSING ANSWER FILE {rel}: 讲义答案指向 lab/exercise-answer.yml，但该文件不存在")
         ans_problems += 1
 print(f"exercise answer file check done, problems={ans_problems} scanned={ans_scanned}")
+
+# 17) lab YAML 的 Tab 缩进（v0.10.209 起）——给出可读的行号定位
+tab_problems = 0
+TAB = "\t"
+for f in sorted(glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=True)):
+    rel = os.path.relpath(f, root)
+    for i, line in enumerate(open(f, encoding="utf-8").read().splitlines(), 1):
+        if line.lstrip(" ").startswith(TAB):
+            print(f"TAB INDENT {rel}:{i}: YAML 缩进用了 Tab（只允许空格）")
+            tab_problems += 1
+print(f"tab indent check done, problems={tab_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
                or fence_problems or lang_problems or pit_problems
-               or count_problems or ans_problems) else 0)
+               or count_problems or ans_problems or tab_problems) else 0)

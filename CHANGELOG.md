@@ -10,6 +10,27 @@
 
 ---
 
+## v0.10.209
+
+### 第 17 项检查：lab YAML 的 Tab 缩进（可读版报错）
+
+unit-04 的常见坑第 1 条就是"缩进用了 Tab → YAML 直接报错"，
+但仓库里的校验工具此前**没有**覆盖它：YAML 解析器当然会报，
+可它给的信息是 `while scanning for the next token / found character '\t' that cannot start any token`，
+**不含文件名与行号**——学员照着报错找不到地方。
+
+两处都补上：
+
+- `validate_lab.py`：逐行检查 `units/**/*.yml`，报 `FAIL <file>:<行号>: 缩进用了 Tab`；
+- `check_links.py` 第 17 项：同样规则，输出 `TAB INDENT <file>:<行号>`，
+  让"零依赖跑 check_links"的学员也能拿到可读报错。
+
+注入验证：在 unit-13 的 `semantic.yml` 第 3 行塞一个 Tab 缩进，两个工具都报出了行号，随后恢复。
+
+**回归**：validate_lab（52 文件）+ check_links（十七项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.208
 
 ### cheatsheet 的干跑要点补全
