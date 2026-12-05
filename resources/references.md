@@ -12,7 +12,8 @@
   - Playbook 指南（本教程核心参照）：https://docs.ansible.com/ansible/latest/playbook_guide/index.html
   - Inventory 指南：https://docs.ansible.com/ansible/latest/inventory_guide/index.html
   - Vault 指南：https://docs.ansible.com/ansible/latest/vault_guide/index.html
-  - Command Line Tool 参考：https://docs.ansible.com/ansible/latest/command_line_tools_for_ansible.html
+  - 命令行工具参考：https://docs.ansible.com/ansible/latest/command_guide/command_line_tools.html
+  - 配置（ansible.cfg 生效顺序、常用默认值）：https://docs.ansible.com/ansible/latest/installation_guide/intro_configuration.html
 - **模块索引**（所有内置模块列表）：https://docs.ansible.com/ansible/latest/collections/index.html
   - 常用：`command` / `shell` / `copy` / `template` / `file` / `package` / `service` / `user` / `lineinfile` / `stat` / `uri` / `debug`
 - **ansible-doc 速查**：`ansible-doc <模块名>`，如 `ansible-doc copy`，离线可用。
