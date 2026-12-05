@@ -10,6 +10,17 @@
 
 ---
 
+## v0.10.86
+
+- unit-03 实际上没有 lab/ 目录（ad-hoc 就是"不写文件"），但 README 实践开头
+  却写 `cd units/unit-03-adhoc/lab`，且第 8 步的 inventory 相对路径也是按
+  lab/ 目录写的。修正：去掉 cd 指令（命令任意目录可跑），第 8 步路径
+  改为相对仓库根目录。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.85
 
 - unit-07 的 when 示例中用到 facts 与 register 结果的两行加注释指向 unit-06，
