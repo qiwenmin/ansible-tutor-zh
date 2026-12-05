@@ -16,6 +16,7 @@ Ansible 是一个 **纯 Python 客户端工具**（不像 Jenkins 需要服务�
 1. **控制节点（你现在的机器）**：安装 ansible-core，Playbook 从这里发起。
 2. **被管理节点（目标机器）**：**不需要安装任何 Ansible 软件**，只需要能 SSH 连上（Python 除外，现代 Linux 发行版自带）。
 3. **通信方式**：通过 SSH 把 Python 模块推送到目标机执行，然后收回结果——没有 agent、没有常驻进程。
+   （本教程用 `local` 连接方式跳过 SSH，原理相同，见下文。）
 
 > **给全栈工程师的类比**：Ansible 控制节点像 `kubectl`（一个二进制，管理远端集群）；
 > 被管理节点不需要 agent，像 Serverless——你只管声明要什么，执行细节被托管了。
@@ -23,6 +24,10 @@ Ansible 是一个 **纯 Python 客户端工具**（不像 Jenkins 需要服务�
 本教程的所有实践都在 **本机回环** 完成（`connection: local`），所以你现在这台机器既是控制节点也是被管理节点。以后学完概念，同样的 Playbook 指向真实服务器即可。
 
 ## 2. 实践：安装
+
+> **路径约定**：本教程所有命令中的相对路径（如 `cd lab`、`-i inventory.yml`）
+> 都相对于**当前单元的 lab/ 目录**（unit-00 除外，它的脚本直接在 lab/ 下）。
+> 每个单元实践小节的开头会给出进入命令。
 
 推荐用 pipx（隔离环境，全栈工程师熟悉的方式）：
 
@@ -47,10 +52,11 @@ ansible --version
 # 应看到: ansible [core 2.x.x] ... python version = 3.x ...
 ```
 
-运行本目录下的环境检查脚本：
+运行本单元下的环境检查脚本：
 
 ```bash
-bash lab/check_env.sh
+cd units/unit-00-setup/lab
+bash check_env.sh
 ```
 
 ## 3. 实践：10 秒体验
@@ -77,6 +83,7 @@ ansible localhost -m command -a "uptime" -c local
 | `ansible: command not found` | 检查 pipx 的 bin 目录是否在 PATH：`pipx ensurepath` |
 | 公司网络装不上 | 配置 pip 镜像源，或从内网 PyPI 安装 |
 | 提示缺少 `sshpass` 等 | 本教程用 local connection，不需要；真用 SSH 时再装 |
+| 中国大陆网络下载慢 | pip 配置国内镜像（如清华、阿里云），见单位内参考链接 |
 
 ## 5. 自测
 
