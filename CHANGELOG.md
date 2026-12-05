@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.80
+
+- cheatsheet 新增 "Role 目录约定" 小节（unit-11 核心内容的一页纸版本），
+  handler 链条补充 "task 被 when 跳过 → 不登记 → 不执行" 一行。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.79
 
 - cheatsheet 新增 "facts 常用字段" 小节（unit-06 的四个高频字段 +
