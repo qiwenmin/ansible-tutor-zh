@@ -78,6 +78,9 @@ ansible-playbook site.yml --start-at-task="渲染应用配置"
 # 逐任务确认执行（探索陌生 playbook 神器）
 ansible-playbook site.yml --step
 
+# 只列出会跑哪些任务（不执行，看结构用）
+ansible-playbook site.yml --list-tasks
+
 # 只跑带某 tag 的任务（tag 写在 task/role 上，可多个）
 ansible-playbook site.yml --tags config
 ansible-playbook site.yml --skip-tags debug
