@@ -1,62 +1,17 @@
 # 迭代记录（CHANGELOG）
 
-> 每次对教程的评估、优化、迭代都记录在这里，格式：日期 / 版本 / 评估发现 / 改动 / 理由。
+> 每次对教程的评估、优化、迭代都记录在这里。**版本倒序排列（最新在上）**。
+> 格式：版本 / 评估发现 / 决策与改动 / 理由。
 
 ---
 
-## v0.1.0（初版）
+## v0.10.6（CHANGELOG 排序统一）
 
-**评估基准（依据官方文档核对）**：
-- 核对了 docs.ansible.com 官方文档结构（getting_started / playbook_guide / inventory_guide / vault_guide），确认当前 stable 文档中 playbook 相关章节的实际文件命名与内容组织（如 `playbooks_reuse_roles.rst`、`playbooks_variables.rst`），教程结构与之对齐但按"碎片化学习"重组。
-- 官方 getting_started 推荐用 lab 环境安装；本教程受众为全栈工程师，多数人有 Python 环境，采用 pipx/venv 安装路径，更贴近其技术栈。
+**评估发现**：CHANGELOG 中 v0.1.0~v0.3.0 为正序、其余为倒序，
+阅读体验不一致；头部缺少排序约定说明。
 
-**决策**：
-1. 采用"每单元独立目录 + lab 可运行文件"的结构，满足碎片化与知识实践结合的要求。
-2. 实践环境默认 localhost/本地容器，避免学员依赖远程机器；远程场景用 local connection 模拟并明确标注。
-3. 单元顺序按"能用 → 好用 → 工程化"三层递进，对齐官方 playbook_guide 的主题顺序但打散为更小的块。
-4. 建立 CHANGELOG 机制，每轮迭代先评估再改动。
-
-**本轮产出**：
-- README.md（总览、路线图）
-- CHANGELOG.md（本文件）
-- resources/references.md（参考资料）
-- units/unit-00 ~ unit-04（阶段一：入门）
-
----
-
-## v0.2.0
-
-**评估发现**：
-1. 单元讲义初稿偏"翻译官方文档"，缺少全栈工程师视角的类比（如把 playbook 类比 docker-compose/声明式配置），学习迁移效率低。
-2. unit-03 原计划直接讲 remote 场景，但学员没有远程机器时无法实践——需要改为 localhost 可完成。
-3. 缺少"练习答案"，碎片化学习时无导师，自学者卡住会流失。
-
-**决策**：
-1. 每个单元增加"给全栈工程师的类比"小节（playbook ≈ 声明式 docker-compose.yml，inventory ≈ service registry，handlers ≈ 事件监听器）。
-2. 所有 lab 改为无远程依赖：localhost + `connection: local`，unit-02 用 inventory 的 localhost 别名演示"远程心智模型"。
-3. 每个单元末尾附"练习"和"参考答案"。
-
-**本轮产出**：
-- units/unit-05 ~ unit-09（阶段二：核心）
-- 补齐 unit-00 的安装脚本 `check_env.sh`
-
----
-
-## v0.3.0
-
-**评估发现**：
-1. 阶段二完成后缺少"工程化"内容，全栈工程师最关心的密钥管理、项目结构、CI 集成没有覆盖。
-2. unit-11（roles）信息量最大，25 分钟可能不够——需要拆出"最小 role 结构"作为核心，其余作为延伸阅读。
-3. 缺少最终综合实战，碎片化单元没有"合起来"的项目会显得散。
-
-**决策**：
-1. 新增阶段三：unit-10 模板、unit-11 roles、unit-12 vault、unit-13 幂等与错误处理、unit-14 综合实战。
-2. unit-11 只教最小目录结构（tasks/defaults/templates/handlers/vars），meta、依赖嵌套等放入"延伸阅读"。
-3. unit-14 综合实战整合前 13 个单元的技能：inventory + roles + 模板 + handlers + 幂等重跑验证。
-4. unit-13 增加 `--check --diff`、`--start-at-task`、`--step` 调试三件套（官方 troubleshooting 章节推荐用法）。
-
-**本轮产出**：
-- units/unit-10 ~ unit-14（阶段三：工程化）
+**决策**：全部条目统一为倒序（最新在上）；头部注明排序约定；
+早期三个条目标题补充主题后缀，与其他条目风格一致。
 
 ---
 
@@ -292,3 +247,59 @@
 **本轮产出**：
 - 全部单元语法校验脚本 `tools/validate_lab.py`
 - 修订 unit-05/06 内容边界
+
+---
+
+## v0.1.0（初版：骨架 + 阶段一入门单元）
+
+**评估基准（依据官方文档核对）**：
+- 核对了 docs.ansible.com 官方文档结构（getting_started / playbook_guide / inventory_guide / vault_guide），确认当前 stable 文档中 playbook 相关章节的实际文件命名与内容组织（如 `playbooks_reuse_roles.rst`、`playbooks_variables.rst`），教程结构与之对齐但按"碎片化学习"重组。
+- 官方 getting_started 推荐用 lab 环境安装；本教程受众为全栈工程师，多数人有 Python 环境，采用 pipx/venv 安装路径，更贴近其技术栈。
+
+**决策**：
+1. 采用"每单元独立目录 + lab 可运行文件"的结构，满足碎片化与知识实践结合的要求。
+2. 实践环境默认 localhost/本地容器，避免学员依赖远程机器；远程场景用 local connection 模拟并明确标注。
+3. 单元顺序按"能用 → 好用 → 工程化"三层递进，对齐官方 playbook_guide 的主题顺序但打散为更小的块。
+4. 建立 CHANGELOG 机制，每轮迭代先评估再改动。
+
+**本轮产出**：
+- README.md（总览、路线图）
+- CHANGELOG.md（本文件）
+- resources/references.md（参考资料）
+- units/unit-00 ~ unit-04（阶段一：入门）
+
+---
+
+## v0.2.0（阶段二核心单元 + 全栈视角类比）
+
+**评估发现**：
+1. 单元讲义初稿偏"翻译官方文档"，缺少全栈工程师视角的类比（如把 playbook 类比 docker-compose/声明式配置），学习迁移效率低。
+2. unit-03 原计划直接讲 remote 场景，但学员没有远程机器时无法实践——需要改为 localhost 可完成。
+3. 缺少"练习答案"，碎片化学习时无导师，自学者卡住会流失。
+
+**决策**：
+1. 每个单元增加"给全栈工程师的类比"小节（playbook ≈ 声明式 docker-compose.yml，inventory ≈ service registry，handlers ≈ 事件监听器）。
+2. 所有 lab 改为无远程依赖：localhost + `connection: local`，unit-02 用 inventory 的 localhost 别名演示"远程心智模型"。
+3. 每个单元末尾附"练习"和"参考答案"。
+
+**本轮产出**：
+- units/unit-05 ~ unit-09（阶段二：核心）
+- 补齐 unit-00 的安装脚本 `check_env.sh`
+
+---
+
+## v0.3.0（阶段三工程化单元）
+
+**评估发现**：
+1. 阶段二完成后缺少"工程化"内容，全栈工程师最关心的密钥管理、项目结构、CI 集成没有覆盖。
+2. unit-11（roles）信息量最大，25 分钟可能不够——需要拆出"最小 role 结构"作为核心，其余作为延伸阅读。
+3. 缺少最终综合实战，碎片化单元没有"合起来"的项目会显得散。
+
+**决策**：
+1. 新增阶段三：unit-10 模板、unit-11 roles、unit-12 vault、unit-13 幂等与错误处理、unit-14 综合实战。
+2. unit-11 只教最小目录结构（tasks/defaults/templates/handlers/vars），meta、依赖嵌套等放入"延伸阅读"。
+3. unit-14 综合实战整合前 13 个单元的技能：inventory + roles + 模板 + handlers + 幂等重跑验证。
+4. unit-13 增加 `--check --diff`、`--start-at-task`、`--step` 调试三件套（官方 troubleshooting 章节推荐用法）。
+
+**本轮产出**：
+- units/unit-10 ~ unit-14（阶段三：工程化）
