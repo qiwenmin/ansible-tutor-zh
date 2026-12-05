@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.103
+
+- troubleshooting 第 4 类的 `is defined` 交叉引用补全（unit-05 引用语法首次引入、
+  unit-07 条件判断展开，原文只指向 unit-07）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.102
 
 - unit-03 实践第 8 步明确"在仓库根目录执行"（v0.10.86 去掉 cd 指令后，
