@@ -64,6 +64,7 @@ ansible-playbook -i inventory.yml use-vault.yml --vault-password-file vault_pass
 
 # 4. 故意不传密码文件，观察报错形态（CI 里配错密码的典型症状）
 ansible-playbook -i inventory.yml use-vault.yml 2>&1 | head -5
+# 若你的环境配置了免交互 vault 密码源，此步可能不报错，跳过即可
 
 # 5. 验证密文：cat secrets.yml 看到的是乱码块
 head -3 secrets.yml
@@ -71,6 +72,8 @@ head -3 secrets.yml
 
 > `vault_pass` 文件在本 lab 里是**练习用假密码**，内容 `lab-only-not-real`。
 > 真实项目里这个文件绝不进 git（写进 `.gitignore`），CI 里由 secret 管理器注入。
+> 本仓库的 `.gitignore` 已排除 `vault_pass` 类文件；若你执行了实践 1，
+> 生成的 `secrets.yml`（密文）可以提交，但练习结束后建议删除，保持仓库干净。
 
 ## 3. 常见坑
 

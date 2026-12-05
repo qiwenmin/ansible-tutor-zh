@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .env
 .pi/
+
+# vault 练习产物（学员本地生成，不入库）
+units/unit-12-vault/lab/secrets.yml
