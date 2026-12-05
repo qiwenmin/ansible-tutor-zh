@@ -94,7 +94,10 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
    diff 两次结果，确认条件段行为正确。
 2. 改造练习：给模板新增 `[cache]` 段，host 来自变量 `cache_host`（默认 `localhost`），
    仅当 `env_name == "production"` 时输出；同步在 playbook 的 vars 里加默认值。
-3. 思考题：什么情况下你会选择 `copy + content` 而不是 `template`？（提示：看 unit-09 的 lab 为什么用 copy。）
+3. 思考题：什么情况下你会选择 `copy + content` 而不是 `template`？
+   （提示：看 unit-09 的 lab——它的 `copy` 内容里也嵌了变量 `{{ config_version }}`，
+   但整份配置只有那一行会变、也没有任何循环/条件，用 `copy` 反而更直白；
+   一旦变化点多于一个或需要分支，就该换 `template`。）
 
 <details>
 <summary>参考答案</summary>
