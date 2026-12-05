@@ -93,7 +93,11 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
 <details>
 <summary>参考答案</summary>
 
-1. 第 1 次：copy 创建文件 changed=1，handler 执行（RECAP changed=2）。第 2 次：copy 无变化 ok，changed=0，handler 不执行。第 3 次：内容变了 changed=1，handler 执行。——handler 完全跟随"被通知 task 是否 changed"。
+1. 第 1 次：file 建目录 changed=1 + copy 创建文件 changed=1，handler 执行
+   （handler 里的 debug 也算 changed，RECAP changed=3）。
+   第 2 次：目录和文件都无变化，changed=0，handler 不执行。
+   第 3 次（-e config_version=2）：copy 内容变了 changed=1，handler 执行（changed=2）。
+   ——handler 完全跟随"被 notify 的 task 是否 changed"。
 2. 在 handlers 段加同名匹配项即可；notify 可以多处出现，handler 按名字匹配。
 3. 一次（去重）。两个同名 handler：官方行为是同名 handler 只保留一个（后定义的会覆盖先定义的），这是个容易踩的坑——handler 名字要有全局区分度。排查“handler 没跑”时，先用 `-v` 确认名字匹配与重复情况。
 
