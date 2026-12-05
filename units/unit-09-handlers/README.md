@@ -44,7 +44,18 @@ handlers:
 
 - 多个 handler 按 **handlers 段中定义的顺序** 执行（不是 notify 的顺序）。
 - handler 里也可以 notify 别的 handler（链式，少用，易绕晕）。
-- `meta: flush_handlers` 可以在 play 中间强制提前触发（需要"改完配置立刻重启再做下一步"时用）。
+- `meta: flush_handlers` 可以在 play 中间强制提前触发（需要"改完配置立刻重启再做下一步"时用）：
+
+```yaml
+  tasks:
+    - name: 下发配置
+      ansible.builtin.template: ...
+      notify: reload nginx
+    - name: 立刻触发 handler（不等到 play 末尾）
+      ansible.builtin.meta: flush_handlers
+    - name: 后续任务（此时服务已 reload）
+      ansible.builtin.debug: ...
+```
 
 ## 2. 实践
 
