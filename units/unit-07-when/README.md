@@ -97,7 +97,12 @@ ansible-playbook -i inventory.yml when-block.yml
 ## 4. 练习
 
 1. 运行 `when-basic.yml` 两次（默认 / `-e env_name=production`），确认 skipped 数量变化。
-2. 写 `exercise.yml`：仅当 `/tmp/lab7-marker` 存在时才打印其内容（提示：`stat` + `register` + `when: marker.stat.exists`；读文件内容用 `slurp` 模块，unit-07 答案里有示例）。先手动 `touch /tmp/lab7-marker` 并写入一点内容验证存在分支，删掉再验证跳过分支。
+2. 写 `exercise.yml`：仅当 `/tmp/lab7-marker` 存在时才打印其内容。
+   做法：`stat` + `register` + `when: marker.stat.exists`；读文件内容用 `slurp` 模块
+   （它把内容 base64 读回，打印前要 `| b64decode`）。
+   **验证要覆盖两个分支**：先 `touch /tmp/lab7-marker` 并写入一点内容，跑一次看"存在分支"；
+   再 `rm` 掉它跑一次，看后面的任务是否 `skipped`、"不存在分支"的提示是否打印。
+   只验证其中一个分支等于没验证——`when` 的 bug 恰恰藏在"假"的那一侧。
 3. 思考题：`when` 判断为假的任务在 RECAP 里计入哪个计数？这对"巡检类 Playbook 的健康判断"有什么意义？
 
 <details>
