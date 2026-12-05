@@ -21,7 +21,7 @@
   RECAP 数字一直涨，系统毫无变化。这是"changed 撒谎"最典型的例子；
 - 不带 `-p` 的 `mkdir` 第二次直接 `failed`，是另一种失真。
 
-v0.10.220  further 交代了 `idempotent.yml` 四个任务各自的 changed 归属
+v0.10.220 进一步交代了 `idempotent.yml` 四个任务各自的 changed 归属
 （file/copy 算变更，`changed_when: false` 的检查与 debug 都不算），
 让学员第一次跑完就能把 RECAP 的 `ok=` / `changed=` 数字和任务列表对上。
 
