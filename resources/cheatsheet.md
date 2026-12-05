@@ -141,11 +141,13 @@ ansible-playbook -i inventory.yml site.yml --check --diff   # 只报告将发生
 ```
 
 要点：
-- `--check` 不产生副作用，但 `command`/`shell` 类任务在干跑下的行为有限，
-  不能当作"绝对安全"；
-- handler 在干跑模式下**不会真正执行**，所以 `--check` 看不出"配置变了会不会重启"；
+- `command`/`shell` 任务在干跑下**不执行**——依赖它 `register` 输出的后续任务会拿到空结果；
+- handler 在干跑模式下**不会执行**，所以 `--check` 看不出"配置变了会不会重启"；
+- 带 `validate` 的任务不做校验（校验要真的写文件才能跑）；
 - 与 `--diff` 同用才能看到配置差异的具体内容；
-- 若任务带 `no_log`，`--diff` 对它无效（unit-12 常见坑）。
+- 若任务带 `no_log`，`--diff` 对它无效（unit-12 常见坑）；
+- 结论：`--check --diff` 审查的是**意图**，不能替代真跑一次。
+  详见 [troubleshooting 第 13 类](troubleshooting.md)。
 
 ## 调试工具箱
 
