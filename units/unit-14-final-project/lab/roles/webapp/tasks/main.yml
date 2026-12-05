@@ -1,5 +1,8 @@
 ---
 # role 入口：按主题拆分任务文件（真实项目的标准做法）
+#
+# 注意：include_tasks 是**运行时**展开，tags 会向下传递给被包含的任务；
+# 若需要**解析期**展开（便于静态分析），用 import_tasks。初学用 include_tasks 即可。
 - name: 目录结构
   ansible.builtin.include_tasks: dirs.yml
   tags: [webapp, dirs]
