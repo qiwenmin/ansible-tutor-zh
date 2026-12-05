@@ -13,6 +13,8 @@
   - 顶层 README 路线图的单元数、时长与单元 README 的"预计时长"一致（v0.10.150 起）
   - 各 README 练习/自测小节的题目编号必须 1..n 连续（v0.10.159 起）
   - playbook 的 hosts 必须能在本教程的清单里解析到（v0.10.166 起）
+  - lab 产物目录命名约定（v0.10.169 起）：units/unit-NN-*/lab/** 里出现的
+    /tmp/labX 必须满足 X == NN，避免学员照着 lab 跑时产物散落到别处。
 """
 import glob
 import os
@@ -236,5 +238,30 @@ for f in sorted(glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=
                 play_problems += 1
 print(f"playbook host check done, problems={play_problems}")
 
+# 9) lab 产物目录命名约定（v0.10.169 起）
+#    教程承诺"产物统一写在 /tmp/lab* 下"，但没规定编号规则；
+#    约定 /tmp/lab<NN> 与单元号一致，既好清理又好排查。
+path_problems = 0
+for f in sorted(glob.glob(os.path.join(root, "units", "unit-*", "lab", "**", "*"),
+                          recursive=True)):
+    if not os.path.isfile(f):
+        continue
+    if not f.endswith((".yml", ".yaml", ".j2", ".sh")):
+        continue
+    rel = os.path.relpath(f, root)
+    # 从路径里取 unit-NN 的 NN（lab 下可能有 roles/<name>/tasks 等更深的层级）
+    mm = re.search(r"unit-(\d+)", rel)
+    if not mm:
+        continue
+    num = mm.group(1)
+    text = open(f, encoding="utf-8", errors="ignore").read()
+    for m in sorted(set(re.findall(r"/tmp/lab(\d+)", text))):
+        if m.lstrip("0") != num.lstrip("0"):   # lab4 与 lab04 视为同一个
+            print(f"LAB PATH MISMATCH {rel}: 用了 /tmp/lab{m}，但本单元编号是 {num}"
+                  f"（约定：lab 产物目录编号应与单元号一致）")
+            path_problems += 1
+print(f"lab path convention check done, problems={path_problems}")
+
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
-               or meta_problems or num_problems or play_problems) else 0)
+               or meta_problems or num_problems or play_problems
+               or path_problems) else 0)

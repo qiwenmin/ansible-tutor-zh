@@ -57,7 +57,9 @@ ansible-tutor/
 
 本教程全部实践都在 **本地回环** 上完成（清单里 `ansible_connection: local`，
 主机别名 mybox 就是本机），不需要云主机、不需要 SSH、不需要 root。
-产物统一写在 `/tmp/lab*` 下，随时可清理。迁移到真实服务器的步骤见
+产物统一写在 `/tmp/lab<NN>` 下（**NN = 单元号**，如 unit-08 的 lab 写 `/tmp/lab8`），
+这样既能一眼看出是哪个单元的产物，清理也简单：`rm -rf /tmp/lab*`。
+迁移到真实服务器的步骤见
 [troubleshooting 第 12 类](resources/troubleshooting.md)。
 
 ## 仓库自带的质量工具
