@@ -20,5 +20,8 @@
     - name: 显示结果
       ansible.builtin.command: cat /tmp/lab10/app.conf
       register: conf
-    - ansible.builtin.debug:
+      changed_when: false      # 只读命令，不污染 changed 统计（unit-13 会展开）
+
+    - name: 打印渲染结果
+      ansible.builtin.debug:
         msg: "{{ conf.stdout_lines }}"
