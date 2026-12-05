@@ -5,7 +5,7 @@
 > **与 Unit 06 的分工**：本单元讲**你显式定义的变量**（inventory、vars 文件、命令行…）；Unit 06 讲 **Ansible 自动采集的 facts**。两者都叫"变量"，但来源不同。
 > **学习目标**：
 > 1. 掌握变量定义与引用语法 `{{ }}`
-> 2. 理解变量来源的优先级（至少记住最常撞车的几个）
+> 2. 背下"最常撞车三组"优先级，并会用一条命令验证它
 > 3. 会用 `group_vars` / `host_vars` 做环境化配置
 > 4. 会用 `-e` 在命令行临时覆盖
 
@@ -13,21 +13,26 @@
 
 ## 1. 知识：变量从哪来（优先级）
 
-同一变量可能在多处定义，**高优先级覆盖低优先级**。下表是官方优先级的“日常够用版”
-（官方共 20+ 级，完整表见官方文档 playbook_guide/playbooks_variables）。
-**同一列内数字越小优先级越高；不同列之间按“变量定义在哪一层”整体比较：**
+同一变量可能在多处定义，**高优先级覆盖低优先级**。官方有 20+ 级，完整表见
+官方文档 `playbook_guide/playbooks_variables`；日常只需要记住**三组最常撞车的比较**
+（本仓库各处、cheatsheet、unit-11 用的都是这三组的口径，保持一致）：
 
-| 层 | 来源（优先级低 → 高） |
-|----|----------------------|
-| inventory 层 | 主机行内变量 < `group_vars/all` < `group_vars/<组>` < `host_vars/<主机>` |
-| play/role 层 | role defaults < inventory 各层 < play vars < role vars < task vars |
-| 执行层 | playbooks 中 `vars_files` < role 参数（roles: 段传入的 vars） < task 参数 |
-| 命令行 | `--extra-vars (-e)` 最高，覆盖一切 |
+| # | 比较（左 > 右） | 什么时候会用到 |
+|---|----------------|---------------|
+| 1 | `-e`（extra-vars） > `host_vars` / `group_vars` | CI 里临时改环境而不改仓库 |
+| 2 | `task vars` > `play vars` | 同一段 task 想在两个 play 里用不同的值 |
+| 3 | `role vars` > `group_vars` / `host_vars` | role 作者硬性钉死某个值（**慎用**，见 unit-11） |
 
-> **核心直觉：越靠近“本次执行的意图”（-e、task），优先级越高；
-> 而 role defaults 设计为“可被任何环境配置覆盖的默认值”。**
-> 日常最常撞车的三组：`-e` > `host_vars/group_vars` > `role defaults`；
-> `task vars` > `play vars`；`role vars` > `group_vars`。记住这三组就够应对 95% 场景。
+> **核心直觉**：越靠近"本次执行的意图"（`-e`、task 参数）优先级越高；
+> 而 role 的 `defaults/main.yml` 是**最低**的一档——它是"作者给使用方的契约"，
+> 设计上就是等着被 inventory / group_vars 覆盖的。
+
+**两条容易记错的边界**：
+
+- `group_vars/all.yml` 与 `group_vars/<组>.yml` 都算 inventory 层；同名时 `all` 最低、
+  具体组更高。
+- `host_vars` 与 `group_vars` 都定义同一个变量时，**主机层赢**（离主机更近）。
+  但这会让后人分不清生效来源，团队里建议**一个变量只在一处定义**。
 
 ### 引用语法
 
@@ -91,23 +96,28 @@ ansible-inventory -i inventory.yml --host mybox | head -30
 2. **group_vars 文件名拼错**（如目录名和组名不一致）→ 静默不加载。用 `--host` 查看最终变量确认。
 3. **在 YAML 里写 `{{ }}` 时值以 `{` 开头** → 整个值要加引号，否则 YAML 解析歧义。
 4. **变量作用域错觉**：`vars:` 定义在 play 里，role 内部也能用；但定义在 task 里只有该 task 可见。
-5. **`host_vars/` 与 `group_vars/` 同名**：主机变量会赢（离主机更近）；
-   但两处都定义同一个变量时很容易让后人误判生效来源，团队里建议“一个变量只在一处定义”。
+5. **`host_vars/` 与 `group_vars/` 同名** → 主机层赢（离主机更近）；但两处都定义同一个变量时
+   很容易让后人误判生效来源，团队里建议"一个变量只在一处定义"（第 1 节末尾也提过）。
 
 ## 4. 练习
 
 1. 运行 `vars-groups.yml`，输出里的 `env_name` 来自哪里？把它临时改成 `staging` 再跑（用 -e），验证优先级结论。
+   **进阶验证（推荐做）**：跑 `ansible-inventory -i inventory.yml --host mybox`，看 `env_name` 是否出现在里面；
+   再加 `-e "env_name=staging"` 跑 playbook，看输出是否变。**两个工具各能"看到"哪一层变量**，
+   是本练习真正想让你建立的直觉（见下方提示框）。
 2. 创建 `exercise.yml`：定义一个变量 `deploy_dir`，让 `file` 模块创建 `{{ deploy_dir }}` 目录；然后用 `-e` 覆盖成 `/tmp/lab5-override`，验证目录建在了覆盖后的位置。
-3. 思考题：CI 里想临时把“部署环境”从 staging 改成 canary，但不改代码仓库，最佳做法是什么？
+3. 思考题：CI 里想临时把"部署环境"从 staging 改成 canary，但不改代码仓库，最佳做法是什么？
 
 > 验证优先级的小技巧：`ansible-inventory -i inventory.yml --host mybox` 看到的是
 > **清单层**的变量（inventory + group_vars/host_vars），**不包含** playbook 里的 `vars:`。
 > 想看 play/task 层定义的值，得在 playbook 里用 `debug` 把它打印出来（本 lab 就是这么做的）。
+> 所以：`--host` 能看到 → 说明它在清单层；`--host` 看不到但 playbook 输出里有 → 它在 play/task 层。
 
 <details>
 <summary>参考答案</summary>
 
 1. `env_name` 来自 `group_vars/workstations.yml`（目录约定自动加载）。`-e "env_name=staging"` 后输出变为 staging——命令行 extra-vars 优先级高于 group_vars。
+   注意 `--host` 的输出里 `env_name` 是 `development`（清单层原值），而 playbook 输出里是 `staging`（`-e` 覆盖后）——这正好说明两个命令看的是不同的层。
 2. 见 `lab/exercise-answer.yml`。运行 `ansible-playbook -i inventory.yml exercise.yml` 建出 `/tmp/lab5`；再 `-e "deploy_dir=/tmp/lab5-override"` 建出覆盖路径。
 3. 用 `-e`（extra-vars）传入：`ansible-playbook -i inv.yml deploy.yml -e "env_name=canary"`。这正是 extra-vars 设计出来最高频的用途：代码不动、清单不动，执行时注入。
 
