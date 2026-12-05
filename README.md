@@ -42,7 +42,7 @@ ansible-tutor/
 │   └── cheatsheet.md    # 30 秒速记卡（复习用）
 └── tools/
     ├── validate_lab.py  # lab YAML 语法校验
-    └── check_links.py   # 九项一致性检查（见下方表格）
+    └── check_links.py   # 十四项一致性检查（见下方表格）
 ```
 
 ## 学习路线建议
