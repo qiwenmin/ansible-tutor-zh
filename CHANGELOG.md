@@ -5,6 +5,15 @@
 
 ---
 
+## v0.10.42 ~ v0.10.43
+
+- v0.10.42：unit-08 练习答案用到的 `basename` 过滤器在 unit-10 过滤器速查处加交叉说明。
+- v0.10.43：unit-09 的 `meta: flush_handlers` 从一句话描述补充为带代码示例的完整用法。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.39 ~ v0.10.40
 
 - v0.10.39：补齐 unit-04 缺失的 `lab/exercise-answer.yml`（其他单元都有，
