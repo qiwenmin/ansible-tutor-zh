@@ -83,9 +83,12 @@ ansible-playbook -i inventory.yml site.yml
 ansible-playbook -i inventory.yml site.yml -e "app_port=9999"
 cat /tmp/lab11/app.conf | head -5
 
-# 4. 只跑 role 中标记了 tag 的任务（tags 见 unit-13 延伸）
+# 4. 只跑 role 中标记了 tag 的任务（tags 写法见 unit-13）
 ansible-playbook -i inventory.yml site.yml --tags config
 ```
+
+> 注意：lab 里 `handlers/main.yml` 已经存在（模板变化时打印 reload 信息），
+> 所以练习 2 不是“从零创建”，而是“读懂并验证它”——见下方练习说明。
 
 逐文件阅读 `roles/webserver/` 下每个文件，对照上面的结构表理解"约定"。
 
@@ -123,14 +126,22 @@ dependencies:
 ## 4. 练习
 
 1. 运行 `site.yml` 三次：默认、`-e app_port=9999`、改 `group_vars/workstations.yml` 里的 `app_port` 后运行。比较三次 `/tmp/lab11/app.conf` 的端口，排出变量来源优先级。
-2. 给 `webserver` role 增加一个 `handlers/main.yml`：当模板变化时打印"reloading"。在 template task 上加 notify。
+2. lab 已提供 `handlers/main.yml` 并在 template task 上挂了 `notify`。
+   你的任务：① 连跑两次 `site.yml`，观察第二次 handler 不触发；
+   ② 用 `-e "app_port=7777"` 触发一次变化，确认 handler 执行；
+   ③ 然后自己给 role 新增一个 handler（如 `warn-port`，当端口不是 8080 时打印警告的 debug），
+   挂在模板任务上验证——把 unit-09 的知识在 role 环境里用活。
 3. 思考题：什么信号表明"该把一段 tasks 抽成 role 了"？（至少说出两个。）
 
 <details>
 <summary>参考答案</summary>
 
-1. 默认 → defaults 的值；`-e` → 最高优先级；group_vars → 高于 defaults 低于 -e。端口三种情况分别为 8080 / 9999 / group_vars 值。
-2. handlers 段定义后，template task 加 `notify: reload app`（名字精确匹配）。第二次运行内容不变时 handler 不触发（unit-09 的知识在 role 里同样成立）。
+1. 默认 → defaults 的值（但注意：group_vars/workstations.yml 已把 app_port 设为 8080，
+   它优先级高于 defaults，所以默认运行也是 8080——想看到 defaults 生效，
+   需临时注释掉 group_vars 里的 app_port）；`-e` → 最高优先级 9999；
+   group_vars → 高于 defaults 低于 -e。
+2. ① 第二次全部 ok、无 RUNNING HANDLER 段；② 模板内容变了 → changed → handler 执行；
+   ③ 新 handler 名字与 notify 逐字符一致即可触发。
 3. 信号包括：① 第二个 playbook 开始复制粘贴这段 tasks；② tasks 超过 ~100 行、需要分主题阅读；③ 这段逻辑需要带自己的变量契约/模板/文件；④ 想发布给其他团队/项目用（此时进一步考虑打包成 Galaxy collection）。
 
 </details>
