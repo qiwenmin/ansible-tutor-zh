@@ -42,8 +42,8 @@
 ## 4. Ansible 不擅长什么（诚实清单）
 
 - **复杂应用编排**（服务间依赖、健康检查、回滚）—— 那是 Kubernetes / Helm 的领域；Ansible 管到"把机器准备好、把应用放上去"为止。
-- **秒级弹性伸缩** —— 它是拉模式推送工具，不是调度器。
-- **Windows 之外的非SSH场景** very少 —— 网络设备有专门 collection，但生态远小于 Linux。
+- **秒级弹性伸缩** —— 它是推送式（push-based）工具，不是调度器。
+- **非 SSH 场景覆盖少** —— Windows 有 winrm 支持但体验一般；网络设备有专门 collection，但生态远小于 Linux。
 - **高频变更的核心业务逻辑** —— 运维工具不该卷进业务代码仓库的每日发布。
 
 **经验法则**：机器/系统层、部署 glue 层、批量的例行运维（证书、备份、补丁、账号）用 Ansible；应用运行时交给容器平台。
@@ -52,7 +52,7 @@
 
 全栈团队最常见的两种用法：
 
-1. **环境供给**：CI 里 `ansible-playbook -i staging inventory provision.yml`，把测试环境拉起来再跑集成测试。
+1. **环境供给**：CI 里 `ansible-playbook -i inventory/staging.yml provision.yml`，把测试环境拉起来再跑集成测试。
 2. **应用部署**：构建产物推到制品库后，用 Ansible 把产物分发到各机器、改配置、handler 触发 reload。
 
 ## 6. 自测
@@ -71,4 +71,4 @@
 </details>
 
 ---
-**下一站**：[Unit 02 · 安装与 inventory](../unit-02-inventory/README.md)
+**下一站**：[Unit 02 · Inventory：目标机器清单](../unit-02-inventory/README.md)
