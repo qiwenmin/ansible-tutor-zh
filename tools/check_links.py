@@ -419,7 +419,26 @@ for f in md_files:
                 pit_problems += 1
             expect = int(m.group(1)) + 1
 print(f"pitfall numbering check done, problems={pit_problems}")
+
+# 15) "N 项检查 / N 类问题"这类自指计数必须与表格里实际行数一致（v0.10.195 起）
+#     v0.10.193/194 刚修过两处陈旧计数，说明它会反复发生，干脆自动校验。
+count_problems = 0
+root_readme = os.path.join(root, "README.md")
+if os.path.isfile(root_readme):
+    txt = open(root_readme, encoding="utf-8").read()
+    # 只数"## 仓库自带的质量工具"这一节里的表格行，避免把路线图等其他表算进来
+    sec = txt[txt.index("## 仓库自带的质量工具"):]
+    sec = sec.split("\n## ")[0]
+    rows = len(re.findall(r"^\|\s*\d+\s*\|", sec, re.M))
+    stated = re.findall(r"(\d+)\s*项一致性检查|这\s*(\d+)\s*类问题", txt)
+    for a, b in stated:
+        n = int(a or b)
+        if n != rows:
+            print(f"STALE COUNT README.md: 文中写了 {n} 项，但检查项表格实际有 {rows} 行")
+            count_problems += 1
+print(f"self-count check done, problems={count_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
-               or fence_problems or lang_problems or pit_problems) else 0)
+               or fence_problems or lang_problems or pit_problems
+               or count_problems) else 0)
