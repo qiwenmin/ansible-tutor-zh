@@ -10,6 +10,16 @@
 
 ---
 
+## v0.10.65
+
+- unit-09 练习 1 答案的 changed 数字与 handlers.yml 实际任务对齐：
+  第一次 changed=3（file+copy+handler 的 debug），第二次 0，第三次 2；
+  原答案漏算了 file 建目录和 handler 自身的 changed。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.62 ~ v0.10.64
 
 - v0.10.62：unit-03 实践 8 的目标从 localhost 改为清单别名 mybox（与注释"清单已声明 local 连接"一致）。
