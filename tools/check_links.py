@@ -13,6 +13,7 @@
   - 顶层 README 路线图的单元数、时长与单元 README 的"预计时长"一致（v0.10.150 起）
   - 各 README 练习/自测小节的题目编号必须 1..n 连续（v0.10.159 起）
   - playbook 的 hosts 必须能在本教程的清单里解析到（v0.10.166 起）
+  - 交叉引用的 "unit-NN · 标题" 必须与真实单元目录/标题一致（v0.10.172 起）
   - lab 产物目录命名约定（v0.10.169 起）：units/unit-NN-*/lab/** 里出现的
     /tmp/labX 必须满足 X == NN，避免学员照着 lab 跑时产物散落到别处。
 """
@@ -262,6 +263,31 @@ for f in sorted(glob.glob(os.path.join(root, "units", "unit-*", "lab", "**", "*"
             path_problems += 1
 print(f"lab path convention check done, problems={path_problems}")
 
+# 10) 交叉引用必须指向真实单元，且"unit-NN 标题"形式必须与真实目录名一致（v0.10.172 起）
+ref_problems = 0
+unit_titles = {}
+for d in unit_dirs:
+    n = os.path.basename(d).split("-")[1]
+    head = open(os.path.join(d, "README.md"), encoding="utf-8").readline().strip()
+    m = re.match(r"#\s*Unit\s+(\d+)\s*·\s*(.+)$", head)
+    unit_titles[n] = m.group(2).strip() if m else None
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    text = open(f, encoding="utf-8").read()
+    # 只匹配紧跟在 "·" 之后、以中文/冒号收尾的标题片段（不含目录名里的连字符）
+    for m in re.finditer(r"unit-(\d\d)\s*·\s*([^\n\]]+?)(?=·|：|，|。|\)|\]|$)", text):
+        n, title = m.group(1), m.group(2).strip()
+        if len(title) < 2:
+            continue
+        want = unit_titles.get(n)
+        if want is None:
+            print(f"BAD UNIT REF {rel}: unit-{n} 不存在")
+            ref_problems += 1
+        elif not want.startswith(title):
+            print(f"BAD UNIT TITLE {rel}: 写成 [unit-{n} · {title}]，实际标题是 [{want}]")
+            ref_problems += 1
+print(f"unit reference check done, problems={ref_problems}")
+
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
-               or path_problems) else 0)
+               or path_problems or ref_problems) else 0)

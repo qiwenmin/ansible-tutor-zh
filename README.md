@@ -67,10 +67,10 @@ ansible-tutor/
 
 ```bash
 python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 九项一致性检查（见下方说明）
+python3 tools/check_links.py    # 十项一致性检查（见下方说明）
 ```
 
-`check_links.py` 依次检查这 9 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
+`check_links.py` 依次检查这 10 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
 
 | # | 检查项 | 抓什么 |
 |---|--------|--------|
@@ -83,6 +83,7 @@ python3 tools/check_links.py    # 九项一致性检查（见下方说明）
 | 7 | 练习编号 | 各 README 练习/自测小节编号是否 1..n 连续 |
 | 8 | playbook hosts | `hosts:` 指向的组/主机是否在清单里存在 |
 | 9 | 产物目录约定 | lab 里的 `/tmp/labX` 编号是否与单元号一致 |
+| 10 | 单元交叉引用 | `unit-NN · 标题` 形式的引用是否与真实单元标题一致 |
 
 接入 CI 的形态（任选其一即可，两个工具都很轻）：
 
