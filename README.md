@@ -37,7 +37,8 @@ ansible-tutor/
 │       └── lab/         # 可直接运行的实践文件
 ├── resources/
 │   ├── references.md    # 参考资料汇总（官方文档等）
-│   └── troubleshooting.md  # 常见报错速查表
+│   ├── troubleshooting.md  # 常见报错速查表
+│   └── cheatsheet.md    # 30 秒速记卡（复习用）
 └── tools/
     ├── validate_lab.py  # lab YAML 语法校验
     └── check_links.py   # 链接与文件引用一致性检查

@@ -1,0 +1,95 @@
+# Ansible 速记卡（30 秒复习版）
+
+> 一页纸复习全部 15 个单元的核心。适合通勤时扫一遍。
+
+## 命令形态
+
+```bash
+ansible <主机/组> -m <模块> -a "<参数>"     # ad-hoc 单任务
+ansible-playbook -i <清单> <playbook.yml>   # 执行剧本
+ansible-inventory -i <清单> --graph         # 查看清单结构
+ansible-doc <模块>                          # 模块手册（离线）
+```
+
+## 心智模型
+
+| 概念 | 一句话 |
+|------|--------|
+| Inventory | 作用在哪些机器上（服务注册表） |
+| Task | 一次模块调用（函数调用） |
+| Play | 主机范围 + 任务列表 |
+| Playbook | Play 的容器（docker-compose.yml） |
+| Role | 标准化打包复用（npm 包） |
+| Handler | changed 才触发的事件监听器 |
+| Fact | 自动采集的目标机信息 |
+| 幂等 | 跑 N 次 = 跑 1 次 |
+
+## 变量优先级（最常撞车三组）
+
+```
+-e  >  host_vars/group_vars  >  role defaults
+task vars  >  play vars
+role vars  >  group_vars
+```
+
+## 高频模块
+
+```yaml
+ansible.builtin.file:     {path: ..., state: directory|absent|touch, mode: "0755"}
+ansible.builtin.copy:     {src/dest 或 content/dest, mode: "0644"}   # 静态
+ansible.builtin.template: {src: x.j2, dest: ...}                     # Jinja2 渲染
+ansible.builtin.package:  {name: nginx, state: present}              # 装包
+ansible.builtin.service:  {name: nginx, state: started|reloaded}
+ansible.builtin.debug:    {msg: "..."}                               # 打印
+ansible.builtin.stat:     {path: ...}  → register 后 .stat.exists
+```
+
+## when / loop 语法对比
+
+```yaml
+when: env_name == "prod"          # 不要 {{ }}
+loop: "{{ items }}"               # 要 Jinja2 表达式
+loop: [a, b, c]                   # 或直接列表
+loop_control: {label: "{{ item.name }}"}   # 压缩日志
+```
+
+## Handler 链条
+
+```
+task changed=true → notify 登记 → play 末尾统一执行（去重）
+task ok（无变化）→ 不登记 → 不执行
+```
+
+## 错误处理
+
+```yaml
+block: [...]        # try
+rescue: [...]       # catch（可用 ansible_failed_task）
+always: [...]       # finally
+```
+
+## 调试四件套
+
+```bash
+--check --diff              # 干跑 + 差异预览
+--step                      # 逐任务确认
+--start-at-task="任务名"     # 从某任务续跑
+-v / -vvvv                  # 详细度
+```
+
+## Vault
+
+```bash
+ansible-vault encrypt/decrypt/view/edit/rekey <file>
+ansible-playbook ... --ask-vault-pass
+ansible-playbook ... --vault-password-file <f>   # CI 用
+```
+
+## 铁律
+
+1. 能用状态模块就不用 command/shell；用了就声明 changed_when/failed_when。
+2. when 里不写 `{{ }}`；msg 里写。
+3. notify 与 handler 名字逐字符一致。
+4. 永远显式 `-i` 指定清单。
+5. 密钥进 vault，不进 git；`no_log: true` 防日志泄漏。
+6. 每次部署后看 PLAY RECAP：盯 failed 和 unreachable。
