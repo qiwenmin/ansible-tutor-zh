@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.85
+
+- unit-07 的 when 示例中用到 facts 与 register 结果的两行加注释指向 unit-06，
+  避免学员看到 `ansible_os_family`/`http_result` 时不知道从哪来。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.84
 
 - troubleshooting 第 1 类补充本教程别名提醒（主机 mybox、组 workstations，
