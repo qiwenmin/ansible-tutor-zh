@@ -24,6 +24,14 @@
 
 - https://galaxy.ansible.com — 生产项目优先复用成熟 role，而不是自己造轮子。
 
+## 生态工具（学完本教程后的下一步）
+
+- **ansible-lint**：playbook/role 静态检查（unit-14 进阶改造已用到）：
+  `pipx install ansible-lint` 或 `pip install ansible-lint`，然后 `ansible-lint <目录>`。
+- **ansible-navigator**：官方交互式运行器（比裸 ansible-playbook 更好的输出体验）。
+- **molecule**：role 的多平台测试框架（进阶，真实项目需要）。
+- 以上都不是本教程必学项，先掌握核心再按需引入。
+
 ## 优质第三方资源
 
 - **Jeff Geerling 的 Ansible 系列**（业界公认最佳入门之一）：
