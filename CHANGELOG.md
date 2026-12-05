@@ -10,6 +10,14 @@
 
 ---
 
+## v0.10.66
+
+- unit-07 when-basic.yml 中 " hello 总在" 的前导空格修正（msg 内容不应以空格开头）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.65
 
 - unit-09 练习 1 答案的 changed 数字与 handlers.yml 实际任务对齐：
