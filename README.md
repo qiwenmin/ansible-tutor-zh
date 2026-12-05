@@ -42,7 +42,7 @@ ansible-tutor/
 │   └── cheatsheet.md    # 30 秒速记卡（复习用）
 └── tools/
     ├── validate_lab.py  # lab YAML 语法校验
-    └── check_links.py   # 链接 / 引用 / 代码块 / facts 字段一致性检查
+    └── check_links.py   # 六项一致性检查（链接/引用/代码块/facts/路线图/编号）
 ```
 
 ## 学习路线建议
@@ -66,11 +66,12 @@ ansible-tutor/
 
 ```bash
 python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 链接 + lab 引用 + 代码块语法 + facts 字段一致性
+python3 tools/check_links.py    # 链接 + 引用 + 代码块 + facts + 路线图 + 编号 一致性
 ```
 
-依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑（缺 pyyaml 时自动
-跳过 YAML 块校验，链接/bash 校验照常）；要得到完整校验，装一个 pyyaml 即可：
+依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——缺 pyyaml 时自动
+跳过 YAML 块校验、找不到 `bash` 时跳过 shell 块校验，其余五项照常；
+要得到完整校验，装一个 pyyaml 即可：
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install pyyaml
