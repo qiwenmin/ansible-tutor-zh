@@ -6,7 +6,8 @@
   - `lab/xxx` 反引号引用的文件必须存在（"新建文件"语境的除外，见下方关键词列表）
   - units/*/README.md 的"下一站"链接必须指向真实存在的单元目录
   - Markdown 里 ```yaml 代码块的语法（v0.10.112 起，无 pyyaml 时自动跳过）
-  - Markdown 里 ```bash 代码块的语法（v0.10.116 起，`bash -n` 只检查不执行）
+  - Markdown 里 ```bash 代码块：`bash -n` 语法校验（v0.10.116 起，只检查不执行），
+    并单独报出"含 <占位符> 却标成 bash"的块（v0.10.153 起）
   - 讲义引用的 `ansible_*` facts 字段必须在 lab 里真实出现过（v0.10.148 起，
     连接类变量与少量白名单除外）——专治"字段名记错/编造"
   - 顶层 README 路线图的单元数、时长与单元 README 的"预计时长"一致（v0.10.150 起）
@@ -92,9 +93,19 @@ else:
             line_no = text[: m.start()].count("\n") + 1
             r = subprocess.run([bash, "-n"], input=m.group(1),
                                text=True, capture_output=True)
+            body = m.group(1)
+            has_placeholder = any(
+                "<" in l and ">" in l and not l.strip().startswith("#")
+                for l in body.splitlines())
             if r.returncode != 0:
                 first = (r.stderr.strip().splitlines() or ["?"])[0]
-                print(f"BAD BASH BLOCK {rel}:{line_no}: {first}")
+                # 含 <占位符> 的块本来就不可能被 bash -n 通过，报成"占位符问题"更准确
+                kind = "PLACEHOLDER IN BASH BLOCK" if has_placeholder else "BAD BASH BLOCK"
+                extra = "" if has_placeholder else "（若是笔误请修语法；若本就不可执行请改用 ```text）"
+                print(f"{kind} {rel}:{line_no}: {first}{extra}")
+                sh_problems += 1
+            elif has_placeholder:
+                print(f"PLACEHOLDER IN BASH BLOCK {rel}:{line_no}: 含 <占位符> 的命令建议改用 ```text")
                 sh_problems += 1
     print(f"bash block check done, problems={sh_problems}")
 
