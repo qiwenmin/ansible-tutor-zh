@@ -1,4 +1,4 @@
-# 本地清单（同 unit-04）
+# 本地清单（与 unit-04 起各单元相同：别名 mybox + local 连接）
 all:
   children:
     workstations:
