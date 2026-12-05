@@ -105,7 +105,11 @@ ansible-inventory -i inventory.yml --host mybox | head -30
    **进阶验证（推荐做）**：跑 `ansible-inventory -i inventory.yml --host mybox`，看 `env_name` 是否出现在里面；
    再加 `-e "env_name=staging"` 跑 playbook，看输出是否变。**两个工具各能"看到"哪一层变量**，
    是本练习真正想让你建立的直觉（见下方提示框）。
-2. 创建 `exercise.yml`：定义一个变量 `deploy_dir`，让 `file` 模块创建 `{{ deploy_dir }}` 目录；然后用 `-e` 覆盖成 `/tmp/lab5-override`，验证目录建在了覆盖后的位置。
+2. 创建 `exercise.yml`：定义一个变量 `deploy_dir`，让 `file` 模块创建 `{{ deploy_dir }}` 目录；
+   然后用 `-e` 覆盖成 `/tmp/lab5-override`，验证目录建在了覆盖后的位置。
+   两个注意点：① YAML 里 `path: "{{ deploy_dir }}"` 的**引号必须保留**（以 `{` 开头的值不加引号会解析歧义，见常见坑 3）；
+   ② 建完用 `ls -d /tmp/lab5 /tmp/lab5-override` 确认两次分别建在了不同位置——
+   "目录真的建到覆盖后的路径了"才算验证成功，光看输出不够。
 3. 思考题：CI 里想临时把"部署环境"从 staging 改成 canary，但不改代码仓库，最佳做法是什么？
 
 > 验证优先级的小技巧：`ansible-inventory -i inventory.yml --host mybox` 看到的是
