@@ -78,7 +78,7 @@ ansible-playbook -i inventory.yml loop-basic.yml -v
 
 ## 3. 常见坑
 
-1. **`item` 是魔法变量**：嵌套循环（循环里再循环）时内层 `item` 会覆盖外层！需要 `loop_control: loop_var: outer_item` 改名，或拆 task。**能拆就拆，别嵌套。**
+1. **`item` 是魔法变量**：嵌套循环（循环里再循环）时内层 `item` 会覆盖外层！需要 `loop_control: loop_var: outer_item` 改名（外层用 outer_item，内层仍用 item），或拆 task。**能拆就拆，别嵌套。**
 2. **字典循环忘写 `item.` 前缀** → undefined。
 3. **`with_items` 已废弃**：新代码统一用 `loop`。老教程里的 `with_items`/`with_dict` 都能工作但别学。
 4. **循环大列表的性能**：每轮一个 task 记录，1000 项的循环会让输出爆炸——用 `loop_control.label` 压缩日志，或考虑模块级批量能力。
