@@ -107,6 +107,19 @@ always: [...]       # finally
 -v / -vvvv                  # 详细度
 ```
 
+## tags 选择执行
+
+```yaml
+- name: 渲染配置
+  ansible.builtin.template: ...
+  tags: [webapp, config]    # 命中任一 tag 即执行
+```
+
+```bash
+ansible-playbook site.yml --tags config        # 只跑 config
+ansible-playbook site.yml --skip-tags debug    # 排除 debug
+```
+
 ## Vault
 
 ```bash
