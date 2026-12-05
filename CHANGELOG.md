@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.104
+
+- unit-04 示例输出中的 "Gathering Facts" 任务加注释说明（默认 facts 采集也占一个
+  task，所以 RECAP ok=5 = 它 + 4 个任务），避免学员第一次看到 RECAP 数字对不上任务数。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.103
 
 - troubleshooting 第 4 类的 `is defined` 交叉引用补全（unit-05 引用语法首次引入、
