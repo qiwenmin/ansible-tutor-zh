@@ -56,8 +56,10 @@
   - 清华：https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
   - 阿里云：https://mirrors.aliyun.com/pypi/simple
   - 用法：`pip install -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple ansible-core`
-- **docs.ansible.com**：无官方国内镜像，访问慢时可配代理；
-  应急时可用 `ansible-doc <模块>` 离线查文档（本教程反复强调的随身手册）。
+- **docs.ansible.com**：无官方国内镜像。若访问慢，优先用两条**完全不需要联网**的路：
+  ① `ansible-doc <模块>` 离线查模块手册（本教程反复强调的随身手册）；
+  ② 克隆文档源仓库后本地看 rst（见下方 GitHub 镜像那条的 clone 命令）。
+  配代理是可选方案，本教程的所有实践都不依赖访问文档站。
 - **GitHub**：访问不稳定时可考虑镜像站（如 gitclone.com 等，注意校验来源可信）；
   克隆 ansible 文档仓库示例：`git clone https://gitclone.com/github.com/ansible/ansible-documentation`。
 
