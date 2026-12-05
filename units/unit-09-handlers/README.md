@@ -92,7 +92,9 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
 ## 4. 练习
 
 1. 运行三次 lab（两次默认 + 一次 `-e config_version=2`），把三次的 RECAP 中 changed 数字和 handler 是否执行记下来，解释为什么。
-2. 修改 `handlers.yml`，加一个 `restart-marker` handler（创建一个标记文件），让"版本变化"同时触发它。验证版本不变时它也不执行。
+2. 修改 `handlers.yml`，加一个 `restart-marker` handler（用 `copy` 在 `/tmp/lab9/` 下创建一个标记文件），
+   让"版本变化"同时触发它。验证版本不变时它也不执行。
+   提示：notify 的名字必须与 handler 的 `name` 逐字符一致；想确认是否真的触发，看输出里的 `RUNNING HANDLER` 段。
 3. 思考题：如果两个不同的 task 都 notify 同一个 handler，handler 执行几次？如果两个 handler 名字相同呢？
 
 <details>
