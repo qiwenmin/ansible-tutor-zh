@@ -22,7 +22,7 @@
 | 变量 | 含义 |
 |------|------|
 | `ansible_distribution` | 发行版名，如 `Ubuntu`、`CentOS` |
-| `ansible_distribution_major_version` | 主版本号 |
+| `ansible_distribution_major_version` | 主版本号（`show-facts.yml` 里用的是带小版本的 `ansible_distribution_version`）|
 | `ansible_os_family` | 家族：`Debian` / `RedHat` / `MacOS`（macOS 也是合法目标）——写跨发行版 Playbook 的关键 |
 | `ansible_kernel` | 内核版本 |
 | `ansible_processor_vcpus` | CPU 核数 |

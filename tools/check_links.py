@@ -7,6 +7,8 @@
   - units/*/README.md 的"下一站"链接必须指向真实存在的单元目录
   - Markdown 里 ```yaml 代码块的语法（v0.10.112 起，无 pyyaml 时自动跳过）
   - Markdown 里 ```bash 代码块的语法（v0.10.116 起，`bash -n` 只检查不执行）
+  - 讲义引用的 `ansible_*` facts 字段必须在 lab 里真实出现过（v0.10.148 起，
+    连接类变量与少量白名单除外）——专治"字段名记错/编造"
 """
 import glob
 import os
@@ -95,4 +97,32 @@ else:
                 sh_problems += 1
     print(f"bash block check done, problems={sh_problems}")
 
-sys.exit(1 if problems or yaml_problems or sh_problems else 0)
+# 5) 讲义里引用的 facts 字段必须在 lab 中真实出现过（v0.10.148 起）
+#    防止"字段名记错/编造"这类最难被读者发现的错误。
+#    排除两类：① inventory 连接变量（ansible_host/user/...）；② 讲稿里的占位/概念名。
+CONN_VARS = {
+    "connection", "host", "user", "port", "shell", "python_interpreter",
+    "python_path", "become", "sudo_user", "vault_id", "transport",
+}
+ALLOWED_MENTIONS = {
+    "core",          # ansible_core 是软件包名，不是 facts 字段
+    "local_facts",   # 旧写法，unit-06 特意提及
+    "distribution_major_version",  # 字段表里列出的常见字段（本 lab 未用到）
+    "xxx",           # 占位符
+}
+lab_text = ""
+for f in glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=True):
+    lab_text += open(f, encoding="utf-8").read()
+field_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    text = open(f, encoding="utf-8").read()
+    for name in sorted(set(re.findall(r"\bansible_([a-z0-9_]+)\b", text))):
+        if name in CONN_VARS or name in ALLOWED_MENTIONS:
+            continue
+        if name not in lab_text:
+            print(f"UNKNOWN FACT {rel}: ansible_{name}（讲义引用但任何 lab 都没出现过）")
+            field_problems += 1
+print(f"facts field check done, problems={field_problems}")
+
+sys.exit(1 if problems or yaml_problems or sh_problems or field_problems else 0)

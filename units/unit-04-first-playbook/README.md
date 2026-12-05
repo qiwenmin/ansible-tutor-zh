@@ -85,6 +85,9 @@ ansible-playbook -i inventory.yml hello.yml -v
 
 1. 把 `hosts: mybox` 改成 `hosts: nonexistent`，再运行，观察报错形态。
 2. 把某个 task 的模块名故意写错（如 `debub`），观察报错——学会读 Ansible 的报错，它通常直接告诉你在哪个文件哪一行。
+3. 在 `hello.yml` 末尾加一个 `debug` 任务，打印本单元 lab 里已经用过的 facts 之一：
+   `ansible_processor_vcpus`（CPU 核数）。目的不是记住字段名，而是体验 unit-06 会教的方法：
+   **字段名不确定时先跑 `ansible mybox -m setup` 实测，不要背**。
 
 ## 3. 常见坑
 
@@ -97,7 +100,7 @@ ansible-playbook -i inventory.yml hello.yml -v
 ## 4. 练习
 
 1. 运行 `hello.yml`，记下 PLAY RECAP 里 `ok` 的数字；然后加一个 `debug` task（打印 `ansible_version.string`），再跑，`ok` 应该 +1。
-   注意：`hello.yml` 里已经有这个任务了——所以你的练习是“再加一个”（比如打印 `ansible_domain`），
+   注意：`hello.yml` 里已经有这个任务了——所以你的练习是“再加一个”（比如打印 `ansible_processor_vcpus`），
    并观察 `ok` 再 +1。
 2. 创建 `exercise.yml`：包含两个 task——先用 `file` 确保 `/tmp/lab4` 存在，再用 `copy` 写入一个文件。运行两次，观察第二次的 RECAP 中 `changed` 变化。
 3. 思考题：为什么 task 名字值得花心思写？
