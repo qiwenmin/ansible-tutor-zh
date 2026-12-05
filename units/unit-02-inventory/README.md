@@ -21,7 +21,7 @@ Inventory（清单）回答一个问题：**"这次操作，作用在哪些机�
 - **INI**：简单直观，小项目常用
 - **YAML**：支持嵌套组、组变量更自然，中大项目推荐
 
-### INI 写法（lab/inventory.yml）
+### INI 写法（lab/inventory.ini）
 
 ```ini
 # 分组用中括号
@@ -38,7 +38,7 @@ webservers
 dbservers
 ```
 
-### YAML 写法（lab/inventory.yml）
+### YAML 写法（lab/inventory.yml，与上面的 INI 等价）
 
 ```yaml
 all:
@@ -73,8 +73,11 @@ all:
 ```bash
 cd lab
 
-# 图形化展示整个清单结构
+# 图形化展示整个清单结构（YAML 版）
 ansible-inventory -i inventory.yml --graph
+
+# INI 版同样可解析（扩展名不同但格式由内容决定）
+ansible-inventory -i inventory.ini --graph
 
 # 导出解析后的 JSON（所有主机展开分组与变量）
 ansible-inventory -i inventory.yml --list | head -40
@@ -109,7 +112,7 @@ ansible-inventory -i inventory-local.yml --graph
 
 ## 4. 练习
 
-1. 用 YAML 格式重写 `inventory.yml`（新建文件 `lab/exercise.yml`，自己写，不要直接抄答案），保持分组结构一致。
+1. 用 YAML 格式重写 `inventory.ini`（新建文件 `lab/exercise.yml`，自己写，不要直接抄答案），保持分组结构一致。
 2. 用 `ansible-inventory --list` 验证你的 YAML 版本解析结果与原 INI 一致。
 3. 思考题：如果 web1 和 web2 是同一台机器在不同环境（测试/生产）的角色，你会怎么组织 inventory？
 
