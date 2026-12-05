@@ -106,7 +106,9 @@ ansible localhost -m command -a "uptime" -c local
 <summary>参考答案</summary>
 
 1. 不需要。Ansible 通过 SSH（或 local connection）推送 Python 代码执行，目标机只需系统自带的 Python 解释器。
-2. 不要紧。Ansible 使用自己的解释器环境执行模块，只要控制节点的 Python 版本满足 ansible-core 要求即可。
+2. 不要紧。`ansible --version` 里的 `python version` 指的是**控制节点上运行 ansible 命令的那个解释器**
+   （用 pipx/venv 安装时通常就是那个隔离环境的解释器），它只需要满足 ansible-core 的版本要求；
+   而**被管理节点**用的是它自己的解释器（本教程的 local 连接下就是同一个）。
 3. 本次执行没有改变目标系统状态——"幂等"的直接体现（unit-13 会展开）。
 
 </details>
