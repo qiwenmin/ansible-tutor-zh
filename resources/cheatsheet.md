@@ -131,10 +131,12 @@ tasks 多时按主题拆分，main.yml 里串起来（unit-11/14 的做法）：
 
 ## 调试工具箱
 
-```bash
+> 下面只是**选项速查**（贴回命令时要接在 `ansible-playbook site.yml` 后面）。
+
+```text
 --check --diff              # 干跑 + 差异预览
 --step                      # 逐任务确认
---start-at-task="任务名"     # 从某任务续跑
+--start-at-task="任务名"     # 从某任务续跑（注意：会跳过前面的 notify）
 --list-tasks                # 只列任务不执行
 -v / -vvvv                  # 详细度
 ```
