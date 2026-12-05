@@ -27,12 +27,12 @@
 - 底层是 Jinja2 表达式 + Ansible 测试：
 
 ```yaml
-when: ansible_os_family == "Debian"
+when: ansible_os_family == "Debian"        # facts 字段（unit-06）
 when: deploy_dir is not defined            # 变量可能不存在
 when: item in ["a", "b", "c"]
 when: (env_name == "prod" or env_name == "canary") and tier == "web"
 when: ansible_memtotal_mb | int > 4096     # 注意类型：facts 有时是字符串
-when: http_result.status_code == 200       # register 结果参与判断
+when: http_result.status_code == 200       # register 结果参与判断（unit-06）
 ```
 
 ### 为什么 when 不用 `{{ }}`
