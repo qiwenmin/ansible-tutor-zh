@@ -72,7 +72,23 @@ loop_control: {label: "{{ item.name }}"}   # 压缩日志
 ```
 task changed=true → notify 登记 → play 末尾统一执行（去重）
 task ok（无变化）→ 不登记 → 不执行
+task 被 when 跳过 → 不登记 → 不执行
 ```
+
+## Role 目录约定
+
+```
+roles/<name>/
+├── tasks/main.yml       # 入口（必须）
+├── defaults/main.yml    # 默认变量（优先级最低，可被覆盖）
+├── vars/main.yml        # role 变量（优先级高于 defaults）
+├── templates/           # *.j2 模板
+├── files/               # 静态文件
+├── handlers/main.yml    # 处理器
+└── meta/main.yml        # 依赖声明（可选）
+```
+
+引用：site.yml 里 `roles: [webserver]`；约定优于配置，目录名即魔法。
 
 ## 错误处理
 
