@@ -80,7 +80,8 @@ rm -rf /tmp/lab14
 
 - [ ] 步骤 2 第二次运行 `changed=0`
 - [ ] 步骤 3 后 `/tmp/lab14/conf/app.conf` 中 `env = production`、`port = 9090`，且出现生产专属行
-- [ ] 步骤 4 的 `--tags config` 只执行了 config 相关任务（看 TASK 输出）
+- [ ] 步骤 4 的 `--tags config` 只执行了 config 相关任务（看 TASK 输出，
+      不应出现 "创建应用目录" 与 pid/服务检查任务）
 - [ ] 步骤 5 的 `--diff` 显示了配置差异预览
 
 ## 5. 进阶改造（选做）
