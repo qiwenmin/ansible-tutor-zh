@@ -1,0 +1,30 @@
+---
+# 练习 3 参考答案（README 练习 3：register 捕获 `df -P /` 输出，打印根分区使用率）
+#
+# 运行：ansible-playbook -i inventory.yml exercise-answer.yml
+#
+# 三个要点：
+#   1. `command` 模块按空格切分参数，不经过 shell —— `-P` 作为独立参数是安全的，
+#      但想用管道（`| awk`）就必须换 `shell` 模块。
+#   2. 只读命令不会改变系统状态，所以显式写 `changed_when: false`（unit-13 展开）。
+#   3. 用 `stdout_lines` 而不是手动 split：它已经是按行切好的列表。
+- name: 练习 - 用 register 读磁盘使用率
+  hosts: mybox
+  tasks:
+    - name: 采集根分区磁盘使用率（POSIX 格式，列数固定）
+      ansible.builtin.command: df -P /
+      register: df_result
+      changed_when: false        # 只读命令，永远不算"变更"
+
+    - name: 打印整行原始输出（先看清结构再解析）
+      ansible.builtin.debug:
+        msg: "df 输出: {{ df_result.stdout_lines }}"
+
+    - name: 打印使用率
+      ansible.builtin.debug:
+        # df -P 的第 1 行是表头，第 2 行才是数据行；第 5 列形如 `42%`
+        msg: "根分区使用率: {{ df_result.stdout_lines[1].split()[4] }}"
+
+    - name: 打印使用率（纯数字，去掉百分号）
+      ansible.builtin.debug:
+        msg: "根分区使用率: {{ df_result.stdout_lines[1].split()[4] | replace('%', '') | int }}%"

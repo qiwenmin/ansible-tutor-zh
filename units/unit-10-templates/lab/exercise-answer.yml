@@ -1,0 +1,39 @@
+---
+# 练习 2 参考答案（README 练习 2：给 app.conf.j2 加 [cache] 段，仅 production 输出）
+#
+# 本文件只演示 playbook 侧（变量默认值）；模板侧的改动在 app.conf.j2 里，
+# 参考写法：
+#
+#   {% if env_name == "production" %}
+#   [cache]
+#   host = {{ cache_host | default('localhost') }}
+#   {% endif %}
+#
+# 运行：
+#   ansible-playbook -i inventory.yml exercise-answer.yml
+#   cat /tmp/lab10/app.conf                       # 默认分支：没有 [cache] 段
+#   ansible-playbook -i inventory.yml exercise-answer.yml -e "env_name=production"
+#   cat /tmp/lab10/app.conf                       # production：出现 [cache] 段
+
+- name: 练习 - 条件段落渲染
+  hosts: mybox
+  vars:
+    cache_host: localhost       # 新增变量的默认值（模板里还有一层 | default 兜底）
+    app_name: myapp
+    http_port: 8080
+    env_name: development
+    upstreams:
+      - host: 127.0.0.1
+        port: 9001
+  tasks:
+    - name: 确保产物目录存在
+      ansible.builtin.file:
+        path: /tmp/lab10
+        state: directory
+        mode: "0755"
+
+    - name: 渲染配置（使用你改过的 templates/app.conf.j2）
+      ansible.builtin.template:
+        src: app.conf.j2
+        dest: /tmp/lab10/app.conf
+        mode: "0644"

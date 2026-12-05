@@ -18,6 +18,8 @@
   - 代码围栏必须标注语言且正确配对（v0.10.186 起）
   - lab 产物目录命名约定（v0.10.169 起）：units/unit-NN-*/lab/** 里出现的
     /tmp/labX 必须满足 X == NN，避免学员照着 lab 跑时产物散落到别处。
+  - 练习答案文件约定（v0.10.207 起）：讲义练习里提到"写 exercise.yml / 新文件"并说
+    "见 lab/exercise-answer.yml"的单元，lab/ 下必须真的有这个文件。
 """
 import glob
 import os
@@ -437,8 +439,30 @@ if os.path.isfile(root_readme):
             print(f"STALE COUNT README.md: 文中写了 {n} 项，但检查项表格实际有 {rows} 行")
             count_problems += 1
 print(f"self-count check done, problems={count_problems}")
+
+# 16) 练习答案文件必须存在（v0.10.207 起）
+#     本仓库的约定：练习要求学员自己写文件时，lab/ 下要放一份 exercise-answer.yml，
+#     并在讲义答案里指向它。"提到答案文件但文件不存在"是学员一定会撞上的死路。
+ANSWER_MISSING = re.compile(r"exercise-answer\.yml")
+ans_problems = 0
+ans_scanned = 0
+for f in sorted(glob.glob(os.path.join(root, "units/*/README.md"))):
+    rel = os.path.relpath(f, root)
+    ans_scanned += 1
+    text = open(f, encoding="utf-8").read()
+    m = ANSWER_MISSING.search(text)
+    if not m:
+        continue
+    # 只有出现在"参考答案"折叠块里才算承诺；正文里的"新建 exercise.yml"不算
+    ans_at = text.find("<summary>参考答案</summary>")
+    if ans_at < 0 or m.start() < ans_at:
+        continue
+    if not os.path.exists(os.path.join(os.path.dirname(f), "lab", "exercise-answer.yml")):
+        print(f"MISSING ANSWER FILE {rel}: 讲义答案指向 lab/exercise-answer.yml，但该文件不存在")
+        ans_problems += 1
+print(f"exercise answer file check done, problems={ans_problems} scanned={ans_scanned}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
                or fence_problems or lang_problems or pit_problems
-               or count_problems) else 0)
+               or count_problems or ans_problems) else 0)

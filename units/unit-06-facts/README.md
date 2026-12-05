@@ -97,10 +97,11 @@ ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用�
 
 1. 见实际输出（值因机器而异）。
 2. 关键是"先查再写"：facts 字段名随平台变化，用 debug 打印确认后再写 `when`。这正是 Ansible 跨平台脚本的正确开发流程。
-3. `command: df -P /`（`-P` 是 POSIX 格式，列数固定，比 `df -h` 好解析）+ `register: df_result`，
-   然后 `df_result.stdout_lines[1]`（第二行是数据行，第 1 行是表头）。
-   `stdout_lines` 是把 stdout 按行切好的列表，比手动 split 优雅。
-   只取使用率就再加 `| split()[4]`，得到形如 `42%` 的字符串（去掉百分号用 `| replace('%','') | int`）。
+3. 见 `lab/exercise-answer.yml`。骨架是：`command: df -P /` + `register: df_result`
+   （`-P` 是 POSIX 格式，列数固定，比 `df -h` 好解析），再取 `df_result.stdout_lines[1]`
+   （第 2 行是数据行，第 1 行是表头）。`stdout_lines` 已经是按行切好的列表，比手动 split 优雅。
+   只要使用率就再加 `| split()[4]`，得到形如 `42%` 的字符串；
+   想要纯数字再 `| replace('%','') | int`。答案里还带了 `changed_when: false`（只读命令）。
 
 </details>
 

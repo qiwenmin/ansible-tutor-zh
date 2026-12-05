@@ -115,8 +115,11 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
    （`host = localhost`、`ssl = true`）。另外 `worker_processes` 也随环境变化：
    production 分支用 `{{ ansible_processor_vcpus | default(2) }}`（按 CPU 核数），
    其余环境固定为 1；`log_level` 相应地是 `warn` / `debug`。
-2. 模板中：`{% if env_name == "production" %}` 包裹 `[cache]` 段；
-   playbook vars 加 `cache_host: localhost`，模板里用 `{{ cache_host | default('localhost') }}` 双重保险。
+2. 见 `lab/exercise-answer.yml`（playbook 侧）+ 下面这段模板侧写法：
+   `{% if env_name == "production" %}` 包裹 `[cache]` 段，host 用
+   `{{ cache_host | default('localhost') }}`；playbook vars 里再加一个
+   `cache_host: localhost` 作为显式默认值——两边都写是**双重保险**：
+   模板的 `default` 保证"忘了定义变量也能渲染"，playbook vars 保证"值有据可查、可被 -e 覆盖"。
 3. 一次性、无变量、内容极短的字符串用 `copy: content` 更直白；任何"随环境变化"的内容都应该进模板。判断标准：内容里出现变量需求 → template。
 
 </details>
