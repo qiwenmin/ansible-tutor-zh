@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.70
+
+- unit-02 "localhost 的特殊性"扩充：说明本教程用 mybox 别名 + local 连接
+  的原因（更接近真实清单形状），与直接写 localhost 的方式对比。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.69
 
 - 顶层 README "一个重要说明"重写：明确全部 lab 都是本地回环
