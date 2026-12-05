@@ -171,7 +171,8 @@ ansible-playbook -i inventory.yml idempotent.yml --step
 
 1. 先自己数一遍 `idempotent.yml` 里的 task（含 `Gathering Facts`），再对照 RECAP 的 `ok=` 数字——
    两者应当吻合（unit-04 讲过 RECAP 怎么读）。
-   状态模块写法：第一次 `changed=2`（file 建目录 + copy 写文件），第二次两个任务都 `ok`，`changed=0`。
+   状态模块写法：第一次 `changed=2`（file 建目录 + copy 写文件；另外两个任务
+   一个 `changed_when: false`、一个是 debug，都不算变更），第二次全部 `ok`，`changed=0`。
    command 写法（`mkdir -p`）：`mkdir -p` 对已存在的目录不报错，所以**它每次都报 changed 却不真的改任何东西**——
    这是"changed 撒谎"最典型的例子：RECAP 数字一直在涨，实际系统毫无变化。
    （如果你换成不带 `-p` 的 `mkdir`，第二次会直接 `failed`，那是另一种失真。）
