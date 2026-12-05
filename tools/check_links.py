@@ -24,6 +24,7 @@
     （YAML 解析器也会报，但报错信息不含行号指向，这里补一条"可读版"。）
   - 单元必须有可运行的 lab（v0.10.222 起）：unit-01（纯概念）/unit-03（纯 ad-hoc）
     是有意例外，其余单元的 lab/ 必须存在且非空。
+  - 单元结尾必须有"下一站"或结业提示（v0.10.223 起）——线性教程不能断链。
 """
 import glob
 import os
@@ -493,9 +494,21 @@ for d in sorted(glob.glob(os.path.join(root, "units", "unit-*"))):
         print(f"NO LAB {name}: 缺少 lab/ 目录或目录为空（若属有意例外，加进 NO_LAB_UNITS）")
         labdir_problems += 1
 print(f"lab presence check done, problems={labdir_problems}")
+
+# 19) 每个单元 README 都必须有"下一站"或"结业"收尾（v0.10.223 起）
+#     教程是线性路径，某个单元结尾断了链接，学员就会卡住不知道往哪走。
+NEXT = re.compile(r"\*\*下一站\*\*|恭喜！完成本单元")
+end_problems = 0
+for f in sorted(glob.glob(os.path.join(root, "units", "unit-*/README.md"))):
+    rel = os.path.relpath(f, root)
+    tail = open(f, encoding="utf-8").read()[-600:]
+    if not NEXT.search(tail):
+        print(f"NO NEXT STOP {rel}: 结尾缺少下一站链接或结业提示")
+        end_problems += 1
+print(f"next-stop check done, problems={end_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
                or fence_problems or lang_problems or pit_problems
                or count_problems or ans_problems or tab_problems
-               or labdir_problems) else 0)
+               or labdir_problems or end_problems) else 0)
