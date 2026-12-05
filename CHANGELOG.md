@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.101
+
+- unit-05 引用语法小节补充常用过滤器清单（与 unit-10 过滤器表呼应）和
+  "变量 vs facts 来源区别"提示（接 unit-06 的分工说明）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.100
 
 - unit-09 执行顺序细节补充 handler `listen` 关键字（一个 handler 被多个
