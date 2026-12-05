@@ -11,7 +11,7 @@
 
 构建一个 `webapp` role 的完整版本，对本机（模拟服务器）完成：
 
-1. 创建应用目录结构（bin/conf/logs/data）
+1. 创建应用目录结构（bin/conf/logs/data，全部在 `base_dir` 下，默认 `/tmp/lab14`）
 2. 按环境渲染 `app.conf`（模板 + 条件 + 循环）
 3. 部署一个 systemd 风格的"启动脚本"占位（模拟服务管理）
 4. 配置变化时触发 handler "重启服务"
