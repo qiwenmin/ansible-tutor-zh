@@ -12,10 +12,12 @@
   tasks:
     - name: 渲染应用配置
       ansible.builtin.template:
-        src: templates/app.conf.j2
+        src: templates/app.conf.j2      # 相对 playbook 目录；在 role 里写 app.conf.j2 即可
         dest: /tmp/lab10/app.conf
         mode: "0644"
       # template 模块 = copy + Jinja2 渲染
+      # 注意：模板里用到了 facts（ansible_processor_vcpus），所以本 play 默认采集 facts。
+      # 如果你加了 gather_facts: false 提速，那一行会走 default(2) 兜底而不是真实核数。
 
     - name: 显示结果
       ansible.builtin.command: cat /tmp/lab10/app.conf

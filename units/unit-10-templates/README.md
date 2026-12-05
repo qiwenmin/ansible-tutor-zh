@@ -84,7 +84,10 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 5. **嵌套引号**：`{{ dict["key"] }}` 在双引号 YAML 值里会打架——改用 `{{ dict.key }}` 或整体单引号。
 6. **渲染结果直接上线风险**：模板模块支持 `validate: <命令>`，渲染到临时文件后先跑
    校验命令（如 `nginx -t -c %s`），不通过就不落盘——生产项目的 nginx/ssh 配置模板建议加上。
-7. **渲染后内容对不上**：多半是变量没按你想的来源生效（命令行 `-e` 会盖掉 playbook vars
+7. **模板里用了 facts，却为了提速关了 `gather_facts`** → 渲染走 `| default(...)` 兜底值，
+   结果"能跑但不对"（本 lab 的 `app.conf.j2` 就用了 `ansible_processor_vcpus`）。
+   提速前确认模板/任务里没有 facts 依赖，或改用 `gather_subset` 只采需要的字段。
+8. **渲染后内容对不上**：多半是变量没按你想的来源生效（命令行 `-e` 会盖掉 playbook vars
    和 group_vars）。用 `-e` 改完发现文件没变时，先确认改的是不是同一个变量名。
 
 ## 4. 练习
