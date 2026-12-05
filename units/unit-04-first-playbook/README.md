@@ -37,6 +37,9 @@ PLAY [Hello Ops] *********************************************************
 TASK [Gathering Facts] ***************************************************
 ok: [mybox]                          ← ok = 无变更成功；changed = 有变更成功
 
+> Gathering Facts 是默认开启的 facts 采集步骤（hello.yml 里 gather_facts: true），
+> 它也算一个 task，所以 RECAP 里 ok=5 = 它 + 后面 4 个任务。unit-06 展开 facts。
+
 TASK [打招呼] ********************************************************
 ok: [mybox] => {
     "msg": "Hello, Ops! 这是 mybox 上的第一个 Playbook"
