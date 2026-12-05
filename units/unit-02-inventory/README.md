@@ -101,16 +101,18 @@ ansible-inventory -i inventory.yml --list | head -40
 
 ```bash
 # 对本机用 local 连接方式跑 ping 模块（连通性测试的标准动作）
-ansible localhost -m ping -i inventory.yml -e "ansible_connection=local"
+# 注意：目标写 localhost（清单外的内置主机），-e 强制 local 连接；
+# inventory.yml 里的占位主机名不可连，不要拿它们做这个实验
+ansible localhost -m ping -e "ansible_connection=local"
 ```
 
 ### 2.3 用组的方式组织
 
-编辑 `lab/inventory-local.yml`，把本机放进一个组，然后：
+`inventory-local.yml` 已经把本机组织进 `workstations` 组（别名 mybox，local 连接），直接用它：
 
 ```bash
-# 只对某个组操作
-ansible localhost -m command -a "hostname" -i inventory-local.yml -e "ansible_connection=local"
+# 对组里的主机操作（组里唯一的别名是 mybox；目标也可写 workstations）
+ansible mybox -m command -a "hostname" -i inventory-local.yml
 
 # 查看所有主机的清单
 ansible-inventory -i inventory-local.yml --graph
