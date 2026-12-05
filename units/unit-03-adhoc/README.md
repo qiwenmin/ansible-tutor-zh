@@ -70,7 +70,7 @@ cat /tmp/dst.txt
 # 7. file：确保目录存在
 ansible localhost -m file -a "path=/tmp/ansible-lab dir_mode=0755 state=directory" -c local
 
-# 8. 用 inventory 的方式跑（unit-02 的组；路径相对仓库根目录）
+# 8. 用 inventory 的方式跑（unit-02 的组；在仓库根目录执行）
 ansible mybox -m ping -i units/unit-02-inventory/lab/inventory-local.yml
 # 注意这里不需要 -c local，因为清单里已声明 ansible_connection=local；
 # 目标写清单别名 mybox（组 workstations 里的主机）
