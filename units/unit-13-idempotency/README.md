@@ -135,7 +135,8 @@ ansible-playbook -i inventory.yml idempotent.yml --step
 <summary>参考答案</summary>
 
 1. 状态模块两次：changed=2 → changed=0。command 方式：可能每次 changed 或报错，RECAP 失真——这就是要修正语义的原因。
-2. `changed_when: false` + `failed_when: false` + register，然后 `when: use_pct | int > 90` 告警。
+2. `changed_when: false` + `failed_when: false` + register，然后
+   `when: df_result.stdout_lines[1].split()[4] | replace('%','') | int > 90` 告警。
 3. 语义上"代码更新了"就是变更：`changed_when: git_pull.rc == 0 and 'Already up to date' not in git_pull.stdout`（或直接解析 git 输出的文件变更数）。让 changed 如实反映"这次部署是否带来了新版本"。
 
 </details>
