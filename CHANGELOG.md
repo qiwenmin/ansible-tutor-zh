@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.77
+
+- unit-00 验证安装部分补充 `ansible-config dump --only-changed`（查看生效配置来源，
+  为以后排查"配置为什么没生效"埋下工具伏笔）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.76
 
 - references 新增"生态工具"小节：ansible-lint / ansible-navigator / molecule，
