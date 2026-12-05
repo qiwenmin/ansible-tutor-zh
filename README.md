@@ -111,8 +111,9 @@ jobs:
       - run: python3 tools/check_links.py
 ```
 
-依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——缺 pyyaml 时自动
-跳过 YAML 块校验、找不到 `bash` 时跳过 shell 块校验，其余五项照常；
+依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——
+缺 pyyaml 时自动跳过第 3 项（yaml 代码块）与第 8 项（playbook hosts，需要解析 YAML），
+找不到 `bash` 时跳过第 4 项（bash 代码块），**其余各项照常执行**；
 要得到完整校验，装一个 pyyaml 即可：
 
 ```bash
