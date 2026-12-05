@@ -5,6 +5,16 @@
 
 ---
 
+## v0.10.15 ~ v0.10.16
+
+- v0.10.15：unit-09 答案中“用 flush_handlers 确认同名 handler”的建议不准确
+  （flush_handlers 不输出调试信息），改为 `-v` 确认名字匹配与重复情况。
+- v0.10.16：check_links.py 增强：除 units README 外，resources/ 与顶层 README 的
+  相对链接也纳入检查（跳过 http/mailto/锚点）；lab 引用检查逻辑不变。
+  回归通过。
+
+---
+
 ## v0.10.7 ~ v0.10.13（持续精修轮）
 
 **评估与改动汇总**（每步一个 git 提交）：
