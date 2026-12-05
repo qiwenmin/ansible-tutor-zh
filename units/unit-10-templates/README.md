@@ -93,9 +93,9 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 ## 4. 练习
 
 1. 观察 + 验证：打开 `templates/app.conf.j2`，找出随变量变化的**所有**位置
-   （提示：一处是 `app_env` 驱动的条件段，一处是 `upstreams` 驱动的列表段）。
-   然后用 `-e` 分别以 development / 非 development 渲染两次，
-   `diff` 两份 `/tmp/lab10/app.conf`，确认条件段行为与你在模板里读到的一致。
+   （提示：有两处 `{% if %}` 和一处 `{% for %}`）。
+   然后用 `-e` 分别以 development / production 渲染两次，
+   `diff` 两份 `/tmp/lab10/app.conf`，确认每处条件/循环的行为与你在模板里读到的一致。
 2. 改造练习：给模板新增 `[cache]` 段，host 来自变量 `cache_host`（默认 `localhost`），
    仅当 `env_name == "production"` 时输出；同步在 playbook 的 vars 里加默认值。
 3. 思考题：什么情况下你会选择 `copy + content` 而不是 `template`？
@@ -106,16 +106,10 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 <details>
 <summary>参考答案</summary>
 
-1. 先说清一个容易混淆的点：**本 lab 的模板里没有 `[database]` 段**
-   （题干那句"已经包含"是早期版本的描述，与当前文件不符，以你实际打开的文件为准）。
-   当前 `app.conf.j2` 随 `env_name` 变化的是这两处：
-   - `{% if app_env != 'development' %}` 控制 `log_level` / `ssl`；
-   - `{% if upstreams | length > 0 %}` 控制 `[upstreams]` 段（来自 playbook vars 的列表）。
-
-   验证办法：
-   `ansible-playbook -i inventory.yml template-basic.yml` 与
-   `... -e "env_name=production app_env=production"` 各渲染一次，
-   `diff` 两次 `/tmp/lab10/app.conf`，确认非开发分支多出了 `log_level = warn` 与 `ssl = true`。
+1. development 渲染结果**没有** `[database]` 段；production 有
+   （`host = localhost`、`ssl = true`）。另外 `worker_processes` 也随环境变化：
+   production 分支用 `{{ ansible_processor_vcpus | default(2) }}`（按 CPU 核数），
+   其余环境固定为 1；`log_level` 相应地是 `warn` / `debug`。
 2. 模板中：`{% if env_name == "production" %}` 包裹 `[cache]` 段；
    playbook vars 加 `cache_host: localhost`，模板里用 `{{ cache_host | default('localhost') }}` 双重保险。
 3. 一次性、无变量、内容极短的字符串用 `copy: content` 更直白；任何"随环境变化"的内容都应该进模板。判断标准：内容里出现变量需求 → template。
