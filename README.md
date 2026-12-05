@@ -65,8 +65,17 @@ ansible-tutor/
 修改教程后请跑一遍回归检查：
 
 ```bash
-python3 tools/validate_lab.py   # 全部 lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 单元间链接 + lab 文件引用一致性
+python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
+python3 tools/check_links.py    # 链接 + lab 引用 + Markdown 代码块（yaml/bash）校验
+```
+
+依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑（缺 pyyaml 时自动
+跳过 YAML 块校验，链接/bash 校验照常）；要得到完整校验，装一个 pyyaml 即可：
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pyyaml
+.venv/bin/python tools/validate_lab.py
+.venv/bin/python tools/check_links.py
 ```
 
 版本管理：本仓库用 git 管理，每次迭代一个提交，遵循约定式提交规范
