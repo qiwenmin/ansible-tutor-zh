@@ -67,6 +67,9 @@ ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用�
 ## 3. 常见坑
 
 1. **`gather_facts: false` 后引用 `ansible_*`** → undefined 报错。提速和用 facts 只能二选一（或按需采集子集：`gather_facts: smart` + `gather_subset: ["!all", "hardware"]`）。
+   > 一个容易踩的细节：`gather_facts: smart` 的含义是"**缓存过就不再采**"（需要配
+   > `fact_caching`，见下面第 3 条），**不是"只采一部分"**；要按子集采得用 `gather_subset`。
+   > 另外 unit-10 的模板里用了 facts，关采集会让模板静默走 `default()` 兜底值（"能跑但不对"）。
 2. **register 的变量名打错** → 后续引用 undefined。Ansible 不会校验拼写，跑到才炸——名字用 `xxx_result` 这类统一后缀降低出错率。
 3. **facts 缓存**：`fact_caching` 配置（本教程不展开）可让 facts 跨次执行复用，大规模集群时再学。
 
