@@ -112,12 +112,13 @@ rescue: [...]       # catch（可用 ansible_failed_task）
 always: [...]       # finally
 ```
 
-## 调试四件套
+## 调试工具箱
 
 ```bash
 --check --diff              # 干跑 + 差异预览
 --step                      # 逐任务确认
 --start-at-task="任务名"     # 从某任务续跑
+--list-tasks                # 只列任务不执行
 -v / -vvvv                  # 详细度
 ```
 
