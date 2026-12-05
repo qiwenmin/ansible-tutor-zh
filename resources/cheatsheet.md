@@ -11,6 +11,7 @@
 ansible <主机/组> -m <模块> -a "<参数>"     # ad-hoc 单任务
 ansible-playbook -i <清单> <playbook.yml>   # 执行剧本
 ansible-inventory -i <清单> --graph         # 查看清单结构
+ansible-inventory -i <清单> --host <主机>   # 看该主机最终变量（仅清单层，不含 playbook vars）
 ansible-doc <模块>                          # 模块手册（离线）
 ```
 
