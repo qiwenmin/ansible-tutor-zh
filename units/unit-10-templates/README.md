@@ -78,17 +78,19 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 
 ## 4. 练习
 
-1. 修改 `app.conf.j2`：增加一段 `[database]`，host 来自变量 `db_host`（默认 `localhost`），仅当 `env_name != "development"` 时输出 `ssl = true` 行。
-2. 用 `-e` 分别以 development / production 渲染，diff 两次结果，确认条件行行为正确。
+1. 观察：当前 `app.conf.j2` **已经包含** `[database]` 段（条件 `env_name != "development"`）。
+   你的任务是验证它：用 `-e` 分别以 development / production 渲染，
+   diff 两次结果，确认条件段行为正确。
+2. 改造练习：给模板新增 `[cache]` 段，host 来自变量 `cache_host`（默认 `localhost`），
+   仅当 `env_name == "production"` 时输出；同步在 playbook 的 vars 里加默认值。
 3. 思考题：什么情况下你会选择 `copy + content` 而不是 `template`？（提示：看 unit-09 的 lab 为什么用 copy。）
 
 <details>
 <summary>参考答案</summary>
 
-1. 在模板中加：
-   `{% if env_name != "development" %}` 包裹 `[database]` 段或 ssl 行；
-   playbook 的 vars 里加 `db_host: localhost`。
-2. development 渲染结果无 ssl 行（或无整段，取决于你的写法）；production 有。
+1. development 渲染结果无 `[database]` 段；production 有（含 `ssl = true`）。
+2. 模板中：`{% if env_name == "production" %}` 包裹 `[cache]` 段；
+   playbook vars 加 `cache_host: localhost`，模板里用 `{{ cache_host | default('localhost') }}` 双重保险。
 3. 一次性、无变量、内容极短的字符串用 `copy: content` 更直白；任何"随环境变化"的内容都应该进模板。判断标准：内容里出现变量需求 → template。
 
 </details>
