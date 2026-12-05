@@ -15,6 +15,7 @@
   - playbook 的 hosts 必须能在本教程的清单里解析到（v0.10.166 起）
   - 交叉引用的 "unit-NN · 标题" 必须与真实单元目录/标题一致（v0.10.172 起）
   - 讲义里"练习 N / 自测 N"的编号不能超过该单元实际题目数（v0.10.179 起）
+  - 代码围栏必须标注语言且正确配对（v0.10.186 起）
   - lab 产物目录命名约定（v0.10.169 起）：units/unit-NN-*/lab/** 里出现的
     /tmp/labX 必须满足 X == NN，避免学员照着 lab 跑时产物散落到别处。
 """
@@ -309,6 +310,65 @@ for f in md_files:
             xref_problems += 1
 print(f"exercise xref check done, problems={xref_problems}")
 
+# 12) 非 YAML 的代码块必须标注语言（v0.10.186 起）
+#     本仓库的约定：yaml 块要过 safe_load、bash 块要过 bash -n、其余标 text。
+#     无语言的围栏会静默逃过这两项检查，所以逐个配对统计。
+fence_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    stack = []          # 已开启且未闭合的围栏语言
+    for i, line in enumerate(open(f, encoding="utf-8"), 1):
+        m = re.match(r"^\s*(`{3,})\s*(\S*)\s*$", line)
+        if not m:
+            continue
+        if stack:
+            # 闭合当前围栏
+            if m.group(1)[0] != stack[-1][0]:
+                print(f"MISMATCHED FENCE {rel}:{i}: 闭合标记与开启的 ``{stack[-1][0]} 不匹配")
+                fence_problems += 1
+            if m.group(2):
+                print(f"CLOSE FENCE WITH LABEL {rel}:{i}: 闭合行不应带语言标记（{m.group(2)}）")
+                fence_problems += 1
+            stack.pop()
+        else:
+            if not m.group(2):
+                print(f"UNLABELLED FENCE {rel}:{i}: 围栏没有标注语言（本仓库要求 yaml/bash/text 三选一）")
+                fence_problems += 1
+            stack.append((m.group(1)[0], i))
+    for ch, i in stack:  # 文件结束仍未闭合
+        print(f"UNCLOSED FENCE {rel}:{i}: 开启了 ``{ch} 但文件结束都没闭合")
+        fence_problems += 1
+
+# 12) 非 YAML 的代码块必须标注语言（v0.10.186 起）
+#     本仓库的约定：yaml 块要过 safe_load、bash 块要过 bash -n、其余标 text。
+#     无语言的围栏会静默逃过这两项检查，所以逐个配对统计。
+fence_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    stack = []          # 已开启且未闭合的围栏语言
+    for i, line in enumerate(open(f, encoding="utf-8"), 1):
+        m = re.match(r"^\s*(`{3,})\s*(\S*)\s*$", line)
+        if not m:
+            continue
+        if stack:
+            # 闭合当前围栏
+            if m.group(1)[0] != stack[-1][0]:
+                print(f"MISMATCHED FENCE {rel}:{i}: 闭合标记与开启的 ``{stack[-1][0]} 不匹配")
+                fence_problems += 1
+            if m.group(2):
+                print(f"CLOSE FENCE WITH LABEL {rel}:{i}: 闭合行不应带语言标记（{m.group(2)}）")
+                fence_problems += 1
+            stack.pop()
+        else:
+            if not m.group(2):
+                print(f"UNLABELLED FENCE {rel}:{i}: 围栏没有标注语言（本仓库要求 yaml/bash/text 三选一）")
+                fence_problems += 1
+            stack.append((m.group(1)[0], i))
+    for ch, i in stack:  # 文件结束仍未闭合
+        print(f"UNCLOSED FENCE {rel}:{i}: 开启了 ``{ch} 但文件结束都没闭合")
+        fence_problems += 1
+print(f"fence label check done, problems={fence_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
-               or path_problems or ref_problems or xref_problems) else 0)
+               or path_problems or ref_problems or xref_problems
+               or fence_problems) else 0)

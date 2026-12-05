@@ -14,7 +14,7 @@
 
 单文件 playbook 的膨胀路径你一定似曾相识：
 
-```
+```text
 hello.yml (50 行) → deploy.yml (300 行) → 三个项目共享一半任务 →
 复制粘贴 → 修复 bug 要改三处 → 没人敢动
 ```
@@ -23,7 +23,7 @@ hello.yml (50 行) → deploy.yml (300 行) → 三个项目共享一半任务 �
 
 ### 标准目录结构（本单元只学最小集）
 
-```
+```text
 roles/
 └── webserver/                 # role 名
     ├── tasks/

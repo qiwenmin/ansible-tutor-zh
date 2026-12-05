@@ -20,7 +20,7 @@
 
 ## 2. 项目结构（lab/ 下）
 
-```
+```text
 lab/
 ├── inventory.yml              # mybox（local 连接）
 ├── group_vars/

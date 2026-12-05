@@ -84,7 +84,7 @@ ansible.builtin.lineinfile: {path: ..., line: "...", state: present}  # 确保�
 
 ## Handler 链条
 
-```
+```text
 task changed=true → notify 登记 → play 末尾统一执行（去重）
 task ok（无变化）→ 不登记 → 不执行
 task 被 when 跳过 → 不登记 → 不执行
@@ -92,7 +92,7 @@ task 被 when 跳过 → 不登记 → 不执行
 
 ## Role 目录约定
 
-```
+```text
 roles/<name>/
 ├── tasks/main.yml       # 入口（必须）
 ├── defaults/main.yml    # 默认变量（优先级最低，可被覆盖）
