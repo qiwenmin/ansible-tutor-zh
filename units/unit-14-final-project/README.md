@@ -103,7 +103,8 @@ rm -rf /tmp/lab14
 
 1. 模板/复制任务的源内容没变 → 任务结果 ok（非 changed）→ notify 不登记 → handler 队列空 → 不执行。链条：内容一致 → changed=false → 无通知 → 无执行。
 2. 改动：inventory（50 台主机清单）、可能新增 group_vars（分环境/分机房）。不改：role 源码、模板、tasks 逻辑、site.yml——这正是"一套代码多套环境"的含义。
-3. 不会真写。--check 只报告差异。真跑一次是验证 check 模式没覆盖的副作用（如 handler、command 任务、文件权限的边界情况）。
+3. 不会真写。--check 只报告差异。真跑一次是验证 check 模式没覆盖的副作用
+   （如 handler 在干跑下不执行、command 任务行为有限、文件权限的边界情况）。
 
 </details>
 
