@@ -33,6 +33,8 @@ when: item in ["a", "b", "c"]
 when: (env_name == "prod" or env_name == "canary") and tier == "web"
 when: ansible_memtotal_mb | int > 4096     # 注意类型：facts 有时是字符串
 when: http_result.status_code == 200       # register 结果参与判断（register 见 unit-06）
+# ↑ 注：status_code 来自 uri 模块（本教程未展开），这里只为说明"register 结果可以逐字段判断"；
+#   unit-07 lab 里实际演示的是 stat 模块的 .stat.exists。
 ```
 
 ### 为什么 when 不用 `{{ }}`
