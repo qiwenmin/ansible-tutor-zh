@@ -1,6 +1,6 @@
 ---
 # 引用 role 的主入口 —— 生产项目的 site.yml 就长这样
-- name:  workstation 初始化
+- name: workstation 初始化
   hosts: workstations
   roles:
     - webserver
