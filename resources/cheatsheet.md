@@ -44,6 +44,7 @@ ansible.builtin.service:  {name: nginx, state: started|reloaded}
 ansible.builtin.debug:    {msg: "..."}                               # 打印
 ansible.builtin.stat:     {path: ...}  → register 后 .stat.exists
 ansible.builtin.slurp:    {src: ...}   → 读回文件内容（base64，用 b64decode）
+ansible.builtin.lineinfile: {path: ..., line: "...", state: present}  # 确保某行存在（幂等）
 ```
 
 ## when / loop 语法对比
