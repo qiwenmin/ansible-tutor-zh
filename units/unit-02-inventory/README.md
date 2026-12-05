@@ -134,9 +134,10 @@ ansible-inventory -i inventory-local.yml --graph
 
 1. 用 YAML 格式重写 `inventory.ini`（新建文件 `lab/exercise.yml`，自己写，不要直接抄答案），保持分组结构一致。
 2. 用 `ansible-inventory --list` 验证你的 YAML 版本解析结果与原 INI 一致。
-   注意对比口径：你的 `exercise.yml` 是照 `inventory.ini` 抄的结构（占位主机名），
-   而 `lab/inventory.yml` 是讲义里的示例，两者主机不同——**比结构与变量，不比逐字节**。
-   练习 2 的自洽对照是 `-i lab/inventory.ini` vs `-i lab/exercise.yml`。
+   注意对比口径：**只比结构与变量，不比逐字节**——
+   - `lab/exercise.yml`（你写的）应当与 `lab/inventory.ini` 一致，这是本题的对照；
+   - `lab/inventory.yml` 是讲义里的另一份示例（同样的分组形状），
+     可以拿它当"第三种写法"参考，但它的注释更多、不是你要交的答案。
 3. 思考题：如果 web1 和 web2 是同一台机器在不同环境（测试/生产）的角色，你会怎么组织 inventory？
 
 <details>
