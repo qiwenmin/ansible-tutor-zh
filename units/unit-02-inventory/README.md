@@ -45,12 +45,20 @@ all:
   children:
     webservers:
       hosts:
-        web1:
+        web1.example.com:
+        web2.example.com:
           ansible_host: 10.0.0.11
           http_port: 8080
+    dbservers:
+      hosts:
+        db1.example.com:
+          ansible_user: ops
     production:
       children:
         webservers:
+        dbservers:
+      vars:
+        env_name: production
 ```
 
 ### 关键内置变量
