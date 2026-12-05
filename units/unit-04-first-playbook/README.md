@@ -42,8 +42,17 @@ ok: [mybox] => {
     "msg": "Hello, Ops! 这是 mybox 上的第一个 Playbook"
 }
 
+TASK [显示 Ansible 版本（来自 facts）] ************************************
+ok: [mybox] => { ... }
+
+TASK [显示目标机主机名] ************************************************
+ok: [mybox] => { ... }
+
+TASK [打印主机名] ******************************************************
+ok: [mybox] => { ... }
+
 PLAY RECAP *************************************************************
-mybox    : ok=2  changed=0  unreachable=0  failed=0  skipped=0  rescued=0  ignored=0
+mybox    : ok=5  changed=0  unreachable=0  failed=0  skipped=0  rescued=0  ignored=0
 ```
 
 > 输出里的主机名是清单里的名字（mybox），不是你机器的真实 hostname。
