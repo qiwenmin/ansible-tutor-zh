@@ -126,7 +126,9 @@ ansible-playbook -i inventory.yml idempotent.yml --step
 ## 6. 练习
 
 1. 运行 `idempotent.yml` 两次，记录两次 changed 数。然后破坏幂等（把 `file` 任务改成 `command: mkdir -p /tmp/lab13-x` 并用默认 changed 语义），再跑两次观察差异。
-2. 给 `semantic.yml` 加一个任务：`df -h /` 检查磁盘，要求"永远不算变更、命令失败也不中断"，并用 register 结果判断使用率超过 90% 时打印告警（解析 df 输出可用 `stdout_lines[1].split()[4]`）。
+2. 给 `semantic.yml` 加一个任务：`df -h /` 检查磁盘，要求"永远不算变更、命令失败也不中断"，并用 register 结果判断使用率超过 90% 时打印告警。
+   解析提示：`stdout_lines[1].split()[4]` 拿到的是带 % 的字符串（如 `42%`），
+   比较前先 `| replace('%','') | int` 去掉百分号再转数字。
 3. 思考题：生产部署脚本里，"拉取最新代码"（git pull）这一步应该幂等吗？`changed_when` 怎么定？
 
 <details>
