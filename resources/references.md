@@ -52,7 +52,10 @@
 
 | 本教程单元 | 推荐官方文档章节 |
 |-----------|----------------|
+| unit-00 环境搭建 | intro/gettingstarted（install_guide/installation） |
+| unit-01 概念 | intro/ansible_core / intro/intro_network_infrastructure |
 | unit-02 inventory | inventory_guide/intro_inventory |
+| unit-03 ad-hoc | intro/adhoc_commands |
 | unit-04 playbook 入门 | playbook_guide/playbooks_intro |
 | unit-05 变量 | playbook_guide/playbooks_variables |
 | unit-06 facts | playbook_guide/playbooks_vars_facts |
