@@ -37,6 +37,12 @@ msg: "{{ 'a' if flag else 'b' }}"    # 表达式（Jinja2）
 when: http_port is defined           # 测试（tests）
 ```
 
+常用过滤器（unit-10 模板里也会用，先混脸熟）：`default`、`upper/lower`、`join`、
+`int/float`、`trim`、`list`、`to_json`。完整清单用 `ansible-doc <模块>` 查模块文档底部。
+
+> 变量与 facts 的关系：vars 是你显式定义的，facts 是 Ansible 自动采集的（unit-06），
+> 两者在引用语法上完全一样，区别只在来源与优先级层。
+
 `{{ }}` 是 Jinja2 模板语法——Ansible 的模板引擎，前端同学写 Vue/Jinja/Handlebars 都会很快上手。
 
 ## 2. 实践
