@@ -86,7 +86,7 @@ ansible localhost -m command -a "uptime" -c local
 | `ansible: command not found` | 检查 pipx 的 bin 目录是否在 PATH：`pipx ensurepath` |
 | 公司网络装不上 | 配置 pip 镜像源，或从内网 PyPI 安装 |
 | 提示缺少 `sshpass` 等 | 本教程用 local connection，不需要；真用 SSH 时再装 |
-| 中国大陆网络下载慢 | pip 配置国内镜像（如清华、阿里云），见单位内参考链接 |
+| 中国大陆网络下载慢 | pip 配置国内镜像（清华/阿里云），见 [references 的国内镜像小节](../../resources/references.md) |
 
 ## 5. 自测
 
