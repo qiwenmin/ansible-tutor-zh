@@ -33,6 +33,17 @@ task vars  >  play vars
 role vars  >  group_vars
 ```
 
+## facts 常用字段
+
+```yaml
+ansible_os_family              # Debian / RedHat / MacOS（跨发行版判断首选）
+ansible_memtotal_mb            # 内存 MB（字符串，比较前 | int）
+ansible_default_ipv4.address   # 默认网卡 IP
+ansible_processor_vcpus        # CPU 核数（模板里按核数拉 worker 用）
+```
+
+> 字段名随平台变化，写 Playbook 前先 `ansible <主机> -m setup` 实测，不要背。
+
 ## 高频模块
 
 ```yaml
