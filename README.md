@@ -82,6 +82,25 @@ python3 tools/check_links.py    # 八项一致性检查（见下方说明）
 | 7 | 练习编号 | 各 README 练习/自测小节编号是否 1..n 连续 |
 | 8 | playbook hosts | `hosts:` 指向的组/主机是否在清单里存在 |
 
+接入 CI 的形态（任选其一即可，两个工具都很轻）：
+
+```yaml
+# .github/workflows/lint.yml（示意）
+name: lint
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyyaml
+      - run: python3 tools/validate_lab.py
+      - run: python3 tools/check_links.py
+```
+
 依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——缺 pyyaml 时自动
 跳过 YAML 块校验、找不到 `bash` 时跳过 shell 块校验，其余五项照常；
 要得到完整校验，装一个 pyyaml 即可：
