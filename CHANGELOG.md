@@ -5,6 +5,28 @@
 
 ---
 
+## v0.10.7 ~ v0.10.13（持续精修轮）
+
+**评估与改动汇总**（每步一个 git 提交）：
+
+- v0.10.7：README 路径约定说明（相对路径均相对单元 lab/ 目录）；
+  unit-00 脚本路径修正 + 国内镜像提示。
+- v0.10.8：references 增加“国内镜像与加速”小节（PyPI 镜像、docs.ansible.com
+  应急方案、GitHub 镜像）；单元↔官方文档映射表补全（blocks/error_handling/tags）。
+- v0.10.9：unit-14 讨论点补充两种修法提示（去时间戳 / changed_when）。
+- v0.10.10：unit-01 修正两处表述：“拉模式推送工具”→“推送式（push-based）”；
+  “Windows 之外的非SSH场景 very少”中英混杂句重写；
+  下一站链接标题与实际单元标题对齐；CI 示例命令参数顺序修正。
+- v0.10.11：unit-05 vars-basic.yml 最后一个任务的“取消注释试试”指向不明，
+  改为明确的 when + is defined 安全写法演示，并点明与 unit-07 的呼应。
+- v0.10.12：unit-13 semantic.yml 的 `command: grep -q ...` 补充参数切分说明
+  （command 按空格切分，-q 作为独立参数是安全的；需 shell 特性才换 shell）。
+- v0.10.13：unit-14 结业引导扩充：速记卡复习 + 指向真实测试机的迁移步骤。
+
+**回归**：validate_lab（49 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.6（CHANGELOG 排序统一）
 
 **评估发现**：CHANGELOG 中 v0.1.0~v0.3.0 为正序、其余为倒序，
