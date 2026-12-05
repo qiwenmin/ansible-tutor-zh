@@ -43,6 +43,7 @@ ansible.builtin.package:  {name: nginx, state: present}              # 装包
 ansible.builtin.service:  {name: nginx, state: started|reloaded}
 ansible.builtin.debug:    {msg: "..."}                               # 打印
 ansible.builtin.stat:     {path: ...}  → register 后 .stat.exists
+ansible.builtin.slurp:    {src: ...}   → 读回文件内容（base64，用 b64decode）
 ```
 
 ## when / loop 语法对比
