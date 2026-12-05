@@ -112,6 +112,9 @@ rescue: [...]       # catch（可用 ansible_failed_task）
 always: [...]       # finally
 ```
 
+前置校验不通过就主动中断：`ansible.builtin.fail` + `when`；
+`ignore_errors: true` 只是跳过失败继续，能用 block/rescue 就别用它。
+
 ## 调试工具箱
 
 ```bash
