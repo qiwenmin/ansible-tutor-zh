@@ -12,6 +12,7 @@
     连接类变量与少量白名单除外）——专治"字段名记错/编造"
   - 顶层 README 路线图的单元数、时长与单元 README 的"预计时长"一致（v0.10.150 起）
   - 各 README 练习/自测小节的题目编号必须 1..n 连续（v0.10.159 起）
+  - playbook 的 hosts 必须能在本教程的清单里解析到（v0.10.166 起）
 """
 import glob
 import os
@@ -126,6 +127,9 @@ ALLOWED_MENTIONS = {
 lab_text = ""
 for f in glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=True):
     lab_text += open(f, encoding="utf-8").read()
+inv_text = ""
+for f in glob.glob(os.path.join(root, "units", "**", "inventory*"), recursive=True):
+    inv_text += open(f, encoding="utf-8").read()
 field_problems = 0
 for f in md_files:
     rel = os.path.relpath(f, root)
@@ -194,5 +198,43 @@ for f in md_files:
             num_problems += 1
 print(f"exercise numbering check done, problems={num_problems}")
 
+# 8) playbook 的 hosts 必须能在本单元清单里解析到（v0.10.166 起）
+#    本教程全部使用本地回环清单，host/group 名字对不上是最常见的"跑不起来"原因。
+#    清单里实际定义的名字（unit-02 的示例清单 + 各单元 lab 清单）：
+KNOWN_GROUPS = {
+    "all", "ungrouped", "workstations", "mybox", "localhost",
+    # unit-02 的教学示例清单（inventory.yml / inventory.ini）里出现的名字
+    "webservers", "dbservers", "production",
+}
+play_problems = 0
+for f in sorted(glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=True)):
+    rel = os.path.relpath(f, root)
+    if yaml is None:
+        print("playbook host check skipped: 需要 pyyaml")
+        break
+    try:
+        docs = list(yaml.safe_load_all(open(f, encoding="utf-8")))
+    except yaml.YAMLError:
+        continue    # 语法问题交给 validate_lab 报
+    if not docs:
+        continue
+    for doc in docs:
+        if not isinstance(doc, list):
+            continue
+        for play in doc:
+            if not isinstance(play, dict) or "hosts" not in play:
+                continue
+            for token in str(play["hosts"]).replace(":", " ").split():
+                if token.startswith("!"):
+                    continue    # 排除语法（:group、!all 等）不校验
+                if token in KNOWN_GROUPS:
+                    continue
+                # 退一步：任何 lab/README 里出现过的组名/主机名也算认得
+                if token in inv_text:
+                    continue
+                print(f"UNKNOWN HOST/GROUP {rel}: {token}（不在 KNOWN_GROUPS，也未在任何清单/讲义里出现）")
+                play_problems += 1
+print(f"playbook host check done, problems={play_problems}")
+
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
-               or meta_problems or num_problems) else 0)
+               or meta_problems or num_problems or play_problems) else 0)
