@@ -59,7 +59,7 @@ mybox    : ok=5  changed=0  unreachable=0  failed=0  skipped=0  rescued=0  ignor
 ```
 
 > 输出里的主机名是清单里的名字（mybox），不是你机器的真实 hostname。
-> 想确认真实主机名，用 unit-04 lab 里的 `command: hostname` 任务看。
+> 想确认真实主机名，看本单元 lab 里的 `command: hostname` 任务输出。
 
 **PLAY RECAP 是每次执行的体检报告**，重点盯 `failed` 和 `unreachable`。
 
