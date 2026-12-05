@@ -10,6 +10,17 @@
 
 ---
 
+## v0.10.62 ~ v0.10.64
+
+- v0.10.62：unit-03 实践 8 的目标从 localhost 改为清单别名 mybox（与注释"清单已声明 local 连接"一致）。
+- v0.10.63：unit-04 示例输出的 RECAP 修正为 ok=5（gather_facts + 4 个任务，
+  原 ok=2 与 hello.yml 实际任务数不符），并补全中间两个 TASK 头。
+- v0.10.64：unit-13 练习 1 答案明确两次 changed 的具体构成（第一次 changed=2，第二次 changed=0）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.59 ~ v0.10.61
 
 - v0.10.59：unit-02 README 的 YAML 示例与 lab/inventory.yml 实际内容同步
