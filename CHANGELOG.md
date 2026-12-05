@@ -10,6 +10,42 @@
 
 ---
 
+## v0.10.180 ~ v0.10.184
+
+### v0.10.180 ~ v0.10.182（继续用检查器当"照妖镜"）
+
+- v0.10.180 unit-14 验收清单第 2 项细化到模板的**实际分支与段落**
+  （去掉了 `log_level = debug`、出现 `log_level = warn` 与 `ssl = true`、`[upstreams]` 来自 group_vars 循环），
+  而不是只说"env/port 对了"。
+- v0.10.181 unit-04 练习 1 的答案原本写"`debug` 打印 `ansible_version.string`"，
+  但 `hello.yml` 里**已经有这个任务**——答案与题干自相矛盾。改为"换一个字段"。
+  写新答案时**第 5 项检查立刻抓到 `ansible_nodename` 未在任何 lab 出现**：
+  于是给 `show-facts.yml` 补了一个真实打印 `ansible_nodename` / `ansible_distribution` /
+  `ansible_distribution_version` 的任务。**这就是"检查器逼出真问题"的又一次现场。**
+- v0.10.182 unit-06 字段表里的 `ansible_hostname` 全仓库没有任何 lab 用到（写飘了），
+  改为 lab 中真实使用的 `ansible_nodename`；并在字段表下写明
+  **"讲义写出的字段名，`show-facts.yml` 都会真的打印一次"**这条仓库约定由第 5 项检查把关。
+
+### v0.10.183 ~ v0.10.184（优先级口径的第三次统一）
+
+unit-05 的"日常够用版"表格是列式的（inventory 层 / play-role 层 / 执行层 / 命令行），
+但表下的说明写"同一列内数字越小优先级越高"——表里根本没有数字；
+而且"执行层"把 `vars_files` 排在 `role 参数` 与 `task 参数` 之前，与它自己的说明互相矛盾。
+
+- v0.10.183 **重写为"最常撞车三组"表格**（`-e` > `host_vars/group_vars`、
+  `task vars` > `play vars`、`role vars` > `group_vars/host_vars`），
+  这正是 cheatsheet 与讲义其余部分一直在用的口径；另补两条易错边界
+  （`group_vars/all` 与具体组的次序、`host_vars` 与 `group_vars` 同名时主机层赢）。
+  练习 1 增加"用 `--host` 与 playbook 输出分别看不同层"的进阶验证，答案同步展开。
+- v0.10.184 unit-11 的"变量优先级中的 role 位置"原本是一张
+  `... > role vars > ... > group_vars/host_vars > ... > role defaults` 的省略号图，
+  `...` 到底代表什么无从判断。改为沿用 unit-05 三组口径的两行表，并给出
+  "通用 role 把变量全放 defaults"的一句话结论。
+
+**回归**：validate_lab（50 文件）+ check_links（十一项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.173 ~ v0.10.179
 
 ### v0.10.173 ~ v0.10.174（troubleshooting 扩容 + 导航）
