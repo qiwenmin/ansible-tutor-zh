@@ -7,7 +7,7 @@
   tasks:
     - name: 所有环境都执行
       ansible.builtin.debug:
-        msg: " hello 总在"
+        msg: "hello 总在"
 
     - name: 仅 development
       ansible.builtin.debug:
