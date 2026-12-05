@@ -4,13 +4,15 @@
 
 ---
 
-## 1. `Failed to ... matching supplied host pattern` / `provided hosts list is empty`
+## 1. `Could not match supplied host pattern` / `provided hosts list is empty`
 
 **原因**：`hosts:` 写的组/主机在 inventory 里不存在，或忘了 `-i` 指定清单。
 **修法**：
 - `ansible-inventory -i <清单> --graph` 看清单到底解析出了什么；
 - 检查组名拼写、YAML 清单是否有 `all:` 根节点；
 - 注意本教程的主机别名是 `mybox`（组 `workstations`），不是 localhost。
+- 真实报错形如：`[WARNING]: Could not match supplied host pattern, ignoring: prod`，
+  后面紧跟 `provided hosts list is empty, only localhost is available`。
 
 ## 2. `Syntax Error while loading YAML` / `mapping values are not allowed here`
 
