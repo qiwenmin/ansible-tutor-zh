@@ -43,6 +43,17 @@
 常用过滤器（unit-10 模板里也会用，先混脸熟）：`default`、`upper/lower`、`join`、
 `int/float`、`trim`、`list`、`to_json`。完整清单用 `ansible-doc <模块>` 查模块文档底部。
 
+> 想把表达式结果存成变量复用（而不是在多处重复写长表达式），用 `ansible.builtin.set_fact`：
+>
+> ```yaml
+> - name: 把拼出来的路径存成变量
+>   ansible.builtin.set_fact:
+>     app_dir: "{{ deploy_root }}/{{ env_name }}"
+> ```
+>
+> 它与 `vars:` 的区别：`set_fact` 是**运行时**赋值（能引用 register/facts 结果），
+> 作用域为当前主机 + 当前 play。unit-07 里也用它拆过复杂条件。
+
 > 变量与 facts 的关系：vars 是你显式定义的，facts 是 Ansible 自动采集的（unit-06），
 > 两者在引用语法上完全一样，区别只在来源与优先级层。
 
