@@ -32,7 +32,7 @@ web2.example.com ansible_host=10.0.0.11 http_port=8080
 [dbservers]
 db1.example.com ansible_user=ops
 
-# 组也能嵌套组
+# 嵌套组：组也能当"父组"（:children 后面跟子组名，不加引号）
 [production:children]
 webservers
 dbservers

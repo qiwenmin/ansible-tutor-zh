@@ -97,7 +97,7 @@ rm -rf /tmp/lab14
 5. 写一个 Makefile 封装常用命令：`make deploy`、`make check`、`make lint`。
    参考形状（注意 Makefile 的命令行**必须用 Tab 缩进**，写空格会报 `missing separator`）：
 
-   ```makefile
+   ```text
    ANSIBLE := ansible-playbook -i inventory.yml site.yml
 
    deploy:            ## 真跑部署

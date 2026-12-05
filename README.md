@@ -67,10 +67,10 @@ ansible-tutor/
 
 ```bash
 python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 十二项一致性检查（见下方说明）
+python3 tools/check_links.py    # 十三项一致性检查（见下方说明）
 ```
 
-`check_links.py` 依次检查这 12 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
+`check_links.py` 依次检查这 13 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
 
 | # | 检查项 | 抓什么 |
 |---|--------|--------|
@@ -86,7 +86,9 @@ python3 tools/check_links.py    # 十二项一致性检查（见下方说明）
 | 10 | 单元交叉引用 | `unit-NN · 标题` 形式的引用是否与真实单元标题一致 |
 | 11 | 练习编号指代 | 讲义里"练习 N / 自测 N"不超过该单元实际题目数 |
 | 12 | 代码围栏 | 围栏必须标注语言（yaml/bash/text）且成对闭合 |
+| 13 | 围栏语言白名单 | 只允许 `yaml`/`bash`/`text`；`ini`/`jinja` 属显式豁免 |
 | 12 | 代码围栏 | 围栏必须标注语言（yaml/bash/text）且成对闭合 |
+| 13 | 围栏语言白名单 | 只允许 `yaml`/`bash`/`text`；`ini`/`jinja` 属显式豁免 |
 
 接入 CI 的形态（任选其一即可，两个工具都很轻）：
 

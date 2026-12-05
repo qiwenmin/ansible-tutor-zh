@@ -368,7 +368,34 @@ for f in md_files:
         print(f"UNCLOSED FENCE {rel}:{i}: 开启了 ``{ch} 但文件结束都没闭合")
         fence_problems += 1
 print(f"fence label check done, problems={fence_problems}")
+
+# 13) 围栏语言白名单（v0.10.187 起）
+#     只有 yaml / bash / text 三种会被内容校验；其他语言标注等于"没校验"，
+#     要么改成 text，要么真的补上对应的校验能力。
+#   - ALLOWED_LANGS：会被内容校验的语言
+#   - KNOWN_LANGS：允许出现但本仓库不做内容校验（语法高亮仍有意义），逐个写明为什么不校验
+ALLOWED_LANGS = {"yaml", "bash", "text"}
+KNOWN_LANGS = {
+    # ini：ANSI 风格清单（ansible 专有方言，不是通用 INI 标准）；
+    #      仓库里唯一的 ini 是教学对照用，内容靠人工核对
+    "ini",
+    # jinja：Jinja2 片段刻意留了 {{ x }} 占位，直接渲染不成合法文件
+    "jinja",
+    # makefile：本仓库没有 makefile，这条只是防止将来误加时没人注意
+    "makefile",
+}
+lang_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    for i, line in enumerate(open(f, encoding="utf-8"), 1):
+        m = re.match(r"^\s*```+\s*(\S*)\s*$", line)
+        if m and m.group(1) and m.group(1) not in ALLOWED_LANGS | KNOWN_LANGS:
+            print(f"UNCHECKED LANG {rel}:{i}: 围栏标了 {m.group(1)}，"
+                  f"但本仓库只校验 {'/'.join(sorted(ALLOWED_LANGS))}；"
+                  f"不是可执行内容就改标 text")
+            lang_problems += 1
+print(f"fence lang whitelist check done, problems={lang_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
-               or fence_problems) else 0)
+               or fence_problems or lang_problems) else 0)
