@@ -80,6 +80,9 @@
 ```bash
 # 干跑 + 差异：改配置前先看"将会改什么"
 ansible-playbook site.yml --check --diff
+# ⚠️ 两条限制：① command/shell 任务在干跑下不执行，依赖它输出的后续任务可能报
+#    undefined；② handler 不执行，所以 --check 看不出"配置变了会不会重启"。
+#    结论：--check 用来审查意图，不能代替真跑验收（详见 troubleshooting 第 13 类）。
 
 # 从某个任务继续（上次失败的地方）
 ansible-playbook site.yml --start-at-task="渲染应用配置"
