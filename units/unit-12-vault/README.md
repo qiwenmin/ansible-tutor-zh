@@ -29,6 +29,9 @@ ansible-vault rekey secrets.yml        # 换密码
 # 执行带 vault 的 playbook
 ansible-playbook site.yml --ask-vault-pass          # 交互输密码
 ansible-playbook site.yml --vault-password-file ~/.vault_pass   # 从文件读（CI 用）
+
+# 多密码源：不同环境用不同密码，按 label 引用
+ansible-playbook site.yml --vault-id dev@~/.vault_pass_dev --vault-id prod@~/.vault_pass_prod
 ```
 
 ### 生产模式（CI/CD）
