@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.78
+
+- unit-00 常见问题中"国内镜像"从模糊指向（"见单位内参考链接"）
+  改为明确链接到 references 的国内镜像小节。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.77
 
 - unit-00 验证安装部分补充 `ansible-config dump --only-changed`（查看生效配置来源，
