@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.107
+
+- unit-12 常见坑第 4 条的自引用修正（"unit-12 lab" → "本单元 lab"，
+  在 unit-12 内部再说 unit-12 是冗余且易让学员误以为是别的单元）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.106
 
 - unit-07 示例中 register 行的注释更明确（"register 见 unit-06"，
