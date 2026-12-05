@@ -78,6 +78,8 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 3. **渲染结果不可控地变了**：模板改动 = 配置改动。上线前 `--check --diff` 先看差异。
 4. **`dest` 权限**：敏感配置（含密钥）记得 `mode: "0600"` + `owner`。
 5. **嵌套引号**：`{{ dict["key"] }}` 在双引号 YAML 值里会打架——改用 `{{ dict.key }}` 或整体单引号。
+6. **渲染结果直接上线风险**：模板模块支持 `validate: <命令>`，渲染到临时文件后先跑
+   校验命令（如 `nginx -t -c %s`），不通过就不落盘——生产项目的 nginx/ssh 配置模板建议加上。
 
 ## 4. 练习
 
