@@ -30,11 +30,15 @@ ansible-doc <模块>                          # 模块手册（离线）
 
 ## 变量优先级（最常撞车三组）
 
-```
+> 与 unit-05 第 1 节、unit-11 的 role 优先级表用的是同一套口径。
+
+```text
 -e  >  host_vars/group_vars  >  role defaults
 task vars  >  play vars
-role vars  >  group_vars
+role vars  >  group_vars/host_vars
 ```
+
+边界两条：`group_vars/all` < `group_vars/<组>`；同名变量 `host_vars` > `group_vars`。
 
 ## facts 常用字段
 
@@ -92,7 +96,7 @@ task 被 when 跳过 → 不登记 → 不执行
 roles/<name>/
 ├── tasks/main.yml       # 入口（必须）
 ├── defaults/main.yml    # 默认变量（优先级最低，可被覆盖）
-├── vars/main.yml        # role 变量（优先级高于 defaults）
+├── vars/main.yml        # role 变量（高于 defaults，也高于 group_vars：会覆盖环境配置）
 ├── templates/           # *.j2 模板
 ├── files/               # 静态文件
 ├── handlers/main.yml    # 处理器
