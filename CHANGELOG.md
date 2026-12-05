@@ -10,6 +10,19 @@
 
 ---
 
+## v0.10.210
+
+### 复核确认（无改动）
+
+- unit-03 第 8 步的 ad-hoc 示例已经写了"在仓库根目录执行"，且说明了
+  "清单里已声明 `ansible_connection=local`，所以不需要 `-c local`"——
+  这一度是我怀疑的漏点，复核后确认不存在，不做无谓改动。
+- 顺带确认 unit-02 的 `inventory-local.yml` 与 unit-03 的引用路径一致。
+
+**回归**：validate_lab（52 文件）+ check_links（十七项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.209
 
 ### 第 17 项检查：lab YAML 的 Tab 缩进（可读版报错）
