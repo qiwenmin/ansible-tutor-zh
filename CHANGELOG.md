@@ -60,6 +60,25 @@
 
 ---
 
+## v0.9.1（git 化 + 清单扩展名统一）
+
+**评估发现**：
+1. 教程尚未纳入版本管理，迭代无法回溯——不符合“每次迭代记录版本”的要求。
+2. 多个 lab 的 inventory 文件是 YAML 内容但用 `.ini` 扩展名，
+   ansible 执行时会报格式探测 warning，影响新手体验。
+3. validate_lab 把 `.pi/sandbox.json` 等非教学内容也扫了（49 文件中含杂项）。
+
+**决策**：
+1. `git init`，首次提交作为 v0.9.0 基线；后续每次迭代一个提交，
+   提交信息遵循约定式提交规范（feat/fix/docs/refactor/chore）。
+2. 批量重命名：YAML 内容的清单统一 `.yml` 扩展名（unit-04~14 + unit-02 的
+   inventory-local）；unit-02 的真 INI 示例（inventory.ini）保留不变——
+   它正是教学目的本身。所有 README 引用同步更新。
+3. validate_lab 的扫描范围限定为 `units/**` 下的 yml（排除非教学内容），
+   下一轮实施。
+
+---
+
 ## v0.9.0（收尾审计轮）
 
 **评估发现（全库终审）**：

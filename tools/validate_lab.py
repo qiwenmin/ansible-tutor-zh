@@ -14,7 +14,8 @@ except ImportError:
     sys.exit(2)
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files = sorted(glob.glob(os.path.join(root, "units/**/*.yml"), recursive=True))
+files = sorted(glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=True))
+# 只扫 units/ 下的 yml，避免把工具/配置类文件误计入
 
 errors = 0
 for f in files:
