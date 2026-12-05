@@ -36,6 +36,10 @@ db1.example.com ansible_user=ops
 [production:children]
 webservers
 dbservers
+
+# :vars 段定义组变量
+[production:vars]
+env_name=production
 ```
 
 ### YAML 写法（lab/inventory.yml，与上面的 INI 等价）
