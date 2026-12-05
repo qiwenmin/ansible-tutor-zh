@@ -74,7 +74,16 @@
 **原因**：`notify` 与 handler 的 `name` 字符串不完全一致；或被通知的 task 结果是 ok（无变化）。
 **修法**：
 - 名字逐字符比对（含空格大小写）；
-- 确认 task 真的 changed：`-v` 看输出里的 `changed:` 标记。
+- 确认 task 真的 changed：`-v` 看输出里的 `changed:` 标记；
+- 检查是否有同名 handler 互相覆盖（同名只保留一个）。
+
+## 11. `Found variable ... but the value contains embedded newline` / 奇怪的空格
+
+**原因**：YAML 值里混入了不可见字符（Tab、全角空格、从网页复制的空白）。
+**修法**：
+- 用 `cat -A <文件>` 检查不可见字符（Tab 显示为 ^I）；
+- 从网页/聊天工具复制 YAML 时先过一遍纯文本编辑器；
+- 本教程 lab 均经过校验，若你自建文件出现此问题，优先怀疑复制粘贴。
 
 ---
 
