@@ -63,3 +63,6 @@ ansible-tutor/
 python3 tools/validate_lab.py   # 全部 lab YAML 语法校验（需 pyyaml）
 python3 tools/check_links.py    # 单元间链接 + lab 文件引用一致性
 ```
+
+版本管理：本仓库用 git 管理，每次迭代一个提交，遵循约定式提交规范
+（feat / fix / docs / refactor / chore），迭代细节见 CHANGELOG.md。
