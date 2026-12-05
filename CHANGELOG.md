@@ -10,6 +10,17 @@
 
 ---
 
+## v0.10.97 ~ v0.10.99
+
+- vault 多密码源（`--vault-id dev@... --vault-id prod@...`）补进 unit-12 核心操作
+  与 cheatsheet（unit-12 常见坑提过 --vault-id 但从未展示用法）。
+- unit-10 常见坑补第 6 条：模板模块 `validate:` 选项（渲染后先校验再落盘，
+  生产 nginx/ssh 配置模板的最佳实践），提前埋伏笔。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.95 ~ v0.10.96
 
 - 补充 `ansible.builtin.fail` 前置校验模式（unit-13 错误处理小节 + cheatsheet）：
