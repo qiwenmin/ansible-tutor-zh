@@ -32,19 +32,22 @@
 ### 执行输出怎么读
 
 ```
-PLAY [all] *************************************************************
+PLAY [Hello Ops] *********************************************************
 
-TASK [Gathering Facts] *************************************************
-ok: [localhost]                        ← ok = 无变更成功；changed = 有变更成功
+TASK [Gathering Facts] ***************************************************
+ok: [mybox]                          ← ok = 无变更成功；changed = 有变更成功
 
-TASK [show message] ****************************************************
-ok: [localhost] => {
-    "msg": "hello ansible"             ← debug 模块的输出
+TASK [打招呼] ********************************************************
+ok: [mybox] => {
+    "msg": "Hello, Ops! 这是 mybox 上的第一个 Playbook"
 }
 
 PLAY RECAP *************************************************************
-localhost : ok=2  changed=0  unreachable=0  failed=0  skipped=0  rescued=0  ignored=0
+mybox    : ok=2  changed=0  unreachable=0  failed=0  skipped=0  rescued=0  ignored=0
 ```
+
+> 输出里的主机名是清单里的名字（mybox），不是你机器的真实 hostname。
+> 想确认真实主机名，用 unit-04 lab 里的 `command: hostname` 任务看。
 
 **PLAY RECAP 是每次执行的体检报告**，重点盯 `failed` 和 `unreachable`。
 
