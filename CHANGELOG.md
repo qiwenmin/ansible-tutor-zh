@@ -5,6 +5,18 @@
 
 ---
 
+## v0.10.31 ~ v0.10.33
+
+- v0.10.31：unit-12 常见坑中 no_log 示例的交叉引用修正（示例在 unit-12 lab，非 unit-13）。
+- v0.10.32：unit-04 lab 中 register 的前向引用修正（register 在 unit-06 讲，非 05/06）。
+- v0.10.33：unit-06 练习 2 的 macOS facts 字段指导修正：
+  `ansible_os_family` 在 macOS 上是 `MacOS`（`Darwin` 是 `ansible_system` 的值），
+  原提示会让学员在 macOS 上永远匹配不到分支；同步要求更新“其它系统”排除列表。
+
+**回归**：validate_lab（49 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.29
 
 - unit-04 示例输出与实际 lab 对齐：主机名从 localhost 改为清单别名 mybox，
