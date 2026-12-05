@@ -1,7 +1,8 @@
 # Unit 09 · Handlers：只在变化时触发
 
 > **预计时长**：15 分钟
-> **前置要求**：Unit 04 完成（handlers 是 task 的一种，结构相同）
+> **前置要求**：Unit 04、Unit 05 完成（handlers 是 task 的一种，结构相同；
+> 变量用于 notify 消息与 handler 内容）
 > **学习目标**：
 > 1. 理解 handler 的"通知-触发"模型与执行时机
 > 2. 掌握 `notify` 与 handler 的对应关系
