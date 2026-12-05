@@ -10,6 +10,39 @@
 
 ---
 
+## v0.10.185 ~ v0.10.187
+
+### v0.10.185
+
+- cheatsheet 的"变量优先级（最常撞车三组）"补两条边界（`group_vars/all` < 具体组；
+  同名变量 `host_vars` > `group_vars`），并注明与 unit-05/unit-11 是同一套口径；
+  Role 目录树里 `vars/main.yml` 的注释补上"也高于 group_vars：会覆盖环境配置"——
+  这才是 role vars 真正的危险点。
+
+### v0.10.186（代码围栏的强制标注）
+
+- **新增第 12 项检查：代码围栏必须标注语言且成对闭合。**
+  动机：`yaml` 块要过 `safe_load`、`bash` 块要过 `bash -n`，
+  但**没有语言标注的围栏会静默逃过这两项检查**——等于给校验器开了个洞。
+- 检查器一上来就抓到 **7 处无语言围栏**（README 目录树、unit-04 执行输出、
+  unit-11 膨胀路径与目录结构、unit-14 项目结构、cheatsheet 的 Handler 链条与 Role 目录、
+  cheatsheet 的 role 拆分示例），全部补成 `text`。
+- 实现细节：第一版按"围栏行是否带语言"逐个统计，无法区分开启/闭合，误报了 79 处；
+  改成**栈式配对**后正确识别，并顺带能报 `MISMATCHED FENCE` / `CLOSE FENCE WITH LABEL` /
+  `UNCLOSED FENCE`。注入三种坏围栏验证过全部会触发。
+
+### v0.10.187
+
+- **新增第 13 项检查：围栏语言白名单。**只有 `yaml`/`bash`/`text` 会被内容校验，
+  其余语言标注等于"没校验"。`ini` 与 `jinja` 列入**显式豁免**并在代码里写明原因
+  （ini 是 ansible 方言且仓库里只有教学对照用；jinja 片段刻意留了 `{{ }}` 占位无法渲染），
+  unit-14 的 `makefile` 标注改成 `text`（仓库里根本没有 makefile）。
+- 顺带补 unit-02 INI 示例里 `:children` 的说明。
+
+**回归**：validate_lab（50 文件）+ check_links（十三项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.180 ~ v0.10.184
 
 ### v0.10.180 ~ v0.10.182（继续用检查器当"照妖镜"）
