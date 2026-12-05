@@ -17,6 +17,8 @@
       register: grep_out
       failed_when: grep_out.rc not in [0, 1]   # rc=1 只是"没匹配到"，不是错误
       changed_when: false
+      # 注：command 模块按空格切分参数，"-q" 作为独立参数传递是安全的；
+      # 但若参数需要 shell 特性（管道/通配符），才需要换成 shell 模块
 
     - name: 根据检查结果行动
       ansible.builtin.debug:
