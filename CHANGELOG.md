@@ -10,11 +10,65 @@
 
 ---
 
+## v0.10.113 ~ v0.10.115
+
+### v0.10.113
+
+- unit-03 实践小节重构为 2.1（先学会查模块文档）/ 2.2（跑通 8 条 ad-hoc 命令）；
+  消除 `ansible-doc` 三条命令在同一页重复出现的问题，并把“查文档”提升为前置动作。
+
+### v0.10.114
+
+- unit-05 / unit-07 的 YAML 片段补全为**完整 task 形态**：
+  原文只列 `msg:` / `when:` 片段，语法上合法但学生直接粘贴会报错；
+  现在包上 `- name:` + 模块，并注明“when 里不加 `{{ }}`，见 unit-07”。
+
+### v0.10.115
+
+- unit-01 新增“在 CI 里跑 Ansible 的四个关注点”对照表（凭据注入、幂等才能重试、
+  `-v` 看日志、`--tags` 只跑一部分），每行回指 unit-12/13 的具体章节；
+  这是全栈读者最关心的切入点，原 unit-01 只说了“在 CI 中的位置”而没说怎么落地。
+
+**回归**：validate_lab（50 文件）+ check_links（含 yaml 代码块校验）全部通过。
+
+---
+
+## v0.10.112
+
+- **质量工具升级**：`tools/check_links.py` 新增“Markdown 中 ```yaml 代码块语法校验”
+  （无 pyyaml 时自动跳过，不破坏零依赖约束）；docstring 同步说明新规则。
+- 新规则立即抓出 **3 处非法 YAML 片段**（cheatsheet 的 facts 字段表、高频模块签名表、
+  block/rescue 片段）：前两处改为 ```text 纯文本块（它们是字段清单而非 YAML），
+  block/rescue 片段改写为真实的 task 列表形态。
+
+**回归**：validate_lab（50 文件）+ check_links（link 0 + yaml block 0）全部通过。
+
+---
+
+## v0.10.111
+
+- unit-14 进阶改造 5 补上 Makefile 参考形状（`ANSIBLE :=` 变量 + 三个 target），
+  并提前标出“Makefile 命令行必须 Tab 缩进，写空格报 missing separator”这个
+  跟 YAML 缩进坑对称的高频坑。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
+## v0.10.110
+
+- 全仓库统一“调试工具箱”措辞：unit-13 已收录 4 条调试命令（新增 `--list-tasks`）后
+  仍自称“调试三件套”，unit-01 新增的 CI 对照表、unit-06 实践注释沿用了旧说法。
+  现均改为“调试工具箱”；CHANGELOG 历史条目保持原词不改（历史记录不回写）。
+- 同时校对：15 个单元的 `预计时长` 与 README 路线图（10/15/20/25/30）逐项一致，无需修改。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.109
 
 - unit-04 主机名注释的自引用修正（"unit-04 lab" → "本单元 lab"）。
-
-**回归**：validate_lab（50 文件）+ check_links 全部通过。
 
 ---
 
