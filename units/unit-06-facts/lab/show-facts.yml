@@ -16,3 +16,7 @@
           cpu={{ ansible_processor_vcpus }}
           mem={{ ansible_memtotal_mb }}MB
           ip={{ ansible_default_ipv4.address | default('N/A') }}
+
+    - name: 主机名与系统版本（来自 facts）
+      ansible.builtin.debug:
+        msg: "主机 {{ ansible_nodename }}，系统 {{ ansible_distribution }} {{ ansible_distribution_version }}"

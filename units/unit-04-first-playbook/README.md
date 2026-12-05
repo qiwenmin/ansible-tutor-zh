@@ -108,7 +108,10 @@ ansible-playbook -i inventory.yml hello.yml -v
 <details>
 <summary>参考答案</summary>
 
-1. `debug: msg: "{{ ansible_version.string }}"`（facts 在 unit-06 展开，这里先会用）。
+1. `debug` 里打印任意 facts 字段即可让 `ok` +1（`msg` 要用 `{{ }}` 包裹）。
+   注意 `ansible_version.string` 这个字段 `hello.yml` 里**已经用过**，
+   所以你的新任务应换一个字段（如 `ansible_processor_vcpus` 或 `ansible_nodename`），
+   否则等于把已有任务抄了一遍。（facts 在 unit-06 展开，这里先会用。）
 2. 见 `lab/exercise-answer.yml`。第一次运行 `changed=2`；第二次运行两个任务都是 `ok`（幂等！），`changed=0`。这是 Ansible 最有价值特性的第一次亲身体验。
 3. 名字是"人话日志"：出问题时 RECAP 和逐任务输出里你最先看到的就是名字；`--start-at-task`、tags 过滤也都靠名字定位。写"做什么+为什么"，不要写"调用什么模块"。
 
