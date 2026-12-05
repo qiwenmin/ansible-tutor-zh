@@ -50,6 +50,9 @@ python3 -m venv ~/.venvs/ansible
 ```bash
 ansible --version
 # 应看到: ansible [core 2.x.x] ... python version = 3.x ...
+
+# 查看当前生效的配置来源（以后排查"配置为什么没生效"用）
+ansible-config dump --only-changed
 ```
 
 运行本单元下的环境检查脚本：
