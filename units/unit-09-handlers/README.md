@@ -86,6 +86,8 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
 2. **handler 里的 task 总是 changed**：比如 `command: systemctl reload nginx` 永远报告 changed。用 `changed_when` 修正或换用 `service`/`systemd` 模块（unit-13 展开）。
 3. **指望 handler 在 task 后立即执行** → 默认不是。需要即时性用 `meta: flush_handlers`。
 4. **task 用了 `changed_when: false` 伪装成无变化** → handler 永远不会被它触发。语义要想清楚。
+5. **`--start-at-task` 跳过了 notify 的任务** → 队列为空，handler 不会跑。用 handler 模拟
+   “改了配置就重启”的流程时，从中间续跑可能造成“配置已改但服务未 reload”的不一致状态。
 
 ## 4. 练习
 
