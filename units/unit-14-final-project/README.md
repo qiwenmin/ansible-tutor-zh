@@ -95,20 +95,10 @@ rm -rf /tmp/lab14
 3. 把 `group_vars/workstations.yml` 里的敏感项（比如一个假的 api_token）挪进 vault 文件（unit-12 技能）。
 4. 修正 `service.yml` 中 pid 文件的 changed 语义：要么让内容稳定（去掉时间戳），要么用 `changed_when` 如实表达。
 5. 写一个 Makefile 封装常用命令：`make deploy`、`make check`、`make lint`。
-   参考形状（注意 Makefile 的命令行**必须用 Tab 缩进**，写空格会报 `missing separator`）：
-
-   ```text
-   ANSIBLE := ansible-playbook -i inventory.yml site.yml
-
-   deploy:            ## 真跑部署
-   	$(ANSIBLE)
-
-   check:             ## 干跑审查
-   	$(ANSIBLE) --check --diff
-
-   lint:              ## 静态检查
-   	ansible-lint .
-   ```
+   形状很简单：先定义变量 `ANSIBLE := ansible-playbook -i inventory.yml site.yml`，
+   再让 `deploy` / `check` / `lint` 三个目标各自调用它（`check` 目标加 `--check --diff`）。
+   **唯一容易踩的坑**：Makefile 的命令行**必须以 Tab 开头**，写成空格会报
+   `missing separator`——很多编辑器会把 Tab 自动转成空格，改完记得检查。
 
 ## 6. 结业自测
 
@@ -121,8 +111,10 @@ rm -rf /tmp/lab14
 
 1. 模板/复制任务的源内容没变 → 任务结果 ok（非 changed）→ notify 不登记 → handler 队列空 → 不执行。链条：内容一致 → changed=false → 无通知 → 无执行。
 2. 改动：inventory（50 台主机清单）、可能新增 group_vars（分环境/分机房）。不改：role 源码、模板、tasks 逻辑、site.yml——这正是"一套代码多套环境"的含义。
-3. 不会真写。--check 只报告差异。真跑一次是验证 check 模式没覆盖的副作用
-   （如 handler 在干跑下不执行、command 任务行为有限、文件权限的边界情况）。
+3. 不会真写。`--check` 只报告差异。仍然需要真跑一次，是因为干跑模式没覆盖这些副作用：
+   **handler 不会执行**（所以"配置改了会不会重启"看不出来）、
+   **`command`/`shell` 任务不执行**（依赖它输出的后续任务可能行为不同）、
+   带 `validate` 的任务不做校验。详见 [troubleshooting 第 13 类](../../resources/troubleshooting.md)。
 
 </details>
 
