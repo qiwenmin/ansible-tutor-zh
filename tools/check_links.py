@@ -14,6 +14,7 @@
   - 各 README 练习/自测小节的题目编号必须 1..n 连续（v0.10.159 起）
   - playbook 的 hosts 必须能在本教程的清单里解析到（v0.10.166 起）
   - 交叉引用的 "unit-NN · 标题" 必须与真实单元目录/标题一致（v0.10.172 起）
+  - 讲义里"练习 N / 自测 N"的编号不能超过该单元实际题目数（v0.10.179 起）
   - lab 产物目录命名约定（v0.10.169 起）：units/unit-NN-*/lab/** 里出现的
     /tmp/labX 必须满足 X == NN，避免学员照着 lab 跑时产物散落到别处。
 """
@@ -288,6 +289,26 @@ for f in md_files:
             ref_problems += 1
 print(f"unit reference check done, problems={ref_problems}")
 
+# 11) 讲义里"练习 N"的编号必须存在（v0.10.179 起）
+#     只认"练习/自测 N"这种明确指代，避免误伤"练习一下"这类散文。
+xref_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    text = open(f, encoding="utf-8").read()
+    counts = {}
+    for m in re.finditer(r"^##\s*\d+\.\s*(?:练习|自测|结业自测)", text, re.M):
+        sec = re.split(r"^---$", text[m.end():], maxsplit=1, flags=re.M)[0].split("<details>")[0]
+        counts[rel] = len(re.findall(r"^\d+\.\s", sec, re.M))
+    if not counts.get(rel):
+        continue
+    # 只检查本单元内的小节级指代（"unit-NN 练习 M" 这种跨单元引用不在这里管）
+    for m in re.finditer(r"(?<![\d-])(?:练习|自测)\s*(\d+)\s*(?=[：:，。、）)]|\s|$)", text):
+        n = int(m.group(1))
+        if n > counts[rel]:
+            print(f"BAD EXERCISE XREF {rel}: 提到\"练习 {n}\"，但该单元只有 {counts[rel]} 道题")
+            xref_problems += 1
+print(f"exercise xref check done, problems={xref_problems}")
+
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
-               or path_problems or ref_problems) else 0)
+               or path_problems or ref_problems or xref_problems) else 0)
