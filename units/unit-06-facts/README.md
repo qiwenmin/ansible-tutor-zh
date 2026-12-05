@@ -21,7 +21,7 @@
 |------|------|
 | `ansible_distribution` | 发行版名，如 `Ubuntu`、`CentOS` |
 | `ansible_distribution_major_version` | 主版本号 |
-| `ansible_os_family` | 家族：`Debian` / `RedHat` / …（写跨发行版 Playbook 的关键） |
+| `ansible_os_family` | 家族：`Debian` / `RedHat` / `MacOS`（macOS 也是合法目标）——写跨发行版 Playbook 的关键 |
 | `ansible_kernel` | 内核版本 |
 | `ansible_processor_vcpus` | CPU 核数 |
 | `ansible_memtotal_mb` | 总内存 MB |
