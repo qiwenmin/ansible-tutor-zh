@@ -83,9 +83,10 @@ rm -rf /tmp/lab14
       且**去掉了** development 分支的 `log_level = debug`、出现了 `log_level = warn` 与 `ssl = true`
       （模板里用 `app_env != 'development'` 分支控制；`[upstreams]` 段来自 group_vars 的列表循环）
 - [ ] 步骤 4 的 `--tags config` 只执行了 config 相关任务。看 TASK 输出时注意：
-      会先看到入口任务 `目录结构` / `应用配置` / `服务部署`（include_tasks 本身），
-      但 `目录结构` 下面的 `创建应用目录` 子任务应该是 **skipped**，
-      pid/服务检查任务也不应执行。
+      三个入口任务 `目录结构` / `应用配置` / `服务部署` 都会出现在 TASK 行里
+      （`include_tasks` 这个动作本身不算被 tag 过滤掉），但只有 `应用配置` 下面的
+      两个 `渲染…` 子任务真正执行；`创建应用目录` 与 pid/服务检查相关的任务
+      都不应执行（它们没打 `config` 标签）。
 - [ ] 步骤 5 的 `--diff` 显示了配置差异预览
 
 ## 5. 进阶改造（选做）
