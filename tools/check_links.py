@@ -3,7 +3,7 @@
 用法: python3 tools/check_links.py
 规则:
   - README 中 (../unit-xx/...)、(resources/...)、(README.md) 等相对链接必须存在
-  - `lab/xxx` 反引号引用的文件必须存在（"新建文件"语境的除外，用人工判断）
+  - `lab/xxx` 反引号引用的文件必须存在（"新建文件"语境的除外，见下方关键词列表）
   - units/*/README.md 的"下一站"链接必须指向真实存在的单元目录
   - Markdown 里 ```yaml 代码块的语法（v0.10.112 起，无 pyyaml 时自动跳过）
   - Markdown 里 ```bash 代码块的语法（v0.10.116 起，`bash -n` 只检查不执行）
@@ -46,7 +46,8 @@ for f in md_files:
             # 练习中要求学员"新建"的文件允许不存在
             line_no = next(i for i, l in enumerate(lines, 1) if f"`{m}`" in l)
             line = lines[line_no - 1]
-            if "新建" in line or "自己写" in line:
+            # "新建/自己写/创建 exercise"语境的练习文件允许不存在
+            if any(k in line for k in ("新建", "自己写", "创建 `exercise", "写 `exercise")):
                 continue
             if not os.path.exists(os.path.join(d, m)):
                 print(f"MISSING LAB {rel}: {m}")
