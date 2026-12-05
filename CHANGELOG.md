@@ -10,6 +10,14 @@
 
 ---
 
+## v0.10.72
+
+- unit-06 标题 "facts  basics" 双空格修正。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.71
 
 - unit-09 前置要求补充 Unit 05：lab 的 handlers.yml 在 copy content 里用了
