@@ -46,7 +46,14 @@
 ```
 
 常用过滤器（unit-10 模板里也会用，先混脸熟）：`default`、`upper/lower`、`join`、
-`int/float`、`trim`、`list`、`to_json`。完整清单用 `ansible-doc <模块>` 查模块文档底部。
+`int/float`、`trim`、`list`、`to_json`、`basename/dirname`（从路径取文件名/目录名）。
+
+> 过滤器很多，别试图记全。**随查随用**的两条路：
+> ① 模块手册底部的 `SEE ALSO` / 示例里常带过滤器用法（`ansible-doc copy`）；
+> ② 官方文档的两页：[playbooks_templating](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_templating.html)
+> 讲模板语法与常用过滤器，[playbooks_filters](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html)
+> 是过滤器完整清单（两条 URL 都已实测可访问）。
+> 本教程用到的过滤器都在讲义里出现过实际例子，遇到没见过的先搜本仓库。
 
 > 想把表达式结果存成变量复用（而不是在多处重复写长表达式），用 `ansible.builtin.set_fact`：
 >
