@@ -10,6 +10,25 @@
 
 ---
 
+## v0.10.219 ~ v0.10.220
+
+### unit-13 练习 1 的答案从"可能……"改成讲清机理
+
+原答案写"command 方式：可能每次 changed 或报错"——把最关键的区别糊过去了。
+现在讲清两种写法的不同失真：
+
+- `mkdir -p` 对已存在目录不报错，所以**每次都报 changed 却不真的改任何东西**：
+  RECAP 数字一直涨，系统毫无变化。这是"changed 撒谎"最典型的例子；
+- 不带 `-p` 的 `mkdir` 第二次直接 `failed`，是另一种失真。
+
+v0.10.220  further 交代了 `idempotent.yml` 四个任务各自的 changed 归属
+（file/copy 算变更，`changed_when: false` 的检查与 debug 都不算），
+让学员第一次跑完就能把 RECAP 的 `ok=` / `changed=` 数字和任务列表对上。
+
+**回归**：validate_lab（52 文件）+ check_links（十七项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.218
 
 ### unit-09 练习 2 的答案补成"可照做"
