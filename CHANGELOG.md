@@ -5,6 +5,17 @@
 
 ---
 
+## v0.10.45 ~ v0.10.48
+
+- v0.10.45：unit-08 学习目标中“延等”术语修正为 `pause`。
+- v0.10.46：unit-08 常见坑中 loop_var 改名方向说明更明确（外层改名、内层仍用 item）。
+- v0.10.47：unit-04 最小示例的 hosts 与 lab 对齐（mybox），become 注释说明本教程全程不需要。
+- v0.10.48：unit-11 “引用 role”示例与 lab 组名差异（webservers vs workstations）加注释说明。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.42 ~ v0.10.43
 
 - v0.10.42：unit-08 练习答案用到的 `basename` 过滤器在 unit-10 过滤器速查处加交叉说明。
