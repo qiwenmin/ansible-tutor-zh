@@ -1,0 +1,7 @@
+# 本地清单：mybox 就是本机（local 连接，不走 SSH）
+all:
+  children:
+    workstations:
+      hosts:
+        mybox:
+          ansible_connection: local

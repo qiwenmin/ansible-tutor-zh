@@ -1,0 +1,15 @@
+---
+# 配置渲染：模板 + 条件 + 循环（unit-10 技能），变化触发 handler
+- name: 渲染应用主配置
+  ansible.builtin.template:
+    src: app.conf.j2
+    dest: "{{ base_dir }}/conf/app.conf"
+    mode: "0644"
+  notify: restart webapp
+
+- name: 渲染启动脚本
+  ansible.builtin.template:
+    src: start-app.sh.j2
+    dest: "{{ base_dir }}/bin/start-app.sh"
+    mode: "0755"
+  notify: restart webapp

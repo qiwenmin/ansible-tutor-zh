@@ -1,0 +1,110 @@
+# Unit 14 · 综合实战：一套 Web 服务器的完整初始化
+
+> **预计时长**：30 分钟
+> **前置要求**：Unit 00 ~ 13 全部完成
+> **学习目标**：把前 13 个单元的技能整合成一个"生产形状"的小项目：
+> inventory + group_vars + role + 模板 + handlers + tags + 幂等验证
+
+---
+
+## 1. 项目目标
+
+构建一个 `webapp` role 的完整版本，对本机（模拟服务器）完成：
+
+1. 创建应用目录结构（bin/conf/logs/data）
+2. 按环境渲染 `app.conf`（模板 + 条件 + 循环）
+3. 部署一个 systemd 风格的"启动脚本"占位（模拟服务管理）
+4. 配置变化时触发 handler "重启服务"
+5. 支持 `--tags` 分阶段执行、`--check` 干跑
+6. 最终验证：**连跑两次，第二次 changed=0**
+
+## 2. 项目结构（lab/ 下）
+
+```
+lab/
+├── inventory.yml              # mybox（local 连接）
+├── group_vars/
+│   └── workstations.yml       # 环境参数（可被 -e 覆盖）
+├── site.yml                   # 入口 playbook
+└── roles/
+    └── webapp/
+        ├── defaults/main.yml  # 变量契约
+        ├── tasks/main.yml     # 入口（include 分主题文件）
+        ├── tasks/dirs.yml     # 目录
+        ├── tasks/config.yml   # 配置渲染
+        ├── tasks/service.yml  # "服务"部署
+        ├── handlers/main.yml
+        └── templates/
+            ├── app.conf.j2
+            └── start-app.sh.j2
+```
+
+> 注意 tasks 拆分成了 dirs/config/service 三个文件——真实项目就该这样，
+> `main.yml` 用 `ansible.builtin.include_tasks` 串起来（unit-11 延伸阅读的内容，这里直接用到）。
+
+## 3. 实战步骤
+
+> **注意**：`service.yml` 里的 pid 文件任务故意含时间戳（每次都会 changed）——
+> 这是留给你用 unit-13 的 `changed_when`/内容稳定化技能去修的"讨论点"。
+> 验收步骤 2 之前请先修掉它。
+
+```bash
+cd units/unit-14-final-project/lab
+
+# 步骤 1：先读懂结构，跑一遍默认配置
+ansible-playbook -i inventory.yml site.yml
+
+# 步骤 2：幂等验证（本项目的"验收标准"）
+ansible-playbook -i inventory.yml site.yml
+# 第二次必须 changed=0（handler 不触发、所有 task ok）
+
+# 步骤 3：模拟“改配置上线”：换环境变量再跑
+ansible-playbook -i inventory.yml site.yml -e "app_env=production app_port=9090"
+cat /tmp/lab14/conf/app.conf        # 注意：配置文件在 base_dir/conf/ 下
+
+# 步骤 4：分阶段执行
+ansible-playbook -i inventory.yml site.yml --tags config     # 只更新配置
+ansible-playbook -i inventory.yml site.yml --tags service    # 只动服务
+
+# 步骤 5：干跑审查
+ansible-playbook -i inventory.yml site.yml --check --diff -e "app_env=staging"
+
+# 步骤 6：清理
+rm -rf /tmp/lab14
+```
+
+## 4. 验收清单
+
+- [ ] 步骤 2 第二次运行 `changed=0`
+- [ ] 步骤 3 后 `/tmp/lab14/conf/app.conf` 中 `env = production`、`port = 9090`，且出现生产专属行
+- [ ] 步骤 4 的 `--tags config` 只执行了 config 相关任务（看 TASK 输出）
+- [ ] 步骤 5 的 `--diff` 显示了配置差异预览
+
+## 5. 进阶改造（选做）
+
+1. 给 role 加 `meta/main.yml`，声明依赖一个 `common` role（自己建，装个 motd 模板）。
+2. 用 `ansible-lint` 检查整个 lab（`pipx install ansible-lint`），修掉所有 warning。
+3. 把 `group_vars/workstations.yml` 里的敏感项（比如一个假的 api_token）挪进 vault 文件（unit-12 技能）。
+4. 修正 `service.yml` 中 pid 文件的 changed 语义：要么让内容稳定（去掉时间戳），要么用 `changed_when` 如实表达。
+5. 写一个 Makefile 封装常用命令：`make deploy`、`make check`、`make lint`。
+
+## 6. 结业自测
+
+1. 为什么步骤 2 的第二次运行 handler 不触发？完整说出链条。
+2. 如果这套配置要应用到 50 台真实服务器，你需要改动哪些文件、不需要改动哪些？
+3. `--check` 模式下步骤 3 的模板任务会真正写文件吗？为什么你还需要真跑一次？
+
+<details>
+<summary>参考答案</summary>
+
+1. 模板/复制任务的源内容没变 → 任务结果 ok（非 changed）→ notify 不登记 → handler 队列空 → 不执行。链条：内容一致 → changed=false → 无通知 → 无执行。
+2. 改动：inventory（50 台主机清单）、可能新增 group_vars（分环境/分机房）。不改：role 源码、模板、tasks 逻辑、site.yml——这正是"一套代码多套环境"的含义。
+3. 不会真写。--check 只报告差异。真跑一次是验证 check 模式没覆盖的副作用（如 handler、command 任务、文件权限的边界情况）。
+
+</details>
+
+---
+
+🎉 **恭喜！完成本单元即走完了全部教程。**
+回看 [README](../../README.md) 的学习路线，把跳过的单元补上；
+用 [resources/references.md](../../resources/references.md) 深入官方文档对应章节。

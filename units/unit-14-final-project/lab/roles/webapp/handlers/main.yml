@@ -1,0 +1,4 @@
+---
+- name: restart webapp
+  ansible.builtin.debug:
+    msg: ">>> 模拟重启 {{ app_name }}（env={{ app_env }} port={{ app_port }}）"

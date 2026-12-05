@@ -1,0 +1,7 @@
+# 本地清单（同前）
+all:
+  children:
+    workstations:
+      hosts:
+        mybox:
+          ansible_connection: local

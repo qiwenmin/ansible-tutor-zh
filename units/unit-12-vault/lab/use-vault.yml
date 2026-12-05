@@ -1,0 +1,14 @@
+---
+- name: 使用 vault 变量（不打印敏感值）
+  hosts: mybox
+  vars_files:
+    - secrets.yml            # 加密文件，执行时自动解密到内存
+  tasks:
+    - name: 确认变量已加载（只打印长度，不打印值）
+      ansible.builtin.debug:
+        msg: "db_password 已加载，长度 {{ db_password | length }}"
+
+    - name: 模拟使用密码的任务（no_log 防止值进日志）
+      ansible.builtin.debug:
+        msg: "连接数据库 user=admin"
+      no_log: true           # 该任务的输出不会出现在任何日志里

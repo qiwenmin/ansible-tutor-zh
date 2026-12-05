@@ -1,0 +1,14 @@
+---
+# 目录结构：用字典循环参数化（unit-08 技能）
+- name: 创建应用目录
+  ansible.builtin.file:
+    path: "{{ base_dir }}/{{ item.name }}"
+    state: directory
+    mode: "{{ item.mode }}"
+  loop:
+    - { name: bin,  mode: "0755" }
+    - { name: conf, mode: "0755" }
+    - { name: logs, mode: "0755" }
+    - { name: data, mode: "0700" }
+  loop_control:
+    label: "{{ item.name }}"

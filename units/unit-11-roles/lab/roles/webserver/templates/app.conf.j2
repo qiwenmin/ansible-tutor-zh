@@ -1,0 +1,4 @@
+# {{ app_name }} - managed by ansible role: webserver
+port = {{ app_port }}
+env = {{ app_env | default('development') }}
+worker_processes = {{ ansible_processor_vcpus | default(2) }}

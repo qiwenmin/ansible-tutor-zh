@@ -1,0 +1,97 @@
+# Unit 10 · 模板 Jinja2：配置文件动态生成
+
+> **预计时长**：20 分钟
+> **前置要求**：Unit 05（变量）、Unit 08（循环）完成
+> **学习目标**：
+> 1. 掌握 `template` 模块与 `.j2` 文件的基本用法
+> 2. 掌握 Jinja2 在配置模板中的常用构造：变量、默认值、条件、循环
+> 3. 理解"模板即代码"：配置文件的版本化管理
+> 4. 知道 `--check` 下模板的干跑行为
+
+---
+
+## 1. 知识：copy vs template
+
+| 模块 | 用途 |
+|------|------|
+| `copy` | 静态文件原样拷贝，或 `content` 给一小段字符串 |
+| `template` | 用 Jinja2 渲染 `.j2` 模板后写入目标——**配置动态化的核心** |
+
+```yaml
+- name: 渲染 nginx 配置
+  ansible.builtin.template:
+    src: nginx.conf.j2          # 相对于 role/templates/ 或 playbook 同级
+    dest: /etc/nginx/nginx.conf
+    mode: "0640"
+  notify: reload nginx
+```
+
+模板里就是 Jinja2 语法（前端同学会非常眼熟，类似 Vue 模板 / Handlebars）：
+
+```jinja
+# 变量与默认值
+server_name {{ app_name | default('myapp') }};
+port {{ http_port }};
+
+{# 注释 #}
+{% if env_name == "production" %}
+worker_processes {{ ansible_processor_vcpus }};
+{% else %}
+worker_processes 1;
+{% endif %}
+
+{% for upstream in upstreams %}
+server {{ upstream.host }}:{{ upstream.port }};
+{% endfor %}
+```
+
+常用过滤器速查：`default`、`trim`、`upper/lower`、`join`、`list`、`to_json`、`b64encode`、`basename/dirname`。
+
+**开发心法**：模板就是代码——放进 git、review、用真实变量值本地渲染验证，不要在线上"盲改"。
+
+## 2. 实践
+
+```bash
+cd units/unit-10-templates/lab
+
+# 1. 基础渲染
+ansible-playbook -i inventory.yml template-basic.yml
+cat /tmp/lab10/app.conf
+
+# 2. 换变量再渲染，体会"同一模板、不同环境"
+ansible-playbook -i inventory.yml template-basic.yml -e "env_name=production"
+cat /tmp/lab10/app.conf
+
+# 3. 干跑：template 模块在 --check 下会显示将生成的内容差异（配合 --diff）
+ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name=staging"
+```
+
+对照 `templates/app.conf.j2` 和两次输出，找出哪些行随变量变化。
+
+## 3. 常见坑
+
+1. **模板文件后缀**：惯例 `.j2`，但模板引擎不看后缀，看的是你用了 `template` 模块。
+2. **缩进敏感**：`{% %}` 标签单独占一行时会留下空行/空格——配置格式严格时用 `{%- -%}` 控制空白（Jinja2 的 whitespace control）。
+3. **渲染结果不可控地变了**：模板改动 = 配置改动。上线前 `--check --diff` 先看差异。
+4. **`dest` 权限**：敏感配置（含密钥）记得 `mode: "0600"` + `owner`。
+5. **嵌套引号**：`{{ dict["key"] }}` 在双引号 YAML 值里会打架——改用 `{{ dict.key }}` 或整体单引号。
+
+## 4. 练习
+
+1. 修改 `app.conf.j2`：增加一段 `[database]`，host 来自变量 `db_host`（默认 `localhost`），仅当 `env_name != "development"` 时输出 `ssl = true` 行。
+2. 用 `-e` 分别以 development / production 渲染，diff 两次结果，确认条件行行为正确。
+3. 思考题：什么情况下你会选择 `copy + content` 而不是 `template`？（提示：看 unit-09 的 lab 为什么用 copy。）
+
+<details>
+<summary>参考答案</summary>
+
+1. 在模板中加：
+   `{% if env_name != "development" %}` 包裹 `[database]` 段或 ssl 行；
+   playbook 的 vars 里加 `db_host: localhost`。
+2. development 渲染结果无 ssl 行（或无整段，取决于你的写法）；production 有。
+3. 一次性、无变量、内容极短的字符串用 `copy: content` 更直白；任何"随环境变化"的内容都应该进模板。判断标准：内容里出现变量需求 → template。
+
+</details>
+
+---
+**下一站**：[Unit 11 · Roles](../unit-11-roles/README.md)

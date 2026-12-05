@@ -1,0 +1,32 @@
+---
+- name: when 基础
+  hosts: mybox
+  vars:
+    env_name: development     # 可被 -e 覆盖
+    tier: web
+  tasks:
+    - name: 所有环境都执行
+      ansible.builtin.debug:
+        msg: " hello 总在"
+
+    - name: 仅 development
+      ansible.builtin.debug:
+        msg: "开发环境分支"
+      when: env_name == "development"
+
+    - name: 仅 production（默认应被跳过）
+      ansible.builtin.debug:
+        msg: "生产分支 —— 小心操作"
+      when: env_name == "production"
+
+    - name: 多条件列表（and 语义）
+      ansible.builtin.debug:
+        msg: "web 层且生产环境"
+      when:
+        - env_name == "production"
+        - tier == "web"
+
+    - name: 变量未定义时的安全写法
+      ansible.builtin.debug:
+        msg: "canary 分支"
+      when: canary_version is defined

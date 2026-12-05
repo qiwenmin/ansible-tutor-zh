@@ -1,0 +1,8 @@
+---
+# role 默认变量（使用契约）
+app_name: myapp
+app_env: development
+app_port: 8080
+db_host: localhost
+base_dir: /tmp/lab14
+upstreams: []

@@ -1,0 +1,23 @@
+---
+- name: changed_when / failed_when 语义修正
+  hosts: mybox
+  tasks:
+    - name: 模拟一个"总是改点什么"的脚本
+      ansible.builtin.command: date
+      register: date_out
+      changed_when: true          # 诚实声明：这确实产生了变化
+
+    - name: 只读命令不污染 changed 统计
+      ansible.builtin.command: hostname
+      register: hn
+      changed_when: false         # 只读操作显式声明
+
+    - name: 允许"非零但不算失败"的检查
+      ansible.builtin.command: grep -q ansible /etc/hostname
+      register: grep_out
+      failed_when: grep_out.rc not in [0, 1]   # rc=1 只是"没匹配到"，不是错误
+      changed_when: false
+
+    - name: 根据检查结果行动
+      ansible.builtin.debug:
+        msg: "hostname 含 ansible: {{ grep_out.rc == 0 }}"

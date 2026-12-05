@@ -1,0 +1,21 @@
+---
+- name: block / rescue / always 演示
+  hosts: mybox
+  tasks:
+    - name: 可能失败的操作 + 补救
+      block:
+        - name: 故意失败（访问不存在的文件）
+          ansible.builtin.command: cat /tmp/lab13-does-not-exist
+        - name: 失败后这行不会执行
+          ansible.builtin.debug:
+            msg: "永远到不了这里"
+      rescue:
+        - name: 记录失败详情
+          ansible.builtin.debug:
+            msg: >-
+              已补救。失败任务: {{ ansible_failed_task.name }},
+              rc={{ ansible_failed_result.rc | default('?') }}
+      always:
+        - name: 无论如何都执行（清理/上报）
+          ansible.builtin.debug:
+            msg: "always 段执行完毕"

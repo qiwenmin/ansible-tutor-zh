@@ -1,0 +1,5 @@
+---
+# role 默认变量：这是"使用契约"，使用者通过 group_vars/-e 覆盖，不要改源码
+app_name: myapp-default
+app_port: 8080
+app_env: development

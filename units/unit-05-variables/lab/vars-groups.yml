@@ -1,0 +1,8 @@
+---
+# group_vars 自动加载演示
+- name: group_vars 演示
+  hosts: workstations        # 作用于整个组
+  tasks:
+    - name: 打印组变量
+      ansible.builtin.debug:
+        msg: "主机 {{ inventory_hostname }} 属于组，env_name={{ env_name }}, owner={{ team_owner }}"

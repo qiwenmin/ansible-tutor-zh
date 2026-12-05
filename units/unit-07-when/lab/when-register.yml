@@ -1,0 +1,23 @@
+---
+- name: register 结果参与 when 判断
+  hosts: mybox
+  tasks:
+    - name: 检查一个一定存在的文件
+      ansible.builtin.stat:
+        path: /etc/hostname
+      register: hostname_stat
+
+    - name: 存在才打印大小
+      ansible.builtin.debug:
+        msg: "文件大小 {{ hostname_stat.stat.size }} 字节"
+      when: hostname_stat.stat.exists
+
+    - name: 检查一个不存在的文件（stat 不会失败）
+      ansible.builtin.stat:
+        path: /tmp/definitely-not-here-12345
+      register: missing_stat
+
+    - name: 不存在时走这里
+      ansible.builtin.debug:
+        msg: "文件不存在，跳过后续处理"
+      when: not missing_stat.stat.exists

@@ -1,0 +1,8 @@
+#!/bin/sh
+# {{ app_name }} 启动脚本 —— 由 ansible 渲染
+set -eu
+APP_HOME="{{ base_dir }}"
+echo "starting {{ app_name }} env={{ app_env }} port={{ app_port }}"
+# 真实场景：exec ./bin/{{ app_name }} --port {{ app_port }}
+sleep infinity &
+echo $! > "{{ base_dir }}/logs/webapp.pid"

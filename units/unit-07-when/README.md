@@ -1,0 +1,93 @@
+# Unit 07 · 条件判断 when：按情况执行
+
+> **预计时长**：15 分钟
+> **前置要求**：Unit 05、Unit 06 完成
+> **学习目标**：
+> 1. 掌握 `when` 的表达式写法
+> 2. 掌握常用判断：比较、`is defined`、`in/not in`、逻辑组合
+> 3. 理解 when 与 `block` 的组合（大括号包裹）
+> 4. 知道 `failed_when` / `changed_when` 的区别（unit-13 深入）
+
+---
+
+## 1. 知识
+
+`when` 给 task 加执行条件，**条件为假则跳过（skipped），不算失败**：
+
+```yaml
+- name: 只在生产环境执行
+  ansible.builtin.debug:
+    msg: "production only"
+  when: env_name == "production"
+```
+
+### 表达式语法要点
+
+- `when` 后面的表达式**不需要** `{{ }}`（写了也兼容，但官方风格是不写）。
+- 底层是 Jinja2 表达式 + Ansible 测试：
+
+```yaml
+when: ansible_os_family == "Debian"
+when: deploy_dir is not defined            # 变量可能不存在
+when: item in ["a", "b", "c"]
+when: (env_name == "prod" or env_name == "canary") and tier == "web"
+when: ansible_memtotal_mb | int > 4096     # 注意类型：facts 有时是字符串
+when: http_result.status_code == 200       # register 结果参与判断
+```
+
+### 为什么 when 不用 `{{ }}`
+
+`when` 的值整体被当作表达式解析。加 `{{ }}` 会把表达式变成"字符串插值"，某些复杂表达式（含 `|`、`is`）会出错。**记住：`msg:` 里用 `{{ }}`，`when:` 里不用。**
+
+### 多条条件：列表 = and
+
+```yaml
+when:
+  - env_name == "prod"
+  - tier == "web"
+# 等价于 and；or 要在单条表达式里用括号写
+```
+
+## 2. 实践
+
+```bash
+cd units/unit-07-when/lab
+
+# 1. 基础条件
+ansible-playbook -i inventory.yml when-basic.yml
+
+# 2. 覆盖变量看分支切换
+ansible-playbook -i inventory.yml when-basic.yml -e "env_name=production"
+
+# 3. 条件组合 + register
+ansible-playbook -i inventory.yml when-register.yml
+
+# 4. block 包裹：一组任务共享同一条件
+ansible-playbook -i inventory.yml when-block.yml
+```
+
+## 3. 常见坑
+
+1. **`when` 里写了 `{{ }}` 又套引号** → 表达式变字符串比较，永远为假。
+2. **数字 vs 字符串**：`when: count > 5` 中 count 若是字符串 `"10"`，比较行为异常。用 `| int` 显式转换。
+3. **undefined 变量直接参与比较** → 报错中断。先 `is defined` 再比较，或用 `| default('')` 兜底。
+4. **when 作用于整个 task**：它不能"部分执行"模块。需要分支多个动作时，写多个带 when 的 task，或用 block。
+
+## 4. 练习
+
+1. 运行 `when-basic.yml` 两次（默认 / `-e env_name=production`），确认 skipped 数量变化。
+2. 写 `exercise.yml`：仅当 `/tmp/lab7-marker` 存在时才打印其内容（提示：`stat` + `register` + `when: stat_result.stat.exists`）。先手动 `touch /tmp/lab7-marker` 验证存在分支，删掉再验证跳过分支。
+3. 思考题：`when` 判断为假的任务在 RECAP 里计入哪个计数？这对"巡检类 Playbook 的健康判断"有什么意义？
+
+<details>
+<summary>参考答案</summary>
+
+1. 默认 `env_name=development` 时，production 分支 skipped；`-e` 覆盖后变为执行，skipped 减少。
+2. 见 `lab/exercise-answer.yml`。要点：`stat` 本身永远 ok（检查不存在也不报错），然后用 `when: marker.stat.exists` 控制后续。
+   `slurp` 模块把目标文件内容读回来（base64 编码），所以打印前要 `b64decode`。
+3. 计入 `skipped`。意义：巡检 Playbook 里大量任务按条件跳过是**正常状态**，监控"failed/unreachable"才是告警依据；如果把 skipped 当失败处理会产生噪音。
+
+</details>
+
+---
+**下一站**：[Unit 08 · 循环 loop](../unit-08-loops/README.md)

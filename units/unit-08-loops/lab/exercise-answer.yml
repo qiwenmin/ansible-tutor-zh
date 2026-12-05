@@ -1,0 +1,24 @@
+---
+# 练习 2 参考答案
+- name: 练习 - 字典循环建目录写文件
+  hosts: mybox
+  vars:
+    dirs:
+      - { path: /tmp/lab8-ex/logs, mode: "0755" }
+      - { path: /tmp/lab8-ex/data, mode: "0700" }
+  tasks:
+    - name: 创建目录
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        mode: "{{ item.mode }}"
+      loop: "{{ dirs }}"
+
+    - name: 每个目录写一个 conf 文件
+      ansible.builtin.copy:
+        dest: "{{ item.path }}/{{ item.path | basename }}.conf"
+        content: "config for {{ item.path | basename }}\n"
+        mode: "0644"
+      loop: "{{ dirs }}"
+      loop_control:
+        label: "{{ item.path | basename }}"

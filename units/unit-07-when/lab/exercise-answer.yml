@@ -1,0 +1,25 @@
+---
+# 练习 2 参考答案
+- name: 练习 - 条件执行
+  hosts: mybox
+  tasks:
+    - name: 检查标记文件
+      ansible.builtin.stat:
+        path: /tmp/lab7-marker
+      register: marker
+
+    - name: 存在才读取内容
+      ansible.builtin.slurp:        # slurp 读文件内容（base64 编码）
+        src: /tmp/lab7-marker
+      register: marker_content
+      when: marker.stat.exists
+
+    - name: 打印内容
+      ansible.builtin.debug:
+        msg: "标记内容: {{ marker_content.content | b64decode | trim }}"
+      when: marker_content.content is defined   # 上一 task 被跳过时变量不存在
+
+    - name: 不存在时提示
+      ansible.builtin.debug:
+        msg: "没有标记文件，先 touch /tmp/lab7-marker 再试"
+      when: not marker.stat.exists

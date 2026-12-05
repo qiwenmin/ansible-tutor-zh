@@ -1,0 +1,24 @@
+---
+# 用 facts 做跨平台决策（只判断，不执行系统级操作）
+- name: 根据目标机系统适配
+  hosts: mybox
+  tasks:
+    - name: Debian/Ubuntu 系
+      ansible.builtin.debug:
+        msg: "Debian 系：包管理用 apt"
+      when: ansible_os_family == "Debian"
+
+    - name: RedHat 系
+      ansible.builtin.debug:
+        msg: "RedHat 系：包管理用 dnf/yum"
+      when: ansible_os_family == "RedHat"
+
+    - name: 其它系统
+      ansible.builtin.debug:
+        msg: "未知家族 {{ ansible_os_family }}，需要人工确认包管理方式"
+      when: ansible_os_family not in ["Debian", "RedHat"]
+
+    - name: 内存大于 4GB 的机器才跑重型任务（示例）
+      ansible.builtin.debug:
+        msg: "内存充足，可以跑构建"
+      when: ansible_memtotal_mb | int > 4096

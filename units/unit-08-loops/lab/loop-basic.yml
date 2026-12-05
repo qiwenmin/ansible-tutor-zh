@@ -1,0 +1,20 @@
+---
+- name: loop 基础
+  hosts: mybox
+  tasks:
+    - name: 循环创建目录
+      ansible.builtin.file:
+        path: "/tmp/lab8/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - bin
+        - conf
+        - logs
+
+    - name: 循环写文件（content 参数直接给内容）
+      ansible.builtin.copy:
+        dest: "/tmp/lab8/{{ item }}.txt"
+        content: "created by loop: {{ item }}\n"
+        mode: "0644"
+      loop: [alpha, beta, gamma]

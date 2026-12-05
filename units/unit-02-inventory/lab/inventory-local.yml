@@ -1,0 +1,9 @@
+# 本地可实践用的最小清单：把本机组织进组
+# 关键：ansible_connection=local，不经过 SSH，本机直跑
+all:
+  children:
+    workstations:
+      hosts:
+        mybox:
+          ansible_connection: local
+          # mybox 是清单别名，实际就是本机

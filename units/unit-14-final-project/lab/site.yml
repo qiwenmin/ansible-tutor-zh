@@ -1,0 +1,6 @@
+---
+# 综合实战入口：生产项目形状的 site.yml
+- name: Web 服务器初始化
+  hosts: workstations
+  roles:
+    - webapp

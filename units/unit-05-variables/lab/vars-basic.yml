@@ -1,0 +1,23 @@
+---
+# 变量基础：play 级与 task 级
+- name: 变量基础演示
+  hosts: mybox
+  vars:
+    # play 级变量：本 play 内所有 task 可见
+    app_name: myapp
+    app_port: 8080
+  tasks:
+    - name: 使用 play 级变量
+      ansible.builtin.debug:
+        msg: "部署 {{ app_name }}，端口 {{ app_port }}"
+
+    - name: task 级变量（只在本 task 可见）
+      ansible.builtin.debug:
+        msg: "临时值: {{ tmp_msg }}"
+      vars:
+        tmp_msg: "只有我能看见"
+
+    - name: task 级变量出了这个 task 就没了
+      ansible.builtin.debug:
+        msg: "这里再引用 {{ tmp_msg }} 会报错（取消注释试试）"
+      # vars: 不会继承上一个 task

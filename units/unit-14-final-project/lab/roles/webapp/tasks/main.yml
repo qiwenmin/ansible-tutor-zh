@@ -1,0 +1,13 @@
+---
+# role 入口：按主题拆分任务文件（真实项目的标准做法）
+- name: 目录结构
+  ansible.builtin.include_tasks: dirs.yml
+  tags: [webapp, dirs]
+
+- name: 应用配置
+  ansible.builtin.include_tasks: config.yml
+  tags: [webapp, config]
+
+- name: 服务部署
+  ansible.builtin.include_tasks: service.yml
+  tags: [webapp, service]

@@ -1,0 +1,24 @@
+# 由 ansible 渲染生成，勿手改 —— 模板: templates/app.conf.j2
+app_name = {{ app_name | default('myapp') }}
+port = {{ http_port }}
+env = {{ env_name }}
+
+{% if env_name == "production" %}
+# 生产环境：按 CPU 核数拉起 worker
+worker_processes = {{ ansible_processor_vcpus | default(2) }}
+log_level = warn
+{% else %}
+worker_processes = 1
+log_level = debug
+{% endif %}
+
+{% if env_name != "development" %}
+[database]
+host = {{ db_host | default('localhost') }}
+ssl = true
+{% endif %}
+
+[upstreams]
+{% for u in upstreams %}
+server = {{ u.host }}:{{ u.port }}
+{% endfor %}

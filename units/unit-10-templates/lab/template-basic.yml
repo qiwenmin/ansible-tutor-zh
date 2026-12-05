@@ -1,0 +1,24 @@
+---
+- name: 模板渲染演示
+  hosts: mybox
+  vars:
+    app_name: myapp
+    http_port: 8080
+    env_name: development
+    db_host: localhost
+    upstreams:
+      - { host: 10.0.0.11, port: 3000 }
+      - { host: 10.0.0.12, port: 3000 }
+  tasks:
+    - name: 渲染应用配置
+      ansible.builtin.template:
+        src: templates/app.conf.j2
+        dest: /tmp/lab10/app.conf
+        mode: "0644"
+      # template 模块 = copy + Jinja2 渲染
+
+    - name: 显示结果
+      ansible.builtin.command: cat /tmp/lab10/app.conf
+      register: conf
+    - ansible.builtin.debug:
+        msg: "{{ conf.stdout_lines }}"

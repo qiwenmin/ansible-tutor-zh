@@ -1,0 +1,20 @@
+---
+- name: 循环 + 条件组合（真实运维常见形态）
+  hosts: mybox
+  vars:
+    services:
+      - { name: nginx,   enable: true }
+      - { name: postgres, enable: false }   # 示例：这台机器不跑它
+      - { name: redis,   enable: true }
+  tasks:
+    - name: 只为 enable=true 的服务创建占位文件
+      ansible.builtin.copy:
+        dest: "/tmp/lab8/svc-{{ item.name }}.enabled"
+        content: "{{ item.name }}\n"
+        mode: "0644"
+      loop: "{{ services }}"
+      when: item.enable          # when 作用于每一轮迭代
+
+    - name: 汇总哪些服务被启用
+      ansible.builtin.debug:
+        msg: "启用: {{ services | selectattr('enable') | map(attribute='name') | list }}"

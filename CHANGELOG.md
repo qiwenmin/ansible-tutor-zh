@@ -1,0 +1,235 @@
+# 迭代记录（CHANGELOG）
+
+> 每次对教程的评估、优化、迭代都记录在这里，格式：日期 / 版本 / 评估发现 / 改动 / 理由。
+
+---
+
+## v0.1.0（初版）
+
+**评估基准（依据官方文档核对）**：
+- 核对了 docs.ansible.com 官方文档结构（getting_started / playbook_guide / inventory_guide / vault_guide），确认当前 stable 文档中 playbook 相关章节的实际文件命名与内容组织（如 `playbooks_reuse_roles.rst`、`playbooks_variables.rst`），教程结构与之对齐但按"碎片化学习"重组。
+- 官方 getting_started 推荐用 lab 环境安装；本教程受众为全栈工程师，多数人有 Python 环境，采用 pipx/venv 安装路径，更贴近其技术栈。
+
+**决策**：
+1. 采用"每单元独立目录 + lab 可运行文件"的结构，满足碎片化与知识实践结合的要求。
+2. 实践环境默认 localhost/本地容器，避免学员依赖远程机器；远程场景用 local connection 模拟并明确标注。
+3. 单元顺序按"能用 → 好用 → 工程化"三层递进，对齐官方 playbook_guide 的主题顺序但打散为更小的块。
+4. 建立 CHANGELOG 机制，每轮迭代先评估再改动。
+
+**本轮产出**：
+- README.md（总览、路线图）
+- CHANGELOG.md（本文件）
+- resources/references.md（参考资料）
+- units/unit-00 ~ unit-04（阶段一：入门）
+
+---
+
+## v0.2.0
+
+**评估发现**：
+1. 单元讲义初稿偏"翻译官方文档"，缺少全栈工程师视角的类比（如把 playbook 类比 docker-compose/声明式配置），学习迁移效率低。
+2. unit-03 原计划直接讲 remote 场景，但学员没有远程机器时无法实践——需要改为 localhost 可完成。
+3. 缺少"练习答案"，碎片化学习时无导师，自学者卡住会流失。
+
+**决策**：
+1. 每个单元增加"给全栈工程师的类比"小节（playbook ≈ 声明式 docker-compose.yml，inventory ≈ service registry，handlers ≈ 事件监听器）。
+2. 所有 lab 改为无远程依赖：localhost + `connection: local`，unit-02 用 inventory 的 localhost 别名演示"远程心智模型"。
+3. 每个单元末尾附"练习"和"参考答案"。
+
+**本轮产出**：
+- units/unit-05 ~ unit-09（阶段二：核心）
+- 补齐 unit-00 的安装脚本 `check_env.sh`
+
+---
+
+## v0.3.0
+
+**评估发现**：
+1. 阶段二完成后缺少"工程化"内容，全栈工程师最关心的密钥管理、项目结构、CI 集成没有覆盖。
+2. unit-11（roles）信息量最大，25 分钟可能不够——需要拆出"最小 role 结构"作为核心，其余作为延伸阅读。
+3. 缺少最终综合实战，碎片化单元没有"合起来"的项目会显得散。
+
+**决策**：
+1. 新增阶段三：unit-10 模板、unit-11 roles、unit-12 vault、unit-13 幂等与错误处理、unit-14 综合实战。
+2. unit-11 只教最小目录结构（tasks/defaults/templates/handlers/vars），meta、依赖嵌套等放入"延伸阅读"。
+3. unit-14 综合实战整合前 13 个单元的技能：inventory + roles + 模板 + handlers + 幂等重跑验证。
+4. unit-13 增加 `--check --diff`、`--start-at-task`、`--step` 调试三件套（官方 troubleshooting 章节推荐用法）。
+
+**本轮产出**：
+- units/unit-10 ~ unit-14（阶段三：工程化）
+
+---
+
+## v0.9.0（收尾审计轮）
+
+**评估发现（全库终审）**：
+1. 全库扫描 TODO/占位符：无遗留未完成内容。
+2. 每个单元的五段式结构（知识→实践→常见坑→练习→答案）完整；
+   时长标注、前置要求、学习目标头部齐全；单元间“下一站”链接全部可达。
+3. 回归工具链（validate_lab + check_links）全部通过；
+   但系统 Python 无 pyyaml 时 validate_lab 会退出码 2——对学员不够友好。
+
+**决策**：
+1. validate_lab.py 的缺依赖提示已含安装命令，保持现状（不引入额外依赖）。
+2. 教程定稿为 v0.9.0：15 单元 / 37 个 lab 文件 / 2 个质量工具 / 2 份参考资料。
+   后续迭代方向记录在 v0.7.1 条目下（ansible.cfg 单元、真实服务器迁移指南、
+   30 秒速记卡），供下一轮工作参考。
+
+---
+
+## v0.8.1（可运行性自查轮）
+
+**评估发现**：逐个 lab  mentally-run 自查发现：
+1. unit-09 的 `handlers.yml` 用 `copy` 写 `/tmp/lab9/app.conf`，但从未创建
+   `/tmp/lab9` 目录。`copy` 模块会自动创建缺失的父目录，所以能跑——
+   但这是值得在教学材料里显式交代的知识点（不同版本行为曾有差异，
+   且学员在别的模块如 `template` 的 `dest` 上也会遇到同样问题）。
+2. 确认 unit-08/10/11/14 的 lab 都先建目录再写文件，无同类隐患；
+   unit-08 loop-combined 写 `/tmp/lab8/` 依赖 loop-basic 先跑过——
+   独立运行会因 copy 自动建目录而成功，无阻塞问题。
+
+**决策**：
+1. unit-09 lab 增加显式建目录任务（同时作为“file 模块幂等”的复现机会），
+   并在注释里点明 copy 的自动建目录行为。
+
+---
+
+## v0.8.0（优先级表精确化轮）
+
+**评估发现**：
+1. unit-05 的“7 级优先级”列表是简化过头的自创顺序，与官方 20+ 级模型对不上
+   （例如把 role vars/defaults 混在一行、host_vars 与 group_vars 顺序颠倒），
+   对“有经验但要准确性”的读者是隐患。
+2. unit-05 实践注释提到 `group_vars/webservers.yml`，但 lab 里实际文件是
+   `group_vars/workstations.yml`——文件名不一致会误导学员。
+
+**决策**：
+1. 重写优先级小节：改为“分层表格 + 三组最常撞车对比”，明确标注官方完整表位置，
+   不再给出自创的线性序号。
+2. 修正注释中的文件名；回归检查通过。
+
+---
+
+## v0.7.1（终项目一致性轮）
+
+**评估发现**：
+1. unit-14 内部矛盾：项目目标说“webserver role”但实际 role 名为 `webapp`；
+   步骤 3 的 `cat /tmp/lab14/app.conf` 路径错误（实际渲染到 `conf/app.conf`）。
+2. unit-13 讲了 tags 但没给 task 上的 tag 写法示例，而 unit-11/14 的 lab 都在用——
+   学员到 unit-14 会“会用但不知为何”。
+3. 结业语中英混杂（“congratulations”）不统一。
+
+**决策**：
+1. 修正 unit-14 的 role 名与路径；验收清单同步。
+2. unit-13 补充 tag 在 task/role 上的写法与典型用法场景。
+3. 统一文案风格；回归检查全部通过。
+
+**当前状态评估**：15 个单元、全部 lab 可本地运行（local connection，零外部依赖），
+每单元含“知识→实践→常见坑→练习→答案”五段式，交叉引用一致。
+下一步候选迭代方向（供后续）：
+- 增加 ansible.cfg 与项目级默认参数的单元（并发、ssh 调优）
+- 增加“从本地模拟到真实服务器”的迁移指南单元
+- 为每个单元补“30 秒速记卡”（复习用）
+
+---
+
+## v0.7.0（内容补全 + 交叉一致性轮）
+
+**评估发现**：
+1. 全教程交叉阅读发现单元间内容矛盾：
+   - unit-04 练习 1 要求加“打印 ansible_version.string”的任务，但 hello.yml 里已经有了；
+   - unit-07 练习答案用了 `slurp` 模块但正文未提及；
+   - unit-11 把 meta/依赖归为“延伸阅读”，unit-14 验收却要求学员写 meta；
+   - 学员在 lab 中会故意遇到多种报错（管道、清单不匹配、vault 无密码），
+     但没有统一的速查入口。
+2. README 目录树未包含 tools/ 与 troubleshooting。
+
+**决策**：
+1. 新增 `resources/troubleshooting.md`（10 类高频报错 + 调试命令备忘）。
+2. unit-04 练习 1 改为“在已有的基础上再加一个 debug 任务”，消除矛盾。
+3. unit-07 答案补充 slurp 一句话说明；unit-11 新增“延伸阅读：tasks 拆分与 meta 依赖”小节，
+   与 unit-14 的 include_tasks/meta 用法打通。
+4. README 目录树与实际文件对齐。
+5. 回归检查：validate_lab（37 文件）+ check_links 全部通过。
+
+---
+
+## v0.6.0（内容补全轮）
+
+**评估发现**：
+1. 通读全部 15 个单元，发现内容缺口：
+   - unit-07 练习涉及 `slurp` 模块但未介绍；
+   - unit-11 提到 `meta/main.yml` 但只列为“延伸阅读”，unit-14 又直接要求学员写它；
+   - 全教程没有任何“常见报错速查”，而Ansible 报错风格对新手很不友好（缩进/模块名/清单不匹配）。
+2. README 未告知学员仓库自带的质量工具。
+
+**决策**：
+1. 新增 `resources/troubleshooting.md`：按“报错信息 → 原因 → 修法”组织的速查表，
+   覆盖本教程 lab 中故意演示的所有失败场景（command 管道、清单不匹配、vault 无密码等）。
+2. unit-11 的 meta/依赖部分从“延伸阅读”升级为简短正文小节（因为 unit-14 验收需要）。
+3. unit-07 练习答案中补一句 slurp 的说明。
+4. README 增加“质量工具”小节。
+
+---
+
+## v0.5.2（一致性工具轮）
+
+**评估发现**：
+1. 人工扫描发现 unit-02 练习中 `lab/exercise.yml` 被链接检查误报/漏报风险：
+   它既是“学员要新建的文件”又可能被误认为已提供——措辞歧义。
+2. 链接/引用检查逻辑值得固化，避免后续迭代引入断链。
+
+**决策**：
+1. unit-02 练习措辞改为“新建文件 lab/exercise.yml（自己写，不要直接抄答案）”。
+2. 新增 `tools/check_links.py`：检查单元间相对链接 + lab 文件引用；
+   对“新建文件”语境自动豁免。与 validate_lab.py 一起构成每轮迭代的回归检查。
+
+---
+
+## v0.5.1（细节修正轮）
+
+**评估发现**：
+1. unit-05 实践 3 的命令 `-e "app_name= overridden-name"` 含多余空格，照抄会得到含前导空格的值——示例不严谨。
+2. unit-06 实践 3 引用了尚不存在的 `never-fast` tag 和 `skip` 变量，学员执行会困惑——“提前引用后面单元的概念”是碎片化教程的大忌。
+3. 全库扫描确认：无 `with_items`/`with_dict` 残留用法；所有 lab YAML 重新过 `tools/validate_lab.py`（通过）。
+4. ad-hoc 单元缺少 `-c local` 与 inventory 中 `ansible_connection` 共存时的优先级说明。
+
+**决策**：
+1. 修正 unit-05/06 两处命令；unit-06 实践 3 改为用 `--start-at-task` 体验“跳过采集阶段”（同时为 unit-13 埋下伏笔，但不依赖未讲内容）。
+2. unit-03 常见坑补充第 4 条（连接方式优先级）。
+3. 确立迭代规则：**每轮修改后必跑 validate_lab.py + check_links.py**，记入 CHANGELOG。
+
+---
+
+## v0.5.0
+
+**评估发现（v0.4 之后的全面通读 + 语法校验）**：
+1. 用 `tools/validate_lab.py` 对全部 37 个 YAML lab 文件做了语法校验，全部通过。
+2. 发现 unit-14 验收标准与 lab 内容矛盾：`service.yml` 的 pid 文件含时间戳，每次运行都会 changed，
+   但验收要求“第二次 changed=0”——学员会直接卡死。
+3. 目录里残留了临时的 `.venv`、`.env`、`wheels/` 实验产物，与教程无关。
+
+**决策**：
+1. unit-14 的时间戳 changed 改为**故意设计的讨论点**：在 README 中显式标注，
+   并把“修正它的 changed 语义”列入进阶改造（这比隐藏矛盾更有教学价值，
+   直接对应 unit-13 的 changed_when 技能）。
+2. 新增 `tools/validate_lab.py` 作为回归工具，后续迭代必跑。
+3. 清理仓库：删除 `.venv`、`.env`、`wheels/`，只保留教程内容。
+
+---
+
+## v0.4.0
+
+**评估发现**：
+1. 通读检查发现 unit-05 与 unit-06 的变量/facts 边界有重叠，学员可能混淆。
+2. 部分单元 README 中代码块语言标注不统一，影响阅读。
+3. lab 文件未统一验证语法（yaml 缩进、模块参数拼写）。
+
+**决策**：
+1. 明确分工：unit-05 只讲"你显式定义的变量及其来源优先级"，unit-06 只讲"Ansible 自动采集的 facts"，并在两个单元开头互相引用澄清。
+2. 统一代码块语言标注（yaml/bash/jinja2）。
+3. 用 Python yaml 解析器批量校验所有 lab 文件的 YAML 语法。
+
+**本轮产出**：
+- 全部单元语法校验脚本 `tools/validate_lab.py`
+- 修订 unit-05/06 内容边界

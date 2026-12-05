@@ -1,0 +1,28 @@
+---
+- name: 幂等体验
+  hosts: mybox
+  tasks:
+    - name: 确保工作目录存在（状态声明，幂等）
+      ansible.builtin.file:
+        path: /tmp/lab13
+        state: directory
+        mode: "0755"
+      tags: [always-do, dirs]
+
+    - name: 写入标记文件（内容不变则 ok）
+      ansible.builtin.copy:
+        dest: /tmp/lab13/marker.conf
+        content: "stable content\n"
+        mode: "0644"
+      tags: [always-do, config]
+
+    - name: 只读检查（不产生变更）
+      ansible.builtin.command: cat /tmp/lab13/marker.conf
+      register: marker_out
+      changed_when: false
+      tags: [always-do, check]
+
+    - name: 显示检查结果
+      ansible.builtin.debug:
+        msg: "{{ marker_out.stdout }}"
+      tags: [always-do, check]

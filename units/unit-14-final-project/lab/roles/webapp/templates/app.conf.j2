@@ -1,0 +1,20 @@
+# {{ app_name }} 主配置 —— 由 role webapp 渲染，勿手改
+name = {{ app_name }}
+env = {{ app_env }}
+port = {{ app_port }}
+db_host = {{ db_host | default('localhost') }}
+
+{% if app_env != 'development' %}
+# 非开发环境的加固项
+log_level = warn
+ssl = true
+{% else %}
+log_level = debug
+{% endif %}
+
+{% if upstreams | length > 0 %}
+[upstreams]
+{% for u in upstreams %}
+server = {{ u.host }}:{{ u.port }}
+{% endfor %}
+{% endif %}

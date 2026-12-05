@@ -1,0 +1,23 @@
+---
+- name: 字典参数化循环
+  hosts: mybox
+  tasks:
+    - name: 按规格创建目录（每项携带 path + mode）
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        mode: "{{ item.mode }}"
+      loop:
+        - { path: /tmp/lab8/pub,  mode: "0755" }
+        - { path: /tmp/lab8/sec,  mode: "0700" }
+        - { path: /tmp/lab8/share, mode: "0755" }
+
+    - name: 用 label 压缩日志
+      ansible.builtin.debug:
+        msg: "创建 {{ item.path }}"
+      loop:
+        - { path: /tmp/lab8/a, mode: "0755" }
+        - { path: /tmp/lab8/b, mode: "0755" }
+        - { path: /tmp/lab8/c, mode: "0755" }
+      loop_control:
+        label: "{{ item.path }}"

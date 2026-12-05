@@ -1,0 +1,17 @@
+---
+- name: 查看全量 facts
+  hosts: mybox
+  tasks:
+    - name: 打印全量 facts（自己机器上字段最真实）
+      ansible.builtin.debug:
+        var: ansible_facts
+      # var 参数直接打印整个变量，比 msg 插值方便
+
+    - name: 只挑常用字段看
+      ansible.builtin.debug:
+        msg: >-
+          OS={{ ansible_distribution }} {{ ansible_distribution_version }}
+          family={{ ansible_os_family }}
+          cpu={{ ansible_processor_vcpus }}
+          mem={{ ansible_memtotal_mb }}MB
+          ip={{ ansible_default_ipv4.address | default('N/A') }}

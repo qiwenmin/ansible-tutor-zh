@@ -1,0 +1,4 @@
+# 目录约定：inventory 同级的 group_vars/<组名>.yml 会被该组主机自动加载
+# 无需在任何地方显式 include —— 这是"约定优于配置"
+env_name: development
+team_owner: platform-team

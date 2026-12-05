@@ -1,0 +1,3 @@
+# group_vars：覆盖 role defaults 的合法位置（优先级高于 defaults）
+app_port: 8080
+app_name: myapp

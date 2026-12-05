@@ -1,0 +1,95 @@
+# Unit 04 · 第一个 Playbook：Hello Ops
+
+> **预计时长**：20 分钟
+> **前置要求**：Unit 00、Unit 02 完成
+> **学习目标**：
+> 1. 写出能运行的第一个 Playbook
+> 2. 理解 Play 的结构：hosts + tasks
+> 3. 掌握任务命名、`debug` 模块、执行输出解读
+> 4. 掌握 `--check` 预演（干跑）
+
+---
+
+## 1. 知识：Playbook 的最小结构
+
+```yaml
+- name: 第一个 Play            # Play 的名字（可选但推荐）
+  hosts: webservers            # 作用对象：主机名/组/正则，如 all、'web*'
+  become: false                # 是否提权（sudo）
+  tasks:                       # 任务列表，顺序执行
+    - name: 任务必须有名字      # 强烈建议：名字就是运行日志
+      ansible.builtin.debug:
+        msg: "hello ansible"
+```
+
+要点：
+
+- **YAML 列表**：`-` 开头是列表项；缩进敏感（2 空格，禁止 Tab）。
+- **模块全名**：`ansible.builtin.debug` 是完整写法，简写 `debug` 也等价（内置模块）。养成写全名的习惯，跨版本更稳。
+- **每个 task 调用一个模块**，模块名下的缩进块就是它的参数。
+- **执行顺序**：tasks 从上到下；同一 Play 内无并发（并发发生在"多台主机之间"）。
+
+### 执行输出怎么读
+
+```
+PLAY [all] *************************************************************
+
+TASK [Gathering Facts] *************************************************
+ok: [localhost]                        ← ok = 无变更成功；changed = 有变更成功
+
+TASK [show message] ****************************************************
+ok: [localhost] => {
+    "msg": "hello ansible"             ← debug 模块的输出
+}
+
+PLAY RECAP *************************************************************
+localhost : ok=2  changed=0  unreachable=0  failed=0  skipped=0  rescued=0  ignored=0
+```
+
+**PLAY RECAP 是每次执行的体检报告**，重点盯 `failed` 和 `unreachable`。
+
+## 2. 实践
+
+```bash
+cd units/unit-04-first-playbook/lab
+
+# 直接运行
+ansible-playbook -i inventory.yml hello.yml
+
+# 干跑（check 模式）：不真正执行，只报告"将会发生什么"
+ansible-playbook -i inventory.yml hello.yml --check
+
+# 详细输出（排查时加 -v，更细加 -vv）
+ansible-playbook -i inventory.yml hello.yml -v
+```
+
+打开 `hello.yml` 对照阅读，然后做两个小实验：
+
+1. 把 `hosts: mybox` 改成 `hosts: nonexistent`，再运行，观察报错形态。
+2. 把某个 task 的模块名故意写错（如 `debub`），观察报错——学会读 Ansible 的报错，它通常直接告诉你在哪个文件哪一行。
+
+## 3. 常见坑
+
+1. **缩进用了 Tab** → YAML 直接报错。编辑器设置"显示不可见字符"。
+2. **`hosts` 写了清单里不存在的组** → `Could not match supplied host pattern`，不是语法错，是清单没对上。
+3. **忘记 `-i`** → 只用默认清单（就是 localhost 一台），组变量全丢。永远显式指定 inventory。
+
+## 4. 练习
+
+1. 运行 `hello.yml`，记下 PLAY RECAP 里 `ok` 的数字；然后加一个 `debug` task（打印 `ansible_version.string`），再跑，`ok` 应该 +1。
+   注意：`hello.yml` 里已经有这个任务了——所以你的练习是“再加一个”（比如打印 `ansible_domain`），
+   并观察 `ok` 再 +1。
+2. 创建 `exercise.yml`：包含两个 task——先用 `file` 确保 `/tmp/lab4` 存在，再用 `copy` 写入一个文件。运行两次，观察第二次的 RECAP 中 `changed` 变化。
+3. 思考题：为什么 task 名字值得花心思写？
+
+<details>
+<summary>参考答案</summary>
+
+1. `debug: msg: "{{ ansible_version.string }}"`（facts 在 unit-06 展开，这里先会用）。
+2. 第一次运行 `changed=2`；第二次运行两个任务都是 `ok`（幂等！），`changed=0`。这是 Ansible 最有价值特性的第一次亲身体验。
+3. 名字是"人话日志"：出问题时 RECAP 和逐任务输出里你最先看到的就是名字；`--start-at-task`、tags 过滤也都靠名字定位。写"做什么+为什么"，不要写"调用什么模块"。
+
+</details>
+
+---
+**下一站**：[Unit 05 · 变量与优先级](../unit-05-variables/README.md)

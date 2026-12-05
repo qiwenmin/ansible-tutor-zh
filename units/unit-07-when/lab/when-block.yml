@@ -1,0 +1,16 @@
+---
+- name: block 共享条件
+  hosts: mybox
+  vars:
+    env_name: development
+  tasks:
+    - name: 生产专属任务组（整块共享一个条件）
+      when: env_name == "production"
+      block:
+        - name: 生产任务 1
+          ansible.builtin.debug:
+            msg: "prod task 1"
+        - name: 生产任务 2
+          ansible.builtin.debug:
+            msg: "prod task 2"
+      # 条件写在 block 上，内部所有任务共享 —— 避免每个 task 重复写 when

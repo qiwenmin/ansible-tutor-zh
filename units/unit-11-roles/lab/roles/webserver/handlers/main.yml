@@ -1,0 +1,4 @@
+---
+- name: reload app
+  ansible.builtin.debug:
+    msg: ">>> 模拟 reload {{ app_name }}（端口 {{ app_port }}）"

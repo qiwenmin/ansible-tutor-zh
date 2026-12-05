@@ -1,0 +1,9 @@
+---
+# 环境参数：部署时可通过 -e 覆盖
+app_name: myapp
+app_env: development
+app_port: 8080
+db_host: localhost
+upstreams:
+  - { host: 10.0.0.11, port: 3000 }
+  - { host: 10.0.0.12, port: 3000 }

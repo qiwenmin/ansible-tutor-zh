@@ -1,0 +1,93 @@
+# Unit 09 · Handlers：只在变化时触发
+
+> **预计时长**：15 分钟
+> **前置要求**：Unit 04 完成（handlers 是 task 的一种，结构相同）
+> **学习目标**：
+> 1. 理解 handler 的"通知-触发"模型与执行时机
+> 2. 掌握 `notify` 与 handler 的对应关系
+> 3. 理解"多次通知只执行一次"的去重语义
+> 4. 知道 handler 与 `changed_when` 的配合（unit-13 深入）
+
+---
+
+## 1. 知识：事件驱动的任务
+
+**问题**：改了 nginx 配置后需要 reload nginx——但配置没变时不该 reload。手写要"比较文件是否变化"，Ansible 用 handler 解决了这个经典问题：
+
+```yaml
+tasks:
+  - name: 下发配置
+    ansible.builtin.template:
+      src: nginx.conf.j2
+      dest: /etc/nginx/nginx.conf
+    notify: reload nginx        # 通知（不是立即执行！）
+
+handlers:
+  - name: reload nginx          # 名字必须与 notify 完全一致
+    ansible.builtin.service:
+      name: nginx
+      state: reloaded
+```
+
+语义要点：
+
+1. **notify 只是登记**：task 执行且 `changed=true` 时，才把对应 handler 加入"待触发队列"。
+2. **执行时机**：默认在**当前 play 的所有 task 跑完之后**统一执行（不是 task 后立即执行）。
+3. **去重**：同一 handler 被通知 10 次也只执行 1 次。
+4. **只有 changed 才触发**：task 结果是 ok（无变化）时不通知。——这正是"配置没改就不重启服务"的保证。
+
+> **给全栈工程师的类比**：`notify` ≈ 发布事件（event bus），handler ≈ 订阅者；
+> play 结束 ≈ 一个事务提交点，提交后统一消费事件。
+> 也像 webpack 的 watch：源文件变了才触发 rebuild，没变不动。
+
+### 执行顺序细节
+
+- 多个 handler 按 **handlers 段中定义的顺序** 执行（不是 notify 的顺序）。
+- handler 里也可以 notify 别的 handler（链式，少用，易绕晕）。
+- `meta: flush_handlers` 可以在 play 中间强制提前触发（需要"改完配置立刻重启再做下一步"时用）。
+
+## 2. 实践
+
+本 lab 用"文件变化"模拟"配置变化"，不需要真的装 nginx：
+
+```bash
+cd units/unit-09-handlers/lab
+
+# 1. 第一次运行：创建文件 → changed → 触发 handler
+ansible-playbook -i inventory.yml handlers.yml
+
+# 2. 立刻再运行一次：文件已存在且内容相同 → ok → 不触发
+#    观察两次 RECAP 的 changed 与 RUNNING HANDLER 段
+ansible-playbook -i inventory.yml handlers.yml
+
+# 3. 修改内容触发变化：把 config_version 改掉再跑
+ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
+```
+
+重点观察第二次运行输出里**没有** `RUNNING HANDLER` 段——这就是 handler 的价值。
+
+## 3. 常见坑
+
+1. **notify 的名字和 handler 名字不完全一致** → 静默不触发（不报错！）。名字就是字符串匹配，复制粘贴最稳。
+2. **handler 里的 task 总是 changed**：比如 `command: systemctl reload nginx` 永远报告 changed。用 `changed_when` 修正或换用 `service`/`systemd` 模块（unit-13 展开）。
+3. **指望 handler 在 task 后立即执行** → 默认不是。需要即时性用 `meta: flush_handlers`。
+4. **task 用了 `changed_when: false` 伪装成无变化** → handler 永远不会被它触发。语义要想清楚。
+
+## 4. 练习
+
+1. 运行三次 lab（两次默认 + 一次 `-e config_version=2`），把三次的 RECAP 中 changed 数字和 handler 是否执行记下来，解释为什么。
+2. 修改 `handlers.yml`，加一个 `restart-marker` handler（创建一个标记文件），让"版本变化"同时触发它。验证版本不变时它也不执行。
+3. 思考题：如果两个不同的 task 都 notify 同一个 handler，handler 执行几次？如果两个 handler 名字相同呢？
+
+<details>
+<summary>参考答案</summary>
+
+1. 第 1 次：copy 创建文件 changed=1，handler 执行（RECAP changed=2）。第 2 次：copy 无变化 ok，changed=0，handler 不执行。第 3 次：内容变了 changed=1，handler 执行。——handler 完全跟随"被通知 task 是否 changed"。
+2. 在 handlers 段加同名匹配项即可；notify 可以多处出现，handler 按名字匹配。
+3. 一次（去重）。两个同名 handler：后定义的会覆盖先定义的（同名 handler 只保留一个），这是个容易踩的坑——handler 名字要有全局区分度。
+
+</details>
+
+---
+**阶段二完成。** 接下来进入阶段三：工程化。
+**下一站**：[Unit 10 · 模板 Jinja2](../unit-10-templates/README.md)

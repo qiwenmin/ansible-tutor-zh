@@ -1,0 +1,21 @@
+---
+# 第一个 Playbook：Hello Ops
+- name: Hello Ops
+  hosts: mybox
+  gather_facts: true          # 默认 true，采集目标机 facts（unit-06 展开）
+  tasks:
+    - name: 打招呼
+      ansible.builtin.debug:
+        msg: "Hello, Ops! 这是 {{ inventory_hostname }} 上的第一个 Playbook"
+
+    - name: 显示 Ansible 版本（来自 facts）
+      ansible.builtin.debug:
+        msg: "Ansible 核心版本: {{ ansible_version.string }}"
+
+    - name: 显示目标机主机名
+      ansible.builtin.command: hostname
+      register: hostname_result      # 把任务结果存进变量（unit-05/06 细讲）
+
+    - name: 打印主机名
+      ansible.builtin.debug:
+        msg: "主机名是 {{ hostname_result.stdout }}"
