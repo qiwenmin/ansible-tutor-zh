@@ -42,7 +42,7 @@ ansible-tutor/
 │   └── cheatsheet.md    # 30 秒速记卡（复习用）
 └── tools/
     ├── validate_lab.py  # lab YAML 语法校验
-    └── check_links.py   # 十七项一致性检查（见下方表格）
+    └── check_links.py   # 十八项一致性检查（见下方表格）
 ```
 
 ## 学习路线建议
@@ -67,10 +67,10 @@ ansible-tutor/
 
 ```bash
 python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 十七项一致性检查（见下方说明）
+python3 tools/check_links.py    # 十八项一致性检查（见下方说明）
 ```
 
-`check_links.py` 依次检查这 17 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
+`check_links.py` 依次检查这 18 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
 
 | # | 检查项 | 抓什么 |
 |---|--------|--------|
@@ -91,6 +91,7 @@ python3 tools/check_links.py    # 十七项一致性检查（见下方说明）
 | 15 | 自指计数 | README 里"N 项检查/N 类问题"必须等于上表实际行数 |
 | 16 | 练习答案文件 | 讲义答案里指向 `lab/exercise-answer.yml` 的单元，该文件必须存在 |
 | 17 | Tab 缩进 | lab YAML 里出现 Tab 缩进时报行号（可读版报错） |
+| 18 | lab 目录存在 | 除 unit-01/03 外，每个单元的 `lab/` 必须存在且非空 |
 
 接入 CI 的形态（任选其一即可，两个工具都很轻）：
 

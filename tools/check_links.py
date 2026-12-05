@@ -22,6 +22,8 @@
     "见 lab/exercise-answer.yml"的单元，lab/ 下必须真的有这个文件。
   - lab YAML 里出现 Tab 缩进（v0.10.209 起）：直接报行号。
     （YAML 解析器也会报，但报错信息不含行号指向，这里补一条"可读版"。）
+  - 单元必须有可运行的 lab（v0.10.222 起）：unit-01（纯概念）/unit-03（纯 ad-hoc）
+    是有意例外，其余单元的 lab/ 必须存在且非空。
 """
 import glob
 import os
@@ -57,6 +59,7 @@ for f in md_files:
 
     # 2) lab/ 反引号引用（仅对 units 下的 README 有意义）
     if "/units/" in rel.replace(os.sep, "/"):
+        lab_dir = os.path.join(os.path.dirname(f), "lab")
         for m in re.findall(r"`(lab/[\w./-]+)`", text):
             # 练习中要求学员"新建"的文件允许不存在
             line_no = next(i for i, l in enumerate(lines, 1) if f"`{m}`" in l)
@@ -474,8 +477,25 @@ for f in sorted(glob.glob(os.path.join(root, "units", "**", "*.yml"), recursive=
             print(f"TAB INDENT {rel}:{i}: YAML 缩进用了 Tab（只允许空格）")
             tab_problems += 1
 print(f"tab indent check done, problems={tab_problems}")
+
+# 18) 单元必须有可运行的 lab（v0.10.222 起）
+#     unit-01 是纯概念单元、unit-03 是纯 ad-hoc，这两个是有意例外（在 README 的
+#     单元清单里标注了"无 lab"）。其余任何单元若 lab/ 目录不存在或为空，
+#     说明"实践"小节没有可跑的东西——这是学员最先撞上的墙。
+NO_LAB_UNITS = {"unit-01-what-is-ansible", "unit-03-adhoc"}
+labdir_problems = 0
+for d in sorted(glob.glob(os.path.join(root, "units", "unit-*"))):
+    name = os.path.basename(d)
+    if name in NO_LAB_UNITS:
+        continue
+    lab = os.path.join(d, "lab")
+    if not os.path.isdir(lab) or not os.listdir(lab):
+        print(f"NO LAB {name}: 缺少 lab/ 目录或目录为空（若属有意例外，加进 NO_LAB_UNITS）")
+        labdir_problems += 1
+print(f"lab presence check done, problems={labdir_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
                or fence_problems or lang_problems or pit_problems
-               or count_problems or ans_problems or tab_problems) else 0)
+               or count_problems or ans_problems or tab_problems
+               or labdir_problems) else 0)
