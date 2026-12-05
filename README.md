@@ -54,9 +54,10 @@ ansible-tutor/
 
 ## 一个重要说明
 
-本教程实践部分默认在 **本地回环（localhost）或你自己的开发容器** 上完成，
-不需要云主机。个别单元涉及远程场景时，用 `connection: local` / SSH 到本机模拟，
-并在讲义中明确标注。
+本教程全部实践都在 **本地回环** 上完成（清单里 `ansible_connection: local`，
+主机别名 mybox 就是本机），不需要云主机、不需要 SSH、不需要 root。
+产物统一写在 `/tmp/lab*` 下，随时可清理。迁移到真实服务器的步骤见
+[troubleshooting 第 12 类](resources/troubleshooting.md)。
 
 ## 仓库自带的质量工具
 
