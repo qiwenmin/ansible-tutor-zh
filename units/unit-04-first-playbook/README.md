@@ -89,7 +89,7 @@ ansible-playbook -i inventory.yml hello.yml -v
 <summary>参考答案</summary>
 
 1. `debug: msg: "{{ ansible_version.string }}"`（facts 在 unit-06 展开，这里先会用）。
-2. 第一次运行 `changed=2`；第二次运行两个任务都是 `ok`（幂等！），`changed=0`。这是 Ansible 最有价值特性的第一次亲身体验。
+2. 见 `lab/exercise-answer.yml`。第一次运行 `changed=2`；第二次运行两个任务都是 `ok`（幂等！），`changed=0`。这是 Ansible 最有价值特性的第一次亲身体验。
 3. 名字是"人话日志"：出问题时 RECAP 和逐任务输出里你最先看到的就是名字；`--start-at-task`、tags 过滤也都靠名字定位。写"做什么+为什么"，不要写"调用什么模块"。
 
 </details>

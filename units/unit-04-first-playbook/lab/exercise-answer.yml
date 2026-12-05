@@ -1,0 +1,16 @@
+---
+# 练习 2 参考答案：file 建目录 + copy 写文件，体验幂等
+- name: 练习 - 目录与文件
+  hosts: mybox
+  tasks:
+    - name: 确保目录存在（状态声明：存在则 ok，不重复创建）
+      ansible.builtin.file:
+        path: /tmp/lab4
+        state: directory
+        mode: "0755"
+
+    - name: 写入文件（内容不变则第二次 ok）
+      ansible.builtin.copy:
+        dest: /tmp/lab4/hello.txt
+        content: "hello from unit-04 exercise\n"
+        mode: "0644"
