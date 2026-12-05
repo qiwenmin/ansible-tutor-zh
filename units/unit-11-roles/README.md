@@ -58,9 +58,14 @@ roles/
 
 ### 变量优先级中的 role 位置（接 unit-05）
 
-```
-... > role vars > ... > group_vars/host_vars > ... > role defaults
-```
+沿用 unit-05 的"最常撞车三组"口径，只看与 role 相关的两条：
+
+| 比较 | 含义 |
+|------|------|
+| `role vars`（`vars/main.yml`） > `group_vars` / `host_vars` | role 作者硬性钉死的值，**会覆盖环境配置**，所以只在"这个值不该被改"时用 |
+| `-e` / `group_vars` / `host_vars` > `role defaults`（`defaults/main.yml`） | defaults 是最低一档，设计上等着被覆盖 |
+
+一句话：**通用 role 把变量全放 `defaults`，让使用方去覆盖**；只有确实"不该被改"的才放 `role vars`。
 
 **设计意图**：role 的 `defaults/main.yml` 是"作者给的使用契约"——用的人通过 inventory/group_vars 覆盖它，而不是改 role 源码。这就是为什么写通用 role 时变量全放 defaults。
 
