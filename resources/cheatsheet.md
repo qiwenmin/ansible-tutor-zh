@@ -90,6 +90,20 @@ roles/<name>/
 
 引用：site.yml 里 `roles: [webserver]`；约定优于配置，目录名即魔法。
 
+tasks 多时按主题拆分，main.yml 里串起来（unit-11/14 的做法）：
+
+```yaml
+# tasks/main.yml
+- name: 目录结构
+  ansible.builtin.include_tasks: dirs.yml
+  tags: [webapp, dirs]
+- name: 应用配置
+  ansible.builtin.include_tasks: config.yml
+```
+
+> `include_tasks` 是运行时展开（可配合循环/条件），`import_tasks` 是解析期静态展开。
+> 初学用 include_tasks 即可，遇到"需要静态分析 tags/handlers"的场景再换 import。
+
 ## 错误处理
 
 ```yaml
