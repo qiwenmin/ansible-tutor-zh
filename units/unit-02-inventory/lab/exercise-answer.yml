@@ -1,4 +1,8 @@
 # 练习 1 参考答案：inventory.ini 的 YAML 版本
+#
+# 注意：本文件故意与 lab/inventory.yml 内容一致（都是讲义里的示例分组）。
+# 所以练习 2 的对比请拿 lab/inventory.ini 与**你自己的** exercise.yml 比，
+# 不要拿本文件与 inventory.yml 比——它们本来就一模一样，比了看不出问题。
 all:
   children:
     webservers:
