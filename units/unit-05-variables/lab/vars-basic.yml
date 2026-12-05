@@ -19,5 +19,7 @@
 
     - name: task 级变量出了这个 task 就没了
       ansible.builtin.debug:
-        msg: "这里再引用 {{ tmp_msg }} 会报错（取消注释试试）"
-      # vars: 不会继承上一个 task
+        msg: "本 task 看不到 tmp_msg —— 取消下一行注释再跑，观察报错形态"
+      # when: tmp_msg is defined   # ← 取消这行注释：条件为假，任务被跳过（安全写法）
+      # 但如果直接在 msg 里引用 {{ tmp_msg }}，会因 undefined 而报错中断——
+      # 这就是 unit-07 “is defined 先判断再使用”的动机
