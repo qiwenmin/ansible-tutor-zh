@@ -11,6 +11,7 @@
   - 讲义引用的 `ansible_*` facts 字段必须在 lab 里真实出现过（v0.10.148 起，
     连接类变量与少量白名单除外）——专治"字段名记错/编造"
   - 顶层 README 路线图的单元数、时长与单元 README 的"预计时长"一致（v0.10.150 起）
+  - 各 README 练习/自测小节的题目编号必须 1..n 连续（v0.10.159 起）
 """
 import glob
 import os
@@ -174,5 +175,24 @@ for d in unit_dirs:
         meta_problems += 1
 print(f"roadmap/meta check done, problems={meta_problems}")
 
+# 7) 练习/思考题编号连续性（v0.10.159 起）
+#    只检查 "## N. 练习" / "## N. 自测" 小节里"题目列表"的编号（1..n 连续），
+#    <details> 内的参考答案不参与统计。
+num_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    text = open(f, encoding="utf-8").read()
+    for m in re.finditer(r"^##\s*\d+\.\s*(?:练习|自测|结业自测)(?:\n| )", text, re.M):
+        sec = text[m.end():]
+        sec = re.split(r"^---$", sec, maxsplit=1, flags=re.M)[0]
+        sec = sec.split("<details>")[0]
+        nums = [int(x) for x in re.findall(r"^(\d+)\.\s", sec, re.M)]
+        if not nums:
+            continue
+        if nums != list(range(1, len(nums) + 1)):
+            print(f"BAD NUMBERING {rel}: 题目编号 {nums}（应为 1..{len(nums)}）")
+            num_problems += 1
+print(f"exercise numbering check done, problems={num_problems}")
+
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
-               or meta_problems) else 0)
+               or meta_problems or num_problems) else 0)
