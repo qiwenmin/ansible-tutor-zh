@@ -56,6 +56,15 @@
 1. **环境供给**：CI 里 `ansible-playbook -i inventory/staging.yml provision.yml`，把测试环境拉起来再跑集成测试。
 2. **应用部署**：构建产物推到制品库后，用 Ansible 把产物分发到各机器、改配置、handler 触发 reload。
 
+在 CI 里跑 Ansible，有几个和写本地脚本不一样的地方值得先知道：
+
+| 关注点 | 建议 | 对应章节 |
+|--------|------|---------|
+| 凭据（SSH key、Vault 密码） | 用 CI 的 secret 注入（`--vault-password-file` 指向流水线生成的临时文件），不要写进仓库 | unit-12 |
+| 反复跑同一个 Playbook | 依赖幂等才敢重试，否则一次失败就得手工清理 | unit-13 |
+| 日志太长看不清 | `ansible-playbook` 默认不打印每个 task 的结果，排查时加 `-v` / `-vvv` | unit-13 调试三件套 |
+| 只想跑一部分 | 用 `--tags` / `--skip-tags` 让"只改配置"的流水线不重装依赖 | unit-13 |
+
 ## 6. 自测
 
 1. 用你自己的话解释"幂等"，并举一个 shell 脚本里不幂等的真实例子。
