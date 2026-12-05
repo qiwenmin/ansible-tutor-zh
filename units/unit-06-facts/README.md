@@ -28,9 +28,13 @@
 | `ansible_processor_vcpus` | CPU 核数 |
 | `ansible_memtotal_mb` | 总内存 MB |
 | `ansible_default_ipv4.address` | 默认网卡 IPv4 |
-| `ansible_hostname` | 主机名 |
+| `ansible_nodename` | 主机名（内核报告的完整节点名）|
 
 > 完整字段随平台而异，最可靠的查看方式就是本单元的 lab：`debug: var=ansible_facts` 全量打印。
+>
+> **仓库的约定**：讲义里凡是写出字段名的地方，`show-facts.yml` 都会真的打印它一次。
+> 这条由 `tools/check_links.py` 的第 5 项检查自动把关（讲义引用了某个 `ansible_*` 字段，
+> 但任何 lab 里都没出现过 → 报 `UNKNOWN FACT`）。它已经抓出过若干次"字段名记错/写飘"的问题。
 
 ### register：任务结果也是变量
 
