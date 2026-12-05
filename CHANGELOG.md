@@ -10,6 +10,16 @@
 
 ---
 
+## v0.10.92 ~ v0.10.94
+
+- 调试命令补全 `--list-tasks`（只列任务不执行，探索陌生 playbook 的入口命令）：
+  troubleshooting 备忘、unit-13 调试三件套、cheatsheet 调试小节三处同步；
+  cheatsheet 的"调试四件套"改名"调试工具箱"（现在五项）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.90 ~ v0.10.91
 
 - unit-12 README 关于 vault_pass 入库状态的描述与 .gitignore 现状不符（原文说
