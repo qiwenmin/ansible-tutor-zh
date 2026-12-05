@@ -61,12 +61,17 @@
 
 ## 与本教程的对应关系
 
-| 本教程单元 | 推荐官方文档章节 |
+> 下表的路径已按**当前在线文档的实际目录结构**核对（v0.10.162 做过一次全量校验，
+> 均返回 200）。Ansible 文档改版时会移动路径，若某天链接失效，用站内搜索
+> （`site:docs.ansible.com <关键词>`）或 `ansible-doc` 离线查更稳妥。
+
+| 本教程单元 | 推荐官方文档章节（完整 URL 前缀：https://docs.ansible.com/ansible/latest/ ） |
 |-----------|----------------|
-| unit-00 环境搭建 | intro/gettingstarted（install_guide/installation） |
-| unit-01 概念 | intro/ansible_core / intro/intro_network_infrastructure |
-| unit-02 inventory | inventory_guide/intro_inventory |
-| unit-03 ad-hoc | intro/adhoc_commands |
+| unit-00 环境搭建 | installation_guide/intro_installation |
+| unit-00/13 配置 | installation_guide/intro_configuration（`ansible.cfg` 生效顺序） |
+| unit-01 概念 | index（首页概览）+ tips_tricks/index |
+| unit-02 inventory | inventory_guide/index |
+| unit-03 ad-hoc | command_guide/intro_adhoc（另有 command_guide/cheatsheet） |
 | unit-04 playbook 入门 | playbook_guide/playbooks_intro |
 | unit-05 变量 | playbook_guide/playbooks_variables |
 | unit-06 facts | playbook_guide/playbooks_vars_facts |
@@ -80,3 +85,25 @@
 | unit-13 错误处理 | playbook_guide/playbooks_blocks, playbooks_error_handling |
 | unit-13 tags | playbook_guide/playbooks_tags |
 | unit-14 综合 | 上面全部章节的整合运用 |
+
+### 延伸章节（本教程刻意没展开，进阶时再看）
+
+官方 playbook_guide 下还有这些页，都是本教程**有意收窄范围**没讲的主题——
+等你真需要时按名字去找即可（都在 `playbook_guide/` 下）：
+
+| 主题 | 页面 | 为什么本教程没讲 |
+|------|------|-----------------|
+| 提权 | `playbooks_privilege_escalation` | 本教程全部本机回环、不涉 root，讲 become 会误导 |
+| 委托与本地执行 | `playbooks_delegation` | 单机场景用不上 |
+| 异步与轮询 | `playbooks_async` | 属于"长时间任务"进阶话题 |
+| 交互提示 | `playbooks_prompts` | 与 CI 自动化目标相反 |
+| 执行策略 | `playbooks_strategies` | 多机编排才需要 |
+| lookup 插件 | `playbooks_lookups` | 见下方说明 |
+| 模板未定义处理 | `playbooks_templating_undef` | unit-05/10 的 `default()` 过滤器已够日常用 |
+| 变量校验 | `playbooks_variables_validation` | 需要 `ansible-core` 2.11+ 的 validate 模块，属团队规范话题 |
+| 敏感信息屏蔽 | `playbooks_secret_masking` | unit-12 的 `no_log` 是最常用的一种 |
+
+> **关于 `lookup`**：本教程**有意不教** `lookup`（如 `lookup('file', ...)`、
+> `lookup('env', ...)`）。原因是它会打破"模板/变量都在 inventory 与仓库里"的边界，
+> 让配置的来源变得隐蔽，是团队协作里的常见事故源。等你明确需要"读控制机本地文件/环境变量"
+> 时再学，并优先想清楚是否该改用 `vars_files` / `-e` 这类显式来源。
