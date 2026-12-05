@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.83
+
+- cheatsheet 的 Role 小节补充 tasks 拆分与 include_tasks/import_tasks 区别
+  （unit-11 延伸阅读、unit-14 实际用法的速记版）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.82
 
 - cheatsheet 新增 "tags 选择执行" 小节（task 上的 tags 写法 +
