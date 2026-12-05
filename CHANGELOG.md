@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.71
+
+- unit-09 前置要求补充 Unit 05：lab 的 handlers.yml 在 copy content 里用了
+  `{{ config_version }}` 变量（play vars），学员需要变量基础才能读懂。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.70
 
 - unit-02 "localhost 的特殊性"扩充：说明本教程用 mybox 别名 + local 连接
