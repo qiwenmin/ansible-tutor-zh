@@ -395,7 +395,31 @@ for f in md_files:
                   f"不是可执行内容就改标 text")
             lang_problems += 1
 print(f"fence lang whitelist check done, problems={lang_problems}")
+
+# 14) 常见坑小节：加粗序号条目必须从 1 开始连续（v0.10.191 起）
+#     练习编号有第 7 项把关，但"常见坑"里的 **N.** 条目此前没有任何校验，
+#     而它出现过重复编号（两个 2.），所以补上这条。
+pit_problems = 0
+for f in md_files:
+    rel = os.path.relpath(f, root)
+    lines = open(f, encoding="utf-8").read().split("\n")
+    inside = False
+    expect = 1
+    for i, line in enumerate(lines, 1):
+        if re.match(r"^#{2,3}\s", line):
+            inside = bool(re.match(r"^#{2,3}\s*\d*[\.\s]*常见坑", line))
+            expect = 1
+            continue
+        if not inside:
+            continue
+        m = re.match(r"^(\d+)\.\s+\*\*", line)
+        if m:
+            if int(m.group(1)) != expect:
+                print(f"BAD PITFALL NUMBERING {rel}:{i}: 序号是 {m.group(1)}，应为 {expect}")
+                pit_problems += 1
+            expect = int(m.group(1)) + 1
+print(f"pitfall numbering check done, problems={pit_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
-               or fence_problems or lang_problems) else 0)
+               or fence_problems or lang_problems or pit_problems) else 0)
