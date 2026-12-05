@@ -76,6 +76,21 @@ ansible-playbook -i inventory.yml when-block.yml
 2. **数字 vs 字符串**：`when: count > 5` 中 count 若是字符串 `"10"`，比较行为异常。用 `| int` 显式转换。
 3. **undefined 变量直接参与比较** → 报错中断。先 `is defined` 再比较，或用 `| default('')` 兜底。
 4. **when 作用于整个 task**：它不能"部分执行"模块。需要分支多个动作时，写多个带 when 的 task，或用 block。
+5. **条件表达式太长，一行读不动**：把复杂判断拆成变量再比：
+
+   ```yaml
+   - name: 先算出布尔量，再用于条件
+     ansible.builtin.set_fact:
+       needs_restart: "{{ (config_changed.rc == 0) and (env_name == 'production') }}"
+
+   - name: 再用这个布尔量决定跳不跳
+     ansible.builtin.debug:
+       msg: restarting
+     when: needs_restart
+   ```
+
+   （`set_fact` 在本教程其余章节没有再用到，这里当作"可读性技巧"提前让你混个脸熟：
+   它把表达式的结果存成变量，作用域是**当前主机 + 当前 play**，不会跨 play 传播。）
 
 ## 4. 练习
 
