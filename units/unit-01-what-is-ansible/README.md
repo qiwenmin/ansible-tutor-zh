@@ -62,8 +62,9 @@
 |--------|------|---------|
 | 凭据（SSH key、Vault 密码） | 用 CI 的 secret 注入（`--vault-password-file` 指向流水线生成的临时文件），不要写进仓库 | unit-12 |
 | 反复跑同一个 Playbook | 依赖幂等才敢重试，否则一次失败就得手工清理 | unit-13 |
-| 日志太长看不清 | `ansible-playbook` 默认不打印每个 task 的结果，排查时加 `-v` / `-vvv` | unit-13 调试工具箱 |
-| 只想跑一部分 | 用 `--tags` / `--skip-tags` 让"只改配置"的流水线不重装依赖 | unit-13 |
+| 日志太长看不清 | 默认只打印任务名不打印结果，排查时加 `-v` / `-vvv` | unit-13 调试工具箱 |
+| 只想跑一部分 | 用 `--tags` / `--skip-tags` 让"只改配置"的流水线不重装依赖 | unit-13 知识 III |
+| 想先看看会改什么 | `--check --diff` 干跑审查；注意它不是绝对无副作用（见 cheatsheet） | unit-13 知识 III |
 
 ## 6. 自测
 
