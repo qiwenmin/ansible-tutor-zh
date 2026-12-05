@@ -5,6 +5,17 @@
 
 ---
 
+## v0.10.29
+
+- unit-04 示例输出与实际 lab 对齐：主机名从 localhost 改为清单别名 mybox，
+  PLAY/TASK 名称与 hello.yml 实际任务一致（Hello Ops / 打招呼），
+  并补充“输出主机名是清单别名而非真实 hostname”的说明。
+  这是“讲义示例与 lab 实际行为一致”检查清单的第一次全库应用。
+
+**回归**：validate_lab（49 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.26 ~ v0.10.27
 
 - v0.10.26：unit-02 两个 lab 文件补末尾换行。
