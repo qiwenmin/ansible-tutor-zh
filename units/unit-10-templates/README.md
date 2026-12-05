@@ -56,6 +56,11 @@ server {{ upstream.host }}:{{ upstream.port }};
 
 **开发心法**：模板就是代码——放进 git、review、用真实变量值本地渲染验证，不要在线上"盲改"。
 
+> **和 unit-14 的关系**：unit-14 的 `app.conf.j2` 与本 lab 的**同名但不是同一个文件**
+> （变量名不同：unit-10 用 `env_name`/`http_port`，unit-14 用 `app_env`/`app_port`，
+> 段名也不同）。这是故意的——unit-10 练"模板语法"，unit-14 练"role 工程化"，
+> 两份模板各自服务一个目标。别指望它们能互相替换。
+
 ## 2. 实践
 
 ```bash
