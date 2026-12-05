@@ -73,6 +73,11 @@ ansible-playbook -i inventory.yml use-vault.yml 2>&1 | head -5
 head -3 secrets.yml
 ```
 
+> 重点观察最后一个 task：它**故意没加** `no_log`，所以 `db_password` 的明文会直接出现在
+> 输出里——这就是"日志泄露"最朴素的发生方式。对照上一个 task 的 `no_log: true`，
+> 体会 vault 与 no_log 的分工：vault 管**存储**（文件是密文），no_log 管**输出**（日志里没有明文）。
+> 两者都需要，缺一个都会漏。
+
 > `vault_pass` 文件在本 lab 里是**练习用假密码**，内容 `lab-only-not-real`。
 > 真实项目里这个文件绝不进 git（写进 `.gitignore`），CI 里由 secret 管理器注入。
 > 本仓库的 `vault_pass` 是**故意入库的练习夹具**（见 .gitignore 注释）；

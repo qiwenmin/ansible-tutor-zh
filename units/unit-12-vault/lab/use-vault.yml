@@ -10,5 +10,11 @@
 
     - name: 模拟使用密码的任务（no_log 防止值进日志）
       ansible.builtin.debug:
-        msg: "连接数据库 user=admin"
+        msg: "连接数据库 user=admin password={{ db_password }}"
       no_log: true           # 该任务的输出不会出现在任何日志里
+
+    - name: 对照：同一个变量不加 no_log 时会原文入日志
+      ansible.builtin.debug:
+        msg: "本次故意不加 no_log：db_password 是 {{ db_password }}"
+      # 注意：这里没有 no_log，是故意的——用于对照体验 no_log 的价值。
+      # 真项目里不要这么写！
