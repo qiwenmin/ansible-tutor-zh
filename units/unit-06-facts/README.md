@@ -72,6 +72,7 @@ ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用�
    > 另外 unit-10 的模板里用了 facts，关采集会让模板静默走 `default()` 兜底值（"能跑但不对"）。
 2. **register 的变量名打错** → 后续引用 undefined。Ansible 不会校验拼写，跑到才炸——名字用 `xxx_result` 这类统一后缀降低出错率。
 3. **facts 缓存**：`fact_caching` 配置（本教程不展开）可让 facts 跨次执行复用，大规模集群时再学。
+   它是 `gather_facts: smart` 生效的前提——没配缓存却写 smart，行为等同 always。
 
 ## 4. 练习
 
