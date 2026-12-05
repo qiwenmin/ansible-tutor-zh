@@ -10,6 +10,17 @@
 
 ---
 
+## v0.10.67 ~ v0.10.68
+
+- v0.10.67：unit-14 项目目标补充 base_dir 默认值（/tmp/lab14），与步骤 3/6 的路径呼应。
+- v0.10.68：troubleshooting 新增第 12 类：迁移真实服务器的三个新问题
+  （主机指纹、sudo 密码、Python 解释器路径）+ 排查顺序。
+  这是 CHANGELOG 早期候选方向"从本地模拟迁移到真实服务器"的落地。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.66
 
 - unit-07 when-basic.yml 中 " hello 总在" 的前导空格修正（msg 内容不应以空格开头）。
