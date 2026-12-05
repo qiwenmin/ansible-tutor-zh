@@ -33,7 +33,7 @@
 **原因**：变量没定义、拼错、或定义位置的作用域覆盖不到（task vars 不跨 task）。
 **修法**：
 - 用 `ansible-inventory -i <清单> --host <主机>` 看该主机最终生效的变量；
-- 可能不存在的变量用 `| default(...)` 兜底，或先 `is defined` 判断（unit-07）。
+- 可能不存在的变量用 `| default(...)` 兜底，或先 `is defined` 判断（unit-05 引用语法、unit-07 条件判断）。
 
 ## 5. `Attempting to decrypt but no vault secrets found`
 
