@@ -47,6 +47,9 @@ server {{ upstream.host }}:{{ upstream.port }};
 
 常用过滤器速查：`default`、`trim`、`upper/lower`、`join`、`list`、`to_json`、`b64encode`、`basename/dirname`。
 
+> 预告：unit-08 的练习答案里用到了 `basename` 过滤器（从路径取文件名），
+> 当时没展开——它属于 Jinja2/Ansible 通用过滤器，在模板里同样可用。
+
 **开发心法**：模板就是代码——放进 git、review、用真实变量值本地渲染验证，不要在线上"盲改"。
 
 ## 2. 实践
