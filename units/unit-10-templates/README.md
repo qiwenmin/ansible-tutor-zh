@@ -17,6 +17,10 @@
 | `copy` | 静态文件原样拷贝，或 `content` 给一小段字符串 |
 | `template` | 用 Jinja2 渲染 `.j2` 模板后写入目标——**配置动态化的核心** |
 
+> `src` 的查找路径：在 role 里时相对 `templates/`；不在 role 里时，
+> 相对 playbook 同级目录，或 `templates/` 子目录（本 lab 就是后者）。
+> 写错路径的报错是 `Could not find or access ...`，先核对目录层级再看模板内容。
+
 ```yaml
 - name: 渲染 nginx 配置
   ansible.builtin.template:
@@ -80,6 +84,8 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 5. **嵌套引号**：`{{ dict["key"] }}` 在双引号 YAML 值里会打架——改用 `{{ dict.key }}` 或整体单引号。
 6. **渲染结果直接上线风险**：模板模块支持 `validate: <命令>`，渲染到临时文件后先跑
    校验命令（如 `nginx -t -c %s`），不通过就不落盘——生产项目的 nginx/ssh 配置模板建议加上。
+7. **渲染后内容对不上**：多半是变量没按你想的来源生效（命令行 `-e` 会盖掉 playbook vars
+   和 group_vars）。用 `-e` 改完发现文件没变时，先确认改的是不是同一个变量名。
 
 ## 4. 练习
 
