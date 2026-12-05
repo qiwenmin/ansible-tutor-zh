@@ -130,6 +130,19 @@ tasks 多时按主题拆分，main.yml 里串起来（unit-11/14 的做法）：
 前置校验不通过就主动中断：`ansible.builtin.fail` + `when`；
 `ignore_errors: true` 只是跳过失败继续，能用 block/rescue 就别用它。
 
+## 干跑与差异预览
+
+```bash
+ansible-playbook -i inventory.yml site.yml --check --diff   # 只报告将发生什么
+```
+
+要点：
+- `--check` 不产生副作用，但 `command`/`shell` 类任务在干跑下的行为有限，
+  不能当作"绝对安全"；
+- handler 在干跑模式下**不会真正执行**，所以 `--check` 看不出"配置变了会不会重启"；
+- 与 `--diff` 同用才能看到配置差异的具体内容；
+- 若任务带 `no_log`，`--diff` 对它无效（unit-12 常见坑）。
+
 ## 调试工具箱
 
 > 下面只是**选项速查**（贴回命令时要接在 `ansible-playbook site.yml` 后面）。
