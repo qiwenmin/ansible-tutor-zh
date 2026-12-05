@@ -17,3 +17,7 @@ roles/webserver/
 | `app_name` | myapp-default | 应用名 |
 | `app_port` | 8080 | 监听端口 |
 | `app_env` | development | 环境名 |
+
+> 本 lab 的 `group_vars/workstations.yml` 把 `app_name` 改为 `myapp`、`app_port` 同为 8080：
+> 前者能看出"defaults 被覆盖"的效果，后者故意保持一致以便观察幂等（连跑两次 changed=0）。
+> 想看 `-e` 的最高优先级，跑 `ansible-playbook -i inventory.yml site.yml -e "app_port=9999"`。
