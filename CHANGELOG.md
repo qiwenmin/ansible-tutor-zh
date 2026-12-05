@@ -250,23 +250,21 @@
 
 ---
 
-## v0.1.0（初版：骨架 + 阶段一入门单元）
+## v0.3.0（阶段三工程化单元）
 
-**评估基准（依据官方文档核对）**：
-- 核对了 docs.ansible.com 官方文档结构（getting_started / playbook_guide / inventory_guide / vault_guide），确认当前 stable 文档中 playbook 相关章节的实际文件命名与内容组织（如 `playbooks_reuse_roles.rst`、`playbooks_variables.rst`），教程结构与之对齐但按"碎片化学习"重组。
-- 官方 getting_started 推荐用 lab 环境安装；本教程受众为全栈工程师，多数人有 Python 环境，采用 pipx/venv 安装路径，更贴近其技术栈。
+**评估发现**：
+1. 阶段二完成后缺少"工程化"内容，全栈工程师最关心的密钥管理、项目结构、CI 集成没有覆盖。
+2. unit-11（roles）信息量最大，25 分钟可能不够——需要拆出"最小 role 结构"作为核心，其余作为延伸阅读。
+3. 缺少最终综合实战，碎片化单元没有"合起来"的项目会显得散。
 
 **决策**：
-1. 采用"每单元独立目录 + lab 可运行文件"的结构，满足碎片化与知识实践结合的要求。
-2. 实践环境默认 localhost/本地容器，避免学员依赖远程机器；远程场景用 local connection 模拟并明确标注。
-3. 单元顺序按"能用 → 好用 → 工程化"三层递进，对齐官方 playbook_guide 的主题顺序但打散为更小的块。
-4. 建立 CHANGELOG 机制，每轮迭代先评估再改动。
+1. 新增阶段三：unit-10 模板、unit-11 roles、unit-12 vault、unit-13 幂等与错误处理、unit-14 综合实战。
+2. unit-11 只教最小目录结构（tasks/defaults/templates/handlers/vars），meta、依赖嵌套等放入"延伸阅读"。
+3. unit-14 综合实战整合前 13 个单元的技能：inventory + roles + 模板 + handlers + 幂等重跑验证。
+4. unit-13 增加 `--check --diff`、`--start-at-task`、`--step` 调试三件套（官方 troubleshooting 章节推荐用法）。
 
 **本轮产出**：
-- README.md（总览、路线图）
-- CHANGELOG.md（本文件）
-- resources/references.md（参考资料）
-- units/unit-00 ~ unit-04（阶段一：入门）
+- units/unit-10 ~ unit-14（阶段三：工程化）
 
 ---
 
@@ -288,18 +286,21 @@
 
 ---
 
-## v0.3.0（阶段三工程化单元）
+## v0.1.0（初版：骨架 + 阶段一入门单元）
 
-**评估发现**：
-1. 阶段二完成后缺少"工程化"内容，全栈工程师最关心的密钥管理、项目结构、CI 集成没有覆盖。
-2. unit-11（roles）信息量最大，25 分钟可能不够——需要拆出"最小 role 结构"作为核心，其余作为延伸阅读。
-3. 缺少最终综合实战，碎片化单元没有"合起来"的项目会显得散。
+**评估基准（依据官方文档核对）**：
+- 核对了 docs.ansible.com 官方文档结构（getting_started / playbook_guide / inventory_guide / vault_guide），确认当前 stable 文档中 playbook 相关章节的实际文件命名与内容组织（如 `playbooks_reuse_roles.rst`、`playbooks_variables.rst`），教程结构与之对齐但按"碎片化学习"重组。
+- 官方 getting_started 推荐用 lab 环境安装；本教程受众为全栈工程师，多数人有 Python 环境，采用 pipx/venv 安装路径，更贴近其技术栈。
 
 **决策**：
-1. 新增阶段三：unit-10 模板、unit-11 roles、unit-12 vault、unit-13 幂等与错误处理、unit-14 综合实战。
-2. unit-11 只教最小目录结构（tasks/defaults/templates/handlers/vars），meta、依赖嵌套等放入"延伸阅读"。
-3. unit-14 综合实战整合前 13 个单元的技能：inventory + roles + 模板 + handlers + 幂等重跑验证。
-4. unit-13 增加 `--check --diff`、`--start-at-task`、`--step` 调试三件套（官方 troubleshooting 章节推荐用法）。
+1. 采用"每单元独立目录 + lab 可运行文件"的结构，满足碎片化与知识实践结合的要求。
+2. 实践环境默认 localhost/本地容器，避免学员依赖远程机器；远程场景用 local connection 模拟并明确标注。
+3. 单元顺序按"能用 → 好用 → 工程化"三层递进，对齐官方 playbook_guide 的主题顺序但打散为更小的块。
+4. 建立 CHANGELOG 机制，每轮迭代先评估再改动。
 
 **本轮产出**：
-- units/unit-10 ~ unit-14（阶段三：工程化）
+- README.md（总览、路线图）
+- CHANGELOG.md（本文件）
+- resources/references.md（参考资料）
+- units/unit-00 ~ unit-04（阶段一：入门）
+
