@@ -10,6 +10,108 @@
 
 ---
 
+## v0.10.147 ~ v0.10.149
+
+### v0.10.147
+
+- `check_links.py` 的“练习文件可缺失”白名单从一句注释（“用人工判断”）
+  改为可维护的关键词列表（新建 / 自己写 / 创建 exercise / 写 exercise）。
+
+### v0.10.148（本轮最重要的一次工具升级）
+
+- **新增第 5 项检查：facts 字段一致性**。讲义/资源里引用的每个 `ansible_*` 字段，
+  必须在 `units/**` 的 lab 文件中真实出现过，否则报 `UNKNOWN FACT`。
+  这类错误（字段名记错/凭印象编造）是读者最难自己发现的，所以值得上工具。
+- 新规则上线后立即抓出 5 处，逐个处理：
+  - `show-facts.yml` 补上 `ansible_kernel`（讲义字段表里有、lab 里却没有）；
+  - unit-06 字段表注明 `ansible_distribution_major_version` 与本 lab 实际用的
+    `ansible_distribution_version` 的区别；
+  - unit-04 练习 1/3 里举例的 `ansible_domain`、`ansible_mounts` 改为 lab 里已有的
+    `ansible_processor_vcpus`（避免学员抄一个本仓库验证不了的字段）；
+  - 连接类变量（ansible_host/user/port…）与 `ansible_core`、`ansible_local_facts`、
+    `xxx` 进白名单（它们不是 facts 字段）。
+- 回归时发现并修正了一个自己的 bug：白名单里写了带 `ansible_` 前缀的全名，
+  而正则捕获的是去前缀后的名字，导致白名单静默失效。
+
+### v0.10.149
+
+- 顶层 README 同步 `check_links.py` 的职责描述（目录树 + 质量工具小节）。
+
+**回归**：validate_lab（50 文件）+ check_links（link/yaml/bash/facts 均 0 问题，
+两种 Python 环境各跑一遍）全部通过。
+
+---
+
+## v0.10.140 ~ v0.10.146
+
+### v0.10.140
+
+- unit-11 的 `roles/webserver/README.md` 补上 defaults 与 group_vars 的**实际**覆盖关系
+  （app_name 被覆盖、app_port 故意一致以便观察幂等），避免学员对着表发懵。
+
+### v0.10.141
+
+- unit-12 `use-vault.yml` 新增一个**故意不加 `no_log`** 的对照任务，让学员亲眼看到
+  明文入日志的过程；讲义补上 vault（管存储）与 no_log（管输出）的分工说明。
+
+### v0.10.142
+
+- unit-14 验收清单第 3 项重写：澄清 `include_tasks` 入口任务（目录结构/应用配置/服务部署）
+  会先出现在 TASK 输出里，真正该看的是其下子任务是否 skipped。
+
+### v0.10.143
+
+- unit-06 练习 3 改为新建 `df-check.yml`，并推荐 `df -P`（POSIX 固定列）而不是 `df -h`，
+  同时回指 unit-03 的 command/shell 切分差异。
+
+### v0.10.144
+
+- unit-10 常见坑新增第 7 条：模板里用了 facts 却关了 `gather_facts`，会静默走
+  `default()` 兜底值（“能跑但不对”）；`template-basic.yml` 同步注释说明。
+
+### v0.10.145
+
+- unit-06 澄清 `gather_facts: smart` 的真实含义是“**缓存过就不再采**”（需配 fact_caching），
+  不是“只采一部分”——原文容易让人误以为它能直接当提速手段。
+
+### v0.10.146
+
+- unit-06 第 3 条常见坑补充：未配 `fact_caching` 却写 `smart` 时，行为等同 always。
+
+**回归**：validate_lab（50 文件）+ check_links（link/yaml/bash 均 0 问题）全部通过。
+
+---
+
+## v0.10.135 ~ v0.10.139
+
+### v0.10.135
+
+- unit-14 webapp role 入口注释补充：`include_tasks` 是运行时展开、tags 会向下传递，
+  需要解析期展开时用 `import_tasks`。
+
+### v0.10.136
+
+- unit-10 思考题 3 的提示从“看 unit-09 的 lab”改为具体可核对的描述
+  （它的内容里确实嵌了变量，但只有一个变化点、无循环无分支）。
+
+### v0.10.137
+
+- unit-02 `exercise-answer.yml` 顶部提示正确对比对象：它与 `inventory.yml` 本来就一致，
+  学员应拿自己的 `exercise.yml` 与 `inventory.ini` 比。
+
+### v0.10.138
+
+- 全部 5 个 `exercise-answer.yml` 的首行注释统一标注对应的 README 练习编号与要点，
+  学员不用逐个打开 README 对照。
+
+### v0.10.139
+
+- 8 个 `inventory.yml` 里“本地清单（同前）”的含糊注释替换为明确说明（别名 mybox + local 连接）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.132 ~ v0.10.134
 
 ### v0.10.132
