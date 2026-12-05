@@ -85,7 +85,10 @@ head -3 secrets.yml
 2. **`decrypt` 后忘记 encrypt 回去** → 明文躺在工作区。习惯：decrypt 只做临时查看，用 `view` 代替。
 3. **vault 变量名与 group_vars 冲突** → 同名变量多处定义时按 unit-05 优先级走，vault 文件本身不改变优先级，只改变存储形态。
 4. **以为 vault 加密了运行时** → 执行时变量在控制节点内存中是明文；`no_log: true` 可以防止值被打进日志（本单元 lab 的 use-vault.yml 里有示例）。
+   注意 `no_log` 会一并掉该 task 的 `--diff` 与 `-v` 详情，排查时可临时改成 `no_log: false`。
 5. **CI 里交互式卡住** → CI 环境没有 tty，必须用 `--vault-password-file` 或 `--vault-id`。
+6. **密码文件权限**：`--vault-password-file` 指向的文件建议 `chmod 600`；
+   若写成可执行程序（带 shebang 的脚本），vault 密码从它的 **stdout** 读取。
 
 ## 4. 练习
 
