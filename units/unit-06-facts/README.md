@@ -71,7 +71,11 @@ ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用�
 ## 4. 练习
 
 1. 运行 `show-facts.yml`，找到本机：`ansible_os_family`、`ansible_memtotal_mb`、`ansible_default_ipv4.address` 三个值。
-2. 修改 `adapt.yml`，增加一个分支：如果是 macOS（`ansible_os_family == 'Darwin'` 或 `ansible_system == 'Darwin'`），打印 "macOS 路径"。提示：先跑 show-facts 确认你机器上的实际字段值，**不要背字段名**。
+2. 修改 `adapt.yml`，增加一个分支：如果是 macOS，打印 "macOS 路径"。
+   提示：macOS 的 `ansible_os_family` 是 `MacOS`（不是 Darwin；`Darwin` 是
+   `ansible_system` 或内核相关的字段）。先跑 show-facts 确认你机器上的实际字段值，
+   **不要背字段名**；然后用 `when: ansible_os_family == "MacOS"`（或你实测到的值）写分支，
+   并把"其它系统"分支的排除列表同步加上 MacOS。
 3. 用 `register` 捕获 `df -h /` 的输出，打印根分区使用率那一行。
 
 <details>
