@@ -5,6 +5,7 @@
   - README 中 (../unit-xx/...)、(resources/...)、(README.md) 等相对链接必须存在
   - `lab/xxx` 反引号引用的文件必须存在（"新建文件"语境的除外，用人工判断）
   - units/*/README.md 的"下一站"链接必须指向真实存在的单元目录
+  - Markdown 里 ```yaml 代码块的语法（v0.10.112 起，无 pyyaml 时自动跳过）
 """
 import glob
 import os
@@ -49,4 +50,26 @@ for f in md_files:
                 problems += 1
 
 print(f"\nlink check done, problems={problems}")
-sys.exit(1 if problems else 0)
+
+# 3) Markdown 代码块里的 YAML 语法：讲义示例也必须是合法 YAML
+yaml_problems = 0
+try:
+    import yaml
+except ImportError:
+    yaml = None
+    print("yaml block check skipped: 需要 pyyaml")
+
+if yaml is not None:
+    for f in md_files:
+        rel = os.path.relpath(f, root)
+        text = open(f, encoding="utf-8").read()
+        for m in re.finditer(r"^```(yaml|yml)[^\n]*\n(.*?)^```", text, re.S | re.M):
+            try:
+                yaml.safe_load(m.group(2))
+            except yaml.YAMLError as e:
+                line_no = text[: m.start()].count("\n") + 1
+                print(f"BAD YAML BLOCK {rel}:{line_no}: {str(e).splitlines()[0]}")
+                yaml_problems += 1
+    print(f"yaml block check done, problems={yaml_problems}")
+
+sys.exit(1 if problems or yaml_problems else 0)

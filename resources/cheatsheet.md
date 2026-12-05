@@ -35,7 +35,9 @@ role vars  >  group_vars
 
 ## facts 常用字段
 
-```yaml
+> 下面是字段名清单（不是 YAML），用文本格式标注以便速查。
+
+```text
 ansible_os_family              # Debian / RedHat / MacOS（跨发行版判断首选）
 ansible_memtotal_mb            # 内存 MB（字符串，比较前 | int）
 ansible_default_ipv4.address   # 默认网卡 IP
@@ -46,7 +48,9 @@ ansible_processor_vcpus        # CPU 核数（模板里按核数拉 worker 用�
 
 ## 高频模块
 
-```yaml
+> 签名速查（`→` 后面是取结果的提示），不是可直接粘贴的 Playbook。
+
+```text
 ansible.builtin.file:     {path: ..., state: directory|absent|touch, mode: "0755"}
 ansible.builtin.copy:     {content/dest 或 src/dest, mode: "0644"}  # 静态；content 与 src 二选一
 ansible.builtin.template: {src: x.j2, dest: ...}                     # Jinja2 渲染
@@ -61,10 +65,14 @@ ansible.builtin.lineinfile: {path: ..., line: "...", state: present}  # 确保�
 ## when / loop 语法对比
 
 ```yaml
-when: env_name == "prod"          # 不要 {{ }}
-loop: "{{ items }}"               # 要 Jinja2 表达式
-loop: [a, b, c]                   # 或直接列表
-loop_control: {label: "{{ item.name }}"}   # 压缩日志
+# 注意：task 级关键字的速查，不是完整 YAML 文档
+- name: 只在生产环境执行
+  ansible.builtin.debug:
+    msg: ok
+  when: env_name == "prod"      # 不要 {{ }}
+  loop: "{{ items }}"           # 要 Jinja2 表达式（loop: [a, b, c] 也可直接列表）
+  loop_control:
+    label: "{{ item.name }}"    # 压缩日志
 ```
 
 ## Handler 链条
@@ -93,7 +101,7 @@ roles/<name>/
 tasks 多时按主题拆分，main.yml 里串起来（unit-11/14 的做法）：
 
 ```yaml
-# tasks/main.yml
+# tasks/main.yml：按主题拆分后串起来
 - name: 目录结构
   ansible.builtin.include_tasks: dirs.yml
   tags: [webapp, dirs]
@@ -107,9 +115,13 @@ tasks 多时按主题拆分，main.yml 里串起来（unit-11/14 的做法）：
 ## 错误处理
 
 ```yaml
-block: [...]        # try
-rescue: [...]       # catch（可用 ansible_failed_task）
-always: [...]       # finally
+# 三个关键字都是同一个 task 列表项下的兄弟键
+- block:
+    - ansible.builtin.command: /opt/risky.sh   # try
+  rescue:
+    - ansible.builtin.debug: {msg: 执行回滚}    # catch（可用 ansible_failed_task）
+  always:
+    - ansible.builtin.debug: {msg: 总是执行}    # finally
 ```
 
 前置校验不通过就主动中断：`ansible.builtin.fail` + `when`；
@@ -129,7 +141,9 @@ always: [...]       # finally
 
 ```yaml
 - name: 渲染配置
-  ansible.builtin.template: ...
+  ansible.builtin.template:
+    src: app.conf.j2
+    dest: /etc/app/app.conf
   tags: [webapp, config]    # 命中任一 tag 即执行
 ```
 
