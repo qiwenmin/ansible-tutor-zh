@@ -14,8 +14,8 @@
 
 ```yaml
 - name: 第一个 Play            # Play 的名字（可选但推荐）
-  hosts: webservers            # 作用对象：主机名/组/正则，如 all、'web*'
-  become: false                # 是否提权（sudo）
+  hosts: mybox                 # 作用对象：主机名/组/正则，如 all、'web*'（本 lab 用 mybox）
+  become: false                # 是否提权（sudo；本教程全程不需要，真实项目改系统配置时才用）
   tasks:                       # 任务列表，顺序执行
     - name: 任务必须有名字      # 强烈建议：名字就是运行日志
       ansible.builtin.debug:
