@@ -37,7 +37,7 @@ role vars  >  group_vars
 
 ```yaml
 ansible.builtin.file:     {path: ..., state: directory|absent|touch, mode: "0755"}
-ansible.builtin.copy:     {src/dest 或 content/dest, mode: "0644"}   # 静态
+ansible.builtin.copy:     {content/dest 或 src/dest, mode: "0644"}  # 静态；content 与 src 二选一
 ansible.builtin.template: {src: x.j2, dest: ...}                     # Jinja2 渲染
 ansible.builtin.package:  {name: nginx, state: present}              # 装包
 ansible.builtin.service:  {name: nginx, state: started|reloaded}
