@@ -69,3 +69,4 @@ python3 tools/check_links.py    # 单元间链接 + lab 文件引用一致性
 
 版本管理：本仓库用 git 管理，每次迭代一个提交，遵循约定式提交规范
 （feat / fix / docs / refactor / chore），迭代细节见 CHANGELOG.md。
+版本号以提交信息中的标注为准，连续不跳号（规则见 CHANGELOG 头部）。
