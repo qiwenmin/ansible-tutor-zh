@@ -10,6 +10,22 @@
 
 ---
 
+## v0.10.218
+
+### unit-09 练习 2 的答案补成"可照做"
+
+v0.10.201 把题干写具体了，但答案却只有一句"在 handlers 段加同名匹配项即可"——
+题干具体、答案空洞，等于白写。现在答案给出：
+
+- `restart-marker` handler 的完整任务体（`copy` + `dest` + 带 `{{ config_version }}` 的 content）；
+- `notify` 从单值改成列表的确切写法 `notify: [reload app, restart-marker]`；
+- 验证口径：默认跑两次看 `RUNNING HANDLER` 段**消失**，`-e config_version=2` 跑一次看两个都执行；
+- 顺带重申"handler 按定义顺序执行，与 notify 书写顺序无关"。
+
+**回归**：validate_lab（52 文件）+ check_links（十七项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.217
 
 ### unit-07 练习 2：把"验证一个分支"升级成"验证两个分支"
