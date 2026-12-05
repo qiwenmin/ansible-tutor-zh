@@ -141,6 +141,9 @@ ansible-playbook -i inventory.yml idempotent.yml --step
 2. **rescue 吞掉所有错误**：rescue 范围太大 = 掩盖问题。block 只包"真正可能失败的一步"。
 3. **`--check` 不是万能**：依赖前序任务产物的模块（如读取刚生成的文件）在 check 模式下行为有限，关键流程仍要真跑验证。
 4. **changed 统计失真**：一堆 `changed_when: true` 会让"这次部署到底改了什么"失去信号。changed 是运维雷达，别让它撒谎。
+5. **`--tags` 与 `--start-at-task` 叠加使用**：`--start-at-task` 按**任务名**定位，
+   如果目标任务已被 `--tags` 过滤成 skipped，定位就会失效或跑错位置。两个选项同时用之前，
+   先用 `--list-tasks --tags <tag>` 确认过滤后的任务清单。
 
 ## 6. 练习
 
