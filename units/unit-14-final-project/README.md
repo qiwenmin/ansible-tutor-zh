@@ -79,7 +79,9 @@ rm -rf /tmp/lab14
 ## 4. 验收清单
 
 - [ ] 步骤 2 第二次运行 `changed=0`
-- [ ] 步骤 3 后 `/tmp/lab14/conf/app.conf` 中 `env = production`、`port = 9090`，且出现生产专属行
+- [ ] 步骤 3 后 `/tmp/lab14/conf/app.conf` 中 `env = production`、`port = 9090`，
+      且**去掉了** development 分支的 `log_level = debug`、出现了 `log_level = warn` 与 `ssl = true`
+      （模板里用 `app_env != 'development'` 分支控制；`[upstreams]` 段来自 group_vars 的列表循环）
 - [ ] 步骤 4 的 `--tags config` 只执行了 config 相关任务。看 TASK 输出时注意：
       会先看到入口任务 `目录结构` / `应用配置` / `服务部署`（include_tasks 本身），
       但 `目录结构` 下面的 `创建应用目录` 子任务应该是 **skipped**，
