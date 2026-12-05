@@ -10,6 +10,35 @@
 
 ---
 
+## v0.10.206 ~ v0.10.207
+
+### v0.10.206
+
+- unit-08 练习 2 原来只说"提示：模板 unit-10 才讲，这里用 `copy` 的 `content` 拼字符串即可"，
+  等于把难点留空。现在给出四条可操作的提示：`item.path`/`item.mode` 取值、
+  `| basename` 从路径取文件名、`content` 可直接拼串、`mode` 必须加引号。
+
+### v0.10.207：第 16 项检查"练习答案文件存在"，以及它抓到的两份缺失答案
+
+盘点时发现一个结构性缺口：**练习要求学员自己写文件、答案却只给文字描述的单元**，
+学员没有任何可运行的参照。本仓库的既有约定是"lab/ 下放 `exercise-answer.yml`"，
+但 unit-06、unit-10 没遵守。于是两件事一起做：
+
+1. **新增第 16 项检查**：讲义的"参考答案"折叠块里若指向 `exercise-answer.yml`，
+   该文件必须真实存在。实现上有个小坑值得记：第一版直接遍历 `md_files`
+   （含 resources 与顶层 README），结果 `scanned=0`——因为路径里不含 `/units/`。
+   改成只遍历 `units/*/README.md`，并打印 `scanned=N` 便于确认规则真的在跑。
+   注入验证（在 unit-06 答案里临时加一句指向答案文件）确认会报 `MISSING ANSWER FILE`。
+2. **补齐两份缺失答案**：
+   - unit-06 `exercise-answer.yml`：`df -P /` + `register` + `changed_when: false`，
+     并把"为什么用 `stdout_lines[1]`""为什么 `-P` 不用 shell"写进注释；
+   - unit-10 `exercise-answer.yml`：playbook 侧的变量默认值 + 模板侧写法（注释里给出
+     `{% if %}` 片段），并解释"模板 `default` + playbook vars"两处都写是双重保险。
+
+**回归**：validate_lab（52 文件）+ check_links（十六项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.204 ~ v0.10.205
 
 ### 练习题干与答案的"错位"清理（连续三轮了，说明这是系统性问题）
