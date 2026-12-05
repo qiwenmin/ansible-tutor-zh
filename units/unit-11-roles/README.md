@@ -120,8 +120,10 @@ dependencies:
 1. **roles 目录位置**：playbook 同级的 `roles/` 会被自动查找；也可以用 `-r/roles/path` 指定或用 `collections/` 机制（团队大项目用 Galaxy collections）。
 2. **`tasks/main.yml` 文件名错** → `no file named main.yml` 报错。
 3. **role 里引用 `templates/xxx.j2`**：路径相对于 role 的 templates 目录，写文件名即可，不要写全路径。
-4. **defaults vs vars 混用**：可覆盖的"用户配置"放 defaults；role 内部固定逻辑值放 vars（或干脆写死在 task 里）。
+4. **`defaults` vs `vars` 混用**：可覆盖的"用户配置"放 defaults；role 内部固定逻辑值放 vars（或干脆写死在 task 里）。
 5. **role 之间隐式依赖**：A role 用了 B role 创建的目录但没声明依赖 → 换机器/换顺序就坏。用 `meta/main.yml` 的 `dependencies` 或调整 roles 列表顺序并写注释。
+6. **role 名字与目录名不一致**：`roles:` 里写的是目录名（不是 role 的内部标题）；
+   从 Galaxy 拉的 role 目录常带 `名称-version` 后缀，`roles:` 要写完整目录名。
 
 ## 4. 练习
 
