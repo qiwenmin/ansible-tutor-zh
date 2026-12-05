@@ -109,7 +109,13 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
    第 2 次：目录和文件都无变化，changed=0，handler 不执行。
    第 3 次（-e config_version=2）：copy 内容变了 changed=1，handler 执行（changed=2）。
    ——handler 完全跟随"被 notify 的 task 是否 changed"。
-2. 在 handlers 段加同名匹配项即可；notify 可以多处出现，handler 按名字匹配。
+2. `handlers` 段里加一项 `- name: restart-marker`，任务体是
+   `ansible.builtin.copy: {dest: /tmp/lab9/marker.txt, content: "restarted at version {{ config_version }}\n"}`；
+   再把那个 `copy` 任务的 `notify` 从单值改成列表：
+   `notify: [reload app, restart-marker]`。
+   验证：默认跑两次，第二次应看到 `RUNNING HANDLER` 段**消失**（两个 handler 都不跑）；
+   `-e config_version=2` 跑一次，两个 handler 都应执行。
+   （注意 handler 之间按 `handlers` 段里的定义顺序执行，与 notify 的书写顺序无关。）
 3. 一次（去重）。两个同名 handler：官方行为是同名 handler 只保留一个（后定义的会覆盖先定义的），这是个容易踩的坑——handler 名字要有全局区分度。排查“handler 没跑”时，先用 `-v` 确认名字匹配与重复情况。
 
 </details>
