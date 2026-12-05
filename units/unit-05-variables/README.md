@@ -80,6 +80,8 @@ ansible-inventory -i inventory.yml --host mybox | head -30
 2. **group_vars 文件名拼错**（如目录名和组名不一致）→ 静默不加载。用 `--host` 查看最终变量确认。
 3. **在 YAML 里写 `{{ }}` 时值以 `{` 开头** → 整个值要加引号，否则 YAML 解析歧义。
 4. **变量作用域错觉**：`vars:` 定义在 play 里，role 内部也能用；但定义在 task 里只有该 task 可见。
+5. **`host_vars/` 与 `group_vars/` 同名**：主机变量会赢（离主机更近）；
+   但两处都定义同一个变量时很容易让后人误判生效来源，团队里建议“一个变量只在一处定义”。
 
 ## 4. 练习
 
