@@ -98,7 +98,9 @@ ansible mybox -m ping -i units/unit-02-inventory/lab/inventory-local.yml
 ## 4. 练习
 
 1. 用 ad-hoc 命令查看本机内核版本（提示：`uname -r`）。
-2. 用 `copy` 模块创建 `/tmp/lab3/motd` 内容为 "managed by ansible"，然后用 `file` 确保 `/tmp/lab3` 存在且权限 0755。**先创建文件还是先建目录？为什么？**
+2. 用 `copy` 模块把 `/tmp/lab3/motd` 的内容设为 "managed by ansible"（用 `content` 参数，
+   不用 `src`），然后用 `file` 确保 `/tmp/lab3` 存在且权限 0755。
+   **先创建文件还是先建目录？为什么？**
 3. 用 `ansible-doc file` 查文档，说出 `state` 参数除 `directory` 外的至少两个取值。
 
 <details>
