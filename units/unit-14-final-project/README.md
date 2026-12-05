@@ -114,5 +114,8 @@ rm -rf /tmp/lab14
 - 回看 [README](../../README.md) 的学习路线，把跳过的单元补上；
 - 用 [resources/references.md](../../resources/references.md) 深入官方文档对应章节；
 - 用 [resources/cheatsheet.md](../../resources/cheatsheet.md) 做一页纸复习；
-- 实战化：把 lab 指向一台真实的测试机（改 inventory 的 ansible_host/ansible_user，
-  去掉 ansible_connection: local），跑一遍同样的验收流程。
+- 用 [resources/troubleshooting.md](../../resources/troubleshooting.md) 第 12 类把 lab 迁到真实测试机
+  （改 inventory 的 ansible_host/ansible_user，去掉 ansible_connection: local），
+  跑一遍同样的验收流程；
+- 如果你是来 fork/修改本教程的：跑一遍仓库自带的质量工具
+  （`tools/validate_lab.py` + `tools/check_links.py`），见 README 的"质量工具"小节。
