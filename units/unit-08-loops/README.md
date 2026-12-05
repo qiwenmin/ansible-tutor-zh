@@ -5,7 +5,7 @@
 > **学习目标**：
 > 1. 掌握 `loop` 的基本用法与 `item` 变量
 > 2. 会用字典/嵌套结构做"参数化循环"
-> 3. 知道 `loop_control`（label、延等）的作用
+> 3. 知道 `loop_control`（label、pause）的作用
 > 4. 建立"循环 vs 复制粘贴 task"的审美
 
 ---
