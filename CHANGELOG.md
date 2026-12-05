@@ -5,6 +5,18 @@
 
 ---
 
+## v0.10.39 ~ v0.10.40
+
+- v0.10.39：补齐 unit-04 缺失的 `lab/exercise-answer.yml`（其他单元都有，
+  唯独 unit-04 练习 2 的答案文件缺失），README 同步引用。lab 文件数 49 → 50。
+- v0.10.40：unit-04 hello.yml 与 unit-10 template-basic.yml 的只读
+  `command` 任务补 `changed_when: false`，避免 RECAP 失真（提前埋下
+  unit-13 的语义声明伏笔，注释中已标注）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.35 ~ v0.10.37
 
 - v0.10.35：unit-06 facts 表格补充 MacOS 家族（macOS 也是合法目标机）。
