@@ -21,7 +21,8 @@
 
 - ansible/ansible（源码 + tests 目录里有大量真实用例）：https://github.com/ansible/ansible
 - ansible-documentation（文档源文件 rst，可直接对照原文）：https://github.com/ansible/ansible-documentation
-- ansible-community（社区集合，如 community.general）：https://github.com/ansible-collections
+- ansible-collections（社区集合，如 community.general）：https://github.com/ansible-collections
+  （找具体某个集合的仓库：GitHub 上搜 `ansible-community` 组织，或先查官方文档的 collections_guide 页）
 
 ## Galaxy（角色/集合仓库）
 
@@ -45,7 +46,8 @@
 
 ## 中文资源
 
-- Ansible 中文社区翻译文档（版本可能滞后，以官方为准）：https://ansibleCN.org（可用性随时间变化）
+- 中文翻译文档：这类站点更替频繁，本教程不固定推荐某个域名。
+  需要中文时用站内搜索（搜 “ansible <主题> 中文”），并**始终回到官方英文文档核对**
 - 《Ansible 配置管理实战》等纸质书适合系统性学习，但注意版本时效。
 
 ## 国内镜像与加速（中国大陆）
