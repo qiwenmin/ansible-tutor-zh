@@ -46,7 +46,8 @@ lab/
 
 > **注意**：`service.yml` 里的 pid 文件任务故意含时间戳（每次都会 changed）——
 > 这是留给你用 unit-13 的 `changed_when`/内容稳定化技能去修的"讨论点"。
-> 验收步骤 2 之前请先修掉它。
+> 验收步骤 2 之前请先修掉它（提示：两种修法都行——去掉内容里的时间戳，
+> 或用 `changed_when` 如实表达“只有文件新建/内容变了才算变更”）。
 
 ```bash
 cd units/unit-14-final-project/lab
