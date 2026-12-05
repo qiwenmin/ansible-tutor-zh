@@ -6,10 +6,13 @@
   - `lab/xxx` 反引号引用的文件必须存在（"新建文件"语境的除外，用人工判断）
   - units/*/README.md 的"下一站"链接必须指向真实存在的单元目录
   - Markdown 里 ```yaml 代码块的语法（v0.10.112 起，无 pyyaml 时自动跳过）
+  - Markdown 里 ```bash 代码块的语法（v0.10.116 起，`bash -n` 只检查不执行）
 """
 import glob
 import os
 import re
+import shutil
+import subprocess
 import sys
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,4 +75,23 @@ if yaml is not None:
                 yaml_problems += 1
     print(f"yaml block check done, problems={yaml_problems}")
 
-sys.exit(1 if problems or yaml_problems else 0)
+# 4) Markdown 代码块里的 shell 语法：bash -n 只解析不执行，零风险
+sh_problems = 0
+bash = shutil.which("bash")
+if bash is None:
+    print("bash block check skipped: 未找到 bash")
+else:
+    for f in md_files:
+        rel = os.path.relpath(f, root)
+        text = open(f, encoding="utf-8").read()
+        for m in re.finditer(r"^```bash[^\n]*\n(.*?)^```", text, re.S | re.M):
+            line_no = text[: m.start()].count("\n") + 1
+            r = subprocess.run([bash, "-n"], input=m.group(1),
+                               text=True, capture_output=True)
+            if r.returncode != 0:
+                first = (r.stderr.strip().splitlines() or ["?"])[0]
+                print(f"BAD BASH BLOCK {rel}:{line_no}: {first}")
+                sh_problems += 1
+    print(f"bash block check done, problems={sh_problems}")
+
+sys.exit(1 if problems or yaml_problems or sh_problems else 0)

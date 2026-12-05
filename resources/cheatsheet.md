@@ -5,7 +5,9 @@
 
 ## 命令形态
 
-```bash
+> 尖括号是占位符（不可直接执行），故标为 text。
+
+```text
 ansible <主机/组> -m <模块> -a "<参数>"     # ad-hoc 单任务
 ansible-playbook -i <清单> <playbook.yml>   # 执行剧本
 ansible-inventory -i <清单> --graph         # 查看清单结构
@@ -155,10 +157,10 @@ ansible-playbook site.yml --skip-tags debug    # 排除 debug
 ## Vault
 
 ```bash
-ansible-vault encrypt/decrypt/view/edit/rekey <file>
-ansible-playbook ... --ask-vault-pass
-ansible-playbook ... --vault-password-file <f>   # CI 用
-ansible-playbook ... --vault-id dev@~/.vault_pass  # 多密码源（按 label 区分环境）
+ansible-vault encrypt secrets.yml      # 加密（decrypt/view/edit/rekey 同名子命令）
+ansible-playbook site.yml --ask-vault-pass
+ansible-playbook site.yml --vault-password-file ./vault_pass.txt   # CI 用
+ansible-playbook site.yml --vault-id dev@~/.vault_pass             # 多密码源（按 label 区分环境）
 ```
 
 约定：密文文件（如 `group_vars/all/vault.yml`）可入库；密码文件绝不入库；
