@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.100
+
+- unit-09 执行顺序细节补充 handler `listen` 关键字（一个 handler 被多个
+  notify 名字触发，大项目防错手段），之前只讲了名字一对一匹配。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.97 ~ v0.10.99
 
 - vault 多密码源（`--vault-id dev@... --vault-id prod@...`）补进 unit-12 核心操作
