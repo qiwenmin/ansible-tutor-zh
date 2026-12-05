@@ -47,7 +47,8 @@ roles/
 ### 引用 role
 
 ```yaml
-# site.yml（本教程 lab 用 workstations 组；这里用 webservers 演示通用形态）
+# site.yml（本教程 lab 用 workstations 组；这里用 webservers 演示通用形态，
+#          它是 unit-02 教学清单里的组名——本单元的清单里没有这个组，别直接照抄运行）
 - hosts: webservers
   roles:
     - webserver                 # 按顺序执行 role 的 tasks
