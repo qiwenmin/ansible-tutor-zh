@@ -78,14 +78,21 @@ ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用�
    `ansible_system` 或内核相关的字段）。先跑 show-facts 确认你机器上的实际字段值，
    **不要背字段名**；然后用 `when: ansible_os_family == "MacOS"`（或你实测到的值）写分支，
    并把"其它系统"分支的排除列表同步加上 MacOS。
-3. 用 `register` 捕获 `df -h /` 的输出，打印根分区使用率那一行。
+3. 写一个 `df-check.yml`（新文件）：用 `register` 捕获 `df -P /` 的输出，打印根分区使用率。
+   两个注意点：① `df -h` 的列会随文件系统名长度换行，`df -P`（POSIX 格式）列数固定，
+   更适合脚本解析；② `command` 模块按空格切分参数，`-P` 作为独立参数是安全的，
+   但如果你要用管道/通配符就得换 `shell` 模块（unit-03 讲过）。
+   动手前先跑 `ansible localhost -m command -a "df -P /" -c local` 看一眼真实输出。
 
 <details>
 <summary>参考答案</summary>
 
 1. 见实际输出（值因机器而异）。
 2. 关键是"先查再写"：facts 字段名随平台变化，用 debug 打印确认后再写 `when`。这正是 Ansible 跨平台脚本的正确开发流程。
-3. `command: df -h /` + `register: df_result`，然后 `df_result.stdout_lines[1]`（第二行是数据行）。`stdout_lines` 是把 stdout 按行切好的列表，比手动 split 优雅。
+3. `command: df -P /`（`-P` 是 POSIX 格式，列数固定，比 `df -h` 好解析）+ `register: df_result`，
+   然后 `df_result.stdout_lines[1]`（第二行是数据行，第 1 行是表头）。
+   `stdout_lines` 是把 stdout 按行切好的列表，比手动 split 优雅。
+   只取使用率就再加 `| split()[4]`，得到形如 `42%` 的字符串（去掉百分号用 `| replace('%','') | int`）。
 
 </details>
 
