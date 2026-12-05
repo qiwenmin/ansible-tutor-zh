@@ -10,6 +10,19 @@
 
 ---
 
+## v0.10.53 ~ v0.10.58
+
+- v0.10.53：unit-03 答案中 copy 模块的 `content`/`src` 互斥说明修正（原答案同时写了两者）。
+- v0.10.54：cheatsheet 高频模块补充 `slurp`（unit-07 练习答案已用）。
+- v0.10.55：unit-04 常见坑补充第 4 条：YAML 特殊字符（冒号+空格、#、{ 开头）加引号。
+- v0.10.56：unit-13 常见坑中 `creates:`/`removes:` 从一句话补充为带代码示例。
+- v0.10.57：cheatsheet 中 copy 行改为 `content/dest 或 src/dest`，标注二选一。
+- v0.10.58：cheatsheet 高频模块补充 `lineinfile`（unit-13 幂等对照表已提及）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.45 ~ v0.10.48
 
 - v0.10.45：unit-08 学习目标中“延等”术语修正为 `pause`。
