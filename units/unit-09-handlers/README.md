@@ -45,6 +45,8 @@ handlers:
 
 - 多个 handler 按 **handlers 段中定义的顺序** 执行（不是 notify 的顺序）。
 - handler 里也可以 notify 别的 handler（链式，少用，易绕晕）。
+- `listen` 关键字：一个 handler 可以被多个不同的 notify 名字触发（一对多广播，
+  如 `listen: "restart services"`），大项目里比重复 notify 名字更不易出错。
 - `meta: flush_handlers` 可以在 play 中间强制提前触发（需要"改完配置立刻重启再做下一步"时用）：
 
 ```yaml
