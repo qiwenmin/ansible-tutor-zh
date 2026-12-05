@@ -76,6 +76,8 @@ ansible-playbook -i inventory.yml hello.yml -v
 1. **缩进用了 Tab** → YAML 直接报错。编辑器设置"显示不可见字符"。
 2. **`hosts` 写了清单里不存在的组** → `Could not match supplied host pattern`，不是语法错，是清单没对上。
 3. **忘记 `-i`** → 只用默认清单（就是 localhost 一台），组变量全丢。永远显式指定 inventory。
+4. **YAML 值里出现 `: `（冒号+空格）或特殊字符没加引号** → 解析错乱。
+   养成习惯：含冒号、`#`、`{`、`[` 开头的值一律加引号。
 
 ## 4. 练习
 
