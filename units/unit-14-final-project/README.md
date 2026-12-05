@@ -58,6 +58,8 @@ ansible-playbook -i inventory.yml site.yml
 # 步骤 2：幂等验证（本项目的"验收标准"）
 ansible-playbook -i inventory.yml site.yml
 # 第二次必须 changed=0（handler 不触发、所有 task ok）
+# ⚠️ 前提：先按上方提示修好 pid 文件任务的时间戳问题，
+#    否则它每次运行都会 changed，验收永远不过
 
 # 步骤 3：模拟“改配置上线”：换环境变量再跑
 ansible-playbook -i inventory.yml site.yml -e "app_env=production app_port=9090"
