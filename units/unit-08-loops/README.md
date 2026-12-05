@@ -88,7 +88,12 @@ ansible-playbook -i inventory.yml loop-basic.yml -v
 ## 4. 练习
 
 1. 运行三个 lab，注意 `loop-combined.yml` 里"哪些轮次被执行、哪些被跳过"。
-2. 写 `exercise.yml`：用字典循环创建 `/tmp/lab8-ex/logs` 和 `/tmp/lab8-ex/data` 两个目录，mode 分别 0755/0700；再循环写入一个文件，内容为对应目录名（提示：模板 unit-10 才讲，这里用 `copy` 的 `content` 参数拼字符串即可）。
+2. 写 `exercise.yml`：用字典循环创建 `/tmp/lab8-ex/logs` 和 `/tmp/lab8-ex/data` 两个目录，
+   mode 分别 `0755` / `0700`；再用同一个列表循环，给每个目录写一个同名 `.conf` 文件，
+   内容为对应目录名。
+   提示：① 字典循环用 `item.path` / `item.mode` 取值；② 从路径取文件名用 `item.path | basename`
+   （unit-10 会展开这个过滤器，这里先会用）；③ `copy` 的 `content` 参数可以直接拼字符串；
+   ④ `mode` 记得加引号（`"0755"`），否则 YAML 会当成八进制整数以外的东西处理。
 3. 思考题：为什么"循环里每一轮独立调用模块"对幂等性重要？举一个"如果循环不独立会怎样"的反例。
 
 <details>
