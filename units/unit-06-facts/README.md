@@ -55,7 +55,7 @@ ansible-playbook -i inventory.yml show-facts.yml
 # 2. 用 facts 做"跨发行版"决策（本 lab 只演示判断逻辑，不真的装包）
 ansible-playbook -i inventory.yml adapt.yml
 
-# 3. 部分执行体验：从第二个任务开始跑（unit-13 会系统讲调试三件套）
+# 3. 部分执行体验：从第二个任务开始跑（unit-13 会系统讲调试工具箱）
 ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用字段看"
 # 大型项目里 gather_facts: false + 按需 setup 是常见提速手段（本单元不展开）
 ```

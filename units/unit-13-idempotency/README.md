@@ -123,7 +123,7 @@ ansible-playbook -i inventory.yml rescue.yml
 # 4. tags 选择执行
 ansible-playbook -i inventory.yml idempotent.yml --tags always-do
 
-# 5. 三件套体验
+# 5. 调试工具箱体验
 ansible-playbook -i inventory.yml idempotent.yml --check --diff
 ansible-playbook -i inventory.yml idempotent.yml --step
 ```
