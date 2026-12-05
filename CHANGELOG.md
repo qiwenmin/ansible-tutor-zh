@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.82
+
+- cheatsheet 新增 "tags 选择执行" 小节（task 上的 tags 写法 +
+  --tags/--skip-tags 命令），补齐 unit-13 tags 知识的速记覆盖。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.81
 
 - cheatsheet 的 Vault 小节补充文件约定（密文可入库、密码文件不入库、
