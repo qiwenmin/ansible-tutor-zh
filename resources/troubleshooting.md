@@ -85,6 +85,19 @@
 - 从网页/聊天工具复制 YAML 时先过一遍纯文本编辑器；
 - 本教程 lab 均经过校验，若你自建文件出现此问题，优先怀疑复制粘贴。
 
+## 12. 迁移到真实服务器时常见的三个新问题
+
+本教程 lab 全部用 `ansible_connection: local`；换成真实机器时会多出来自 SSH/提权的坑：
+
+1. **首次连接问主机指纹**：交互终端会问 yes/no；自动化场景在 inventory 或
+   `ansible.cfg` 里设 `host_key_checking = False`（内网可信环境）或预分发 known_hosts。
+2. **sudo 要密码**：加 `become: true` 后默认要密码；免密需要目标机配 NOPASSWD，
+   或用 `-K`（--ask-become-pass）交互输入。
+3. **Python 解释器路径**：目标机没有 ansible 自带的 Python 时，在 inventory 里
+   指定 `ansible_python_interpreter: /usr/bin/python3`。
+
+排查顺序：先 `ansible <主机> -m ping` 验证连通，再跑 playbook；报错时用 `-vvvv` 看完整连接过程。
+
 ---
 
 ## 调试命令备忘
