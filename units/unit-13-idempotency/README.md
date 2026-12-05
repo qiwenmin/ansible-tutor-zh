@@ -103,7 +103,7 @@ tag 在 task 上的写法（unit-11/14 的 lab 里都用了）：
 ```yaml
 - name: 渲染应用配置
   ansible.builtin.template: ...
-  tags: [webapp, config]     # 命中任一 tag 即执行；不命中则 skipped
+  tags: [webapp, config]     # 命中任一 tag 即执行；不命中则**不执行**（RECAP 里不计入 skipped）
 ```
 
 典型用法：日常全量跑；只改配置时 `--tags config` 快速下发；排查时 `--tags dirs` 单独重建目录。
@@ -150,7 +150,9 @@ ansible-playbook -i inventory.yml idempotent.yml --step
 3. **`--check` 不是万能**：依赖前序任务产物的模块（如读取刚生成的文件）在 check 模式下行为有限，关键流程仍要真跑验证。
 4. **changed 统计失真**：一堆 `changed_when: true` 会让"这次部署到底改了什么"失去信号。changed 是运维雷达，别让它撒谎。
 5. **`--tags` 与 `--start-at-task` 叠加使用**：`--start-at-task` 按**任务名**定位，
-   如果目标任务已被 `--tags` 过滤成 skipped，定位就会失效或跑错位置。两个选项同时用之前，
+   而过滤掉的任务**根本不在执行序列里**（注意：不是 `skipped` 状态——
+   `skipped` 专指 `when` 条件为假；被 tag 过滤的任务连 task 都不会出现），
+   这时定位会失效或跑错位置。两个选项同时用之前，
    先用 `--list-tasks --tags <tag>` 确认过滤后的任务清单。
 
 ## 6. 练习
