@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.108
+
+- unit-14 结业自测答案 3 明确 check 模式下 handler 不执行的行为细节
+  （原文只说"handler、command 任务"，没说清是"不执行"还是"行为有限"）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.107
 
 - unit-12 常见坑第 4 条的自引用修正（"unit-12 lab" → "本单元 lab"，
