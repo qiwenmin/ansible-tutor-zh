@@ -40,10 +40,12 @@
 ## 优质第三方资源
 
 - **Jeff Geerling 的 Ansible 系列**（业界公认最佳入门之一）：
-  - 视频课（付费，含完整示例项目）：https://learn.jeffgeerling.com/courses/ansible-essentials
-  - 其 GitHub 大量示例仓库：https://github.com/geerlingguy
-- **Ansible 官方 YouTube 频道**：搜索 "Ansible" 官方演示（demo）视频。
-- **Red Hat 博客 Ansible 专题**：https://www.ansible.com/blog
+  其 GitHub 上有大量可直接读的示例仓库：https://github.com/geerlingguy （已实测可访问）。
+  他另有付费视频课与博客，但**具体课程 URL 变动频繁，本页不再固定**——
+  从上面这个 GitHub 主页点进去找当前有效的入口即可。
+- **Red Hat / Ansible 官方博客与 YouTube 演示**：同上，官网改版较多，
+  本教程不固定具体 URL（实测本仓库所在网络访问 `www.ansible.com` 不通）。
+  需要视频时直接在平台内搜 "Ansible demo" 更靠谱。
 
 ## 中文资源
 
@@ -53,16 +55,20 @@
 
 ## 国内镜像与加速（中国大陆）
 
-- **PyPI 镜像**（安装 ansible-core 用）：
-  - 清华：https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
-  - 阿里云：https://mirrors.aliyun.com/pypi/simple
-  - 用法：`pip install -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple ansible-core`
+- **PyPI 镜像**（安装 ansible-core 用；两条 URL 均已实测返回 200）：
+  - 清华：https://pypi.tuna.tsinghua.edu.cn/simple
+  - 阿里云：https://mirrors.aliyun.com/pypi/simple/
+  - 用法：`pip install -i https://pypi.tuna.tsinghua.edu.cn/simple ansible-core`
+  - 注意：清华的 `/pypi/web/simple` 路径会 301 跳到上面这个，
+    直接用跳转后的地址可以省一次重定向（`pip` 对 301 的处理并不总是可靠）。
 - **docs.ansible.com**：无官方国内镜像。若访问慢，优先用两条**完全不需要联网**的路：
   ① `ansible-doc <模块>` 离线查模块手册（本教程反复强调的随身手册）；
-  ② 克隆文档源仓库后本地看 rst（见下方 GitHub 镜像那条的 clone 命令）。
+  ② 直接克隆官方文档仓库后本地看 rst：
+  `git clone https://github.com/ansible/ansible-documentation`。
   配代理是可选方案，本教程的所有实践都不依赖访问文档站。
-- **GitHub**：访问不稳定时可考虑镜像站（如 gitclone.com 等，注意校验来源可信）；
-  克隆 ansible 文档仓库示例：`git clone https://gitclone.com/github.com/ansible/ansible-documentation`。
+- **GitHub**：访问不稳定时可考虑第三方镜像站，但**务必校验来源可信**
+  （镜像站可能提供被篡改的副本）。本教程曾实测某个常见镜像站返回 502，
+  所以这里**不写具体镜像域名**——直连 `github.com` 通常比镜像站更可靠。
 
 ## 与本教程的对应关系
 
