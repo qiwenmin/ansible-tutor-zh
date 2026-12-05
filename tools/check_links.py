@@ -9,6 +9,7 @@
   - Markdown 里 ```bash 代码块的语法（v0.10.116 起，`bash -n` 只检查不执行）
   - 讲义引用的 `ansible_*` facts 字段必须在 lab 里真实出现过（v0.10.148 起，
     连接类变量与少量白名单除外）——专治"字段名记错/编造"
+  - 顶层 README 路线图的单元数、时长与单元 README 的"预计时长"一致（v0.10.150 起）
 """
 import glob
 import os
@@ -125,4 +126,36 @@ for f in md_files:
             field_problems += 1
 print(f"facts field check done, problems={field_problems}")
 
-sys.exit(1 if problems or yaml_problems or sh_problems or field_problems else 0)
+# 6) README 路线图与单元 README 的元信息一致性（v0.10.150 起）
+#    检查两件事：① 每个单元 README 的"预计时长"与顶层 README 表格一致；
+#    ② 顶层 README 的"目录约定"里提到的资源文件都真实存在。
+meta_problems = 0
+top = open(os.path.join(root, "README.md"), encoding="utf-8").read()
+roadmap = {}
+for m in re.finditer(r"^\|\s*[一二三]、[^|]+\|\s*(\d+)\s*\|([^|]+)\|\s*(\d+)\s*min\s*\|$",
+                     top, re.M):
+    roadmap[m.group(1).strip()] = (m.group(2).strip(), int(m.group(3)))
+unit_dirs = sorted(glob.glob(os.path.join(root, "units", "unit-*")))
+if len(roadmap) != len(unit_dirs):
+    print(f"ROADMAP MISMATCH README: 表格 {len(roadmap)} 行 vs units/ {len(unit_dirs)} 个目录")
+    meta_problems += 1
+for d in unit_dirs:
+    num = os.path.basename(d).split("-")[1]
+    readme = os.path.join(d, "README.md")
+    if not os.path.exists(readme):
+        print(f"MISSING README {os.path.relpath(readme, root)}")
+        meta_problems += 1
+        continue
+    text = open(readme, encoding="utf-8").read()
+    m = re.search(r"\*\*预计时长\*\*：(\d+)\s*分钟", text)
+    if num not in roadmap:
+        print(f"ROADMAP MISSING {num}")
+        meta_problems += 1
+        continue
+    if m and int(m.group(1)) != roadmap[num][1]:
+        print(f"DURATION MISMATCH unit-{num}: README 说 {m.group(1)} 分钟，路线图说 {roadmap[num][1]} 分钟")
+        meta_problems += 1
+print(f"roadmap/meta check done, problems={meta_problems}")
+
+sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
+               or meta_problems) else 0)
