@@ -10,6 +10,24 @@
 
 ---
 
+## v0.10.204 ~ v0.10.205
+
+### 练习题干与答案的"错位"清理（连续三轮了，说明这是系统性问题）
+
+- v0.10.204 unit-02 练习 2 的对比口径原本写得绕（"你的 exercise.yml 是照 inventory.ini 抄的…
+  而 lab/inventory.yml 是讲义里的示例…练习 2 的自洽对照是 …"），
+  读者要自己拼出"到底该比哪两个文件"。改为直接列出：
+  `exercise.yml` ↔ `inventory.ini` 是本题对照，`inventory.yml` 只是第三种写法参考。
+- v0.10.205 unit-04 练习 1 的题干原本说"加一个 debug task（打印 `ansible_version.string`）"，
+  紧接着又说"hello.yml 里已经有这个任务了——所以你的练习是再加一个（比如打印 `ansible_processor_vcpus`）"。
+  **题干给出了一个自己马上要否定的指令**，读者读到第二句才知道该干什么。
+  现在题干直接指定 `ansible_processor_vcpus`，把"别选 `ansible_version.string`（已有）"降级为一条提示，
+  并补上"应当是 5"这个可对照的预期值。
+
+**回归**：validate_lab（50 文件）+ check_links（十五项均 0 问题，两种 Python 环境）全部通过。
+
+---
+
 ## v0.10.201 ~ v0.10.203
 
 ### v0.10.201 ~ v0.10.203（练习可操作性 + 跨单元防误用）
