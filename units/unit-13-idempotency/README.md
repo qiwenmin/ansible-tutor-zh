@@ -65,6 +65,15 @@
 
 - rescue 里可以用 `ansible_failed_task`、`ansible_failed_result` 拿到失败详情。
 - 与 `ignore_errors: true` 的区别：ignore 只是"跳过失败继续"，没有补救逻辑；能用 block/rescue 就别用 ignore。
+- 主动中断：`ansible.builtin.fail` 模块用于前置校验不通过时立即失败
+  （unit-14 的 service.yml 就用它校验 app.conf 已生成）：
+
+```yaml
+- name: 配置不存在则报错（前置校验）
+  ansible.builtin.fail:
+    msg: "app.conf 未生成，检查 config 标签任务"
+  when: conf_check.rc != 0
+```
 
 ## 3. 知识 III：调试三件套 + tags
 
