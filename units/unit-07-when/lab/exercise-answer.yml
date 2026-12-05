@@ -1,5 +1,5 @@
 ---
-# 练习 2 参考答案
+# 练习 2 参考答案（README 练习 2：stat 判断标记文件存在，存在才 slurp 读内容）
 - name: 练习 - 条件执行
   hosts: mybox
   tasks:

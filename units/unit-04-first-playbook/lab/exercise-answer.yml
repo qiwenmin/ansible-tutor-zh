@@ -1,5 +1,6 @@
 ---
 # 练习 2 参考答案：file 建目录 + copy 写文件，体验幂等
+# （注意：README 练习 1 是"往 hello.yml 加一个 debug 任务"，不需要单独文件）
 - name: 练习 - 目录与文件
   hosts: mybox
   tasks:

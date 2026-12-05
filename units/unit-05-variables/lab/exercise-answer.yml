@@ -1,5 +1,5 @@
 ---
-# 练习 2 参考答案
+# 练习 2 参考答案（README 练习 2：deploy_dir 变量 + file 建目录，再用 -e 覆盖）
 - name: 练习 - 可覆盖的目录变量
   hosts: mybox
   vars:
