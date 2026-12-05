@@ -12,10 +12,13 @@ check() {
   fi
 }
 
-check "python3 >= 3.10 存在"        bash -c 'python3 -c "import sys; sys.exit(0 if sys.version_info>=(3,10) else 1)"'
+# 注意：下面用 bash -c 是为了把多条 shell 语句作为一个检查项跑；
+# 单条命令也可以直接写，如 check "名字" command -v ansible
+check "python3 >= 3.10 存在"         bash -c 'python3 -c "import sys; sys.exit(0 if sys.version_info>=(3,10) else 1)"'
 check "ansible 已安装"               bash -c 'command -v ansible'
 check "ansible-playbook 已安装"      bash -c 'command -v ansible-playbook'
-check "ansible 能跑通 localhost"      bash -c 'ansible localhost -m ping -c local 2>/dev/null | grep -q pong'
+check "ansible 能跑通 localhost"     bash -c 'ansible localhost -m ping -c local 2>/dev/null | grep -q pong'
+check "pyyaml 可用（跑仓库校验工具用）" bash -c 'python3 -c "import yaml"'
 
 echo
 if [ "$FAIL" -eq 0 ]; then

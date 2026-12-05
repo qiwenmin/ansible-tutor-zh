@@ -56,12 +56,19 @@ ansible --version
 ansible-config dump --only-changed
 ```
 
-运行本单元下的环境检查脚本：
+运行本单元下的环境检查脚本（逐项打印 ✅/❌）：
 
 ```bash
 cd units/unit-00-setup/lab
 bash check_env.sh
 ```
+
+脚本检查 5 项：python3 版本、`ansible`、`ansible-playbook`、localhost 连通、pyyaml。
+**前 4 项**是学本教程的前提；**pyyaml** 只在你想跑仓库自带的校验工具时才需要
+（见 [README 的质量工具小节](../../README.md)），它没通过不影响你继续学习。
+
+如果你是在**没有安装 Ansible 的机器上先读教程**（比如先通读讲义、之后再搭环境），
+脚本会在前 4 项报 ❌——这是预期行为，不影响阅读后面的单元。
 
 ## 3. 实践：10 秒体验
 
