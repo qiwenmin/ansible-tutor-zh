@@ -131,7 +131,7 @@ ansible-playbook site.yml -v          # 详细一点
 ansible-playbook site.yml -vvvv       # 非常详细（连接、模块参数全披露）
 ansible-playbook site.yml --step      # 逐任务确认
 ansible-playbook site.yml --check --diff   # 干跑 + 差异
-ansible-playbook site.yml --start-at-task="任务名"   # 从某任务续跑
+ansible-playbook site.yml --start-at-task="任务名"   # 从某任务续跑（名字要与 TASK 输出逐字符一致；会跳过前面的 notify）
 ansible-playbook site.yml --list-tasks       # 只列出会跑哪些任务（不执行）
 ansible localhost -m debug -a "var=hostvars[inventory_hostname]"  # 看某主机全部变量
 ansible-doc -s copy                  # 模块参数速查（snippet 模式，例：copy）
