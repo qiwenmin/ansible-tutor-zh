@@ -34,9 +34,13 @@ ansible <主机/组> -m <模块> -a "<模块参数>" [-i inventory] [-e 额外�
 
 ### 模块速查（今天用的 5 个）
 
+今天用到：`ping`（连通性）、`command`、`shell`、`copy`（写文件）、`file`（目录/权限）。
+查文档的方式：
+
 ```bash
 ansible-doc ping        # 查看任意模块文档，离线可用，强烈建议随手查
 ansible-doc -l          # 列出所有模块
+ansible-doc -s copy     # snippet 模式：只看参数签名，更快
 ```
 
 ## 2. 实践
