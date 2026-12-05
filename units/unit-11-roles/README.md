@@ -135,6 +135,9 @@ dependencies:
    挂在模板任务上验证——把 unit-09 的知识在 role 环境里用活。
 3. 思考题：什么信号表明"该把一段 tasks 抽成 role 了"？（至少说出两个。）
 
+> 练习 1 的提示：想看到 role 的 `defaults` 真正生效，最干净的办法是临时注释掉
+> `group_vars/workstations.yml` 里的 `app_port`（跑完再改回来），而不是去改 role 源码。
+
 <details>
 <summary>参考答案</summary>
 
