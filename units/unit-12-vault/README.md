@@ -93,7 +93,10 @@ head -3 secrets.yml
 <summary>参考答案</summary>
 
 1. 报错含 `Attempting to decrypt but no vault secrets found` 或要求输入密码后失败。
-2. 顺序：先 `ansible-vault rekey secrets.yml --vault-password-file old_pass`（交互输入新密码），再把 vault_pass 文件内容换成新密码。反过来会因旧密码文件已变而失败。
+2. 顺序：先复制一份旧密码文件（`cp vault_pass old_pass`），再执行
+   `ansible-vault rekey secrets.yml --vault-password-file old_pass`（交互输入新密码），
+   成功后把新密码写回 `vault_pass`。反过来（先改 vault_pass 再 rekey）会因
+   旧密码文件已变而解密失败。练习完记得 `rm old_pass`。
 3. `vault.yml` 只放敏感变量（密文），`vars.yml` 放非敏感配置（明文可 review）。好处：review 非敏感变更不受干扰；vault 文件可以整文件加密/轮换密码；泄露面最小。
 
 </details>
