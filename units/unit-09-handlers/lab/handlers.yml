@@ -5,7 +5,9 @@
   vars:
     config_version: 1          # 用 -e 改成 2 可触发变化
   tasks:
-    - name: 确保目录存在（copy 不会自动建父目录）
+    - name: 确保目录存在
+      # 注：copy/template 模块其实会自动创建缺失的父目录，
+      # 但显式建目录可控权限（mode）、语义清晰，是生产项目的推荐写法
       ansible.builtin.file:
         path: /tmp/lab9
         state: directory
