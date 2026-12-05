@@ -122,7 +122,13 @@ for f in md_files:
         if name in CONN_VARS or name in ALLOWED_MENTIONS:
             continue
         if name not in lab_text:
-            print(f"UNKNOWN FACT {rel}: ansible_{name}（讲义引用但任何 lab 都没出现过）")
+            # 打印匹配到的原文片段，便于人工判断是"字段记错"还是"散文里提到"
+            ctx = ""
+            for line in text.splitlines():
+                if re.search(r"\bansible_" + name + r"\b", line):
+                    ctx = line.strip()[:70]
+                    break
+            print(f"UNKNOWN FACT {rel}: ansible_{name}  [{ctx}]")
             field_problems += 1
 print(f"facts field check done, problems={field_problems}")
 
