@@ -37,6 +37,17 @@
 - Ansible 中文社区翻译文档（版本可能滞后，以官方为准）：https://ansibleCN.org（可用性随时间变化）
 - 《Ansible 配置管理实战》等纸质书适合系统性学习，但注意版本时效。
 
+## 国内镜像与加速（中国大陆）
+
+- **PyPI 镜像**（安装 ansible-core 用）：
+  - 清华：https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+  - 阿里云：https://mirrors.aliyun.com/pypi/simple
+  - 用法：`pip install -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple ansible-core`
+- **docs.ansible.com**：无官方国内镜像，访问慢时可配代理；
+  应急时可用 `ansible-doc <模块>` 离线查文档（本教程反复强调的随身手册）。
+- **GitHub**：访问不稳定时可考虑镜像站（如 gitclone.com 等，注意校验来源可信）；
+  克隆 ansible 文档仓库示例：`git clone https://gitclone.com/github.com/ansible/ansible-documentation`。
+
 ## 与本教程的对应关系
 
 | 本教程单元 | 推荐官方文档章节 |
@@ -52,3 +63,6 @@
 | unit-11 roles | playbook_guide/playbooks_reuse_roles |
 | unit-12 vault | vault_guide/vault |
 | unit-13 调试 | playbook_guide/playbooks_startnstep, playbooks_debugger |
+| unit-13 错误处理 | playbook_guide/playbooks_blocks, playbooks_error_handling |
+| unit-13 tags | playbook_guide/playbooks_tags |
+| unit-14 综合 | 上面全部章节的整合运用 |
