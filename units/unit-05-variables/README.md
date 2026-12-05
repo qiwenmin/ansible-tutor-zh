@@ -98,7 +98,11 @@ ansible-inventory -i inventory.yml --host mybox | head -30
 
 1. 运行 `vars-groups.yml`，输出里的 `env_name` 来自哪里？把它临时改成 `staging` 再跑（用 -e），验证优先级结论。
 2. 创建 `exercise.yml`：定义一个变量 `deploy_dir`，让 `file` 模块创建 `{{ deploy_dir }}` 目录；然后用 `-e` 覆盖成 `/tmp/lab5-override`，验证目录建在了覆盖后的位置。
-3. 思考题：CI 里想临时把"部署环境"从 staging 改成 canary，但不改代码仓库，最佳做法是什么？
+3. 思考题：CI 里想临时把“部署环境”从 staging 改成 canary，但不改代码仓库，最佳做法是什么？
+
+> 验证优先级的小技巧：`ansible-inventory -i inventory.yml --host mybox` 看到的是
+> **清单层**的变量（inventory + group_vars/host_vars），**不包含** playbook 里的 `vars:`。
+> 想看 play/task 层定义的值，得在 playbook 里用 `debug` 把它打印出来（本 lab 就是这么做的）。
 
 <details>
 <summary>参考答案</summary>
