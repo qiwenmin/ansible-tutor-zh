@@ -10,6 +10,20 @@
 
 ---
 
+## v0.10.59 ~ v0.10.61
+
+- v0.10.59：unit-02 README 的 YAML 示例与 lab/inventory.yml 实际内容同步
+  （原示例缺少 dbservers/vars 段，主机名缩写也不一致）。
+- v0.10.60：INI 示例同步补上 inventory.ini 已有的 `:vars` 段。
+- v0.10.61：unit-02 实践命令修正：
+  - 2.2 ping 示例去掉 `-i inventory.yml`（占位主机不可连，目标应是 localhost + -e 强制 local）；
+  - 2.3 原来说"编辑 inventory-local.yml 把本机放进组"，但文件已自带 workstations/mybox，
+    改为直接使用；目标从 localhost 改为 mybox（清单别名），去掉多余的 -e 覆盖。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.53 ~ v0.10.58
 
 - v0.10.53：unit-03 答案中 copy 模块的 `content`/`src` 互斥说明修正（原答案同时写了两者）。
