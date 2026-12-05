@@ -10,6 +10,18 @@
 
 ---
 
+## v0.10.90 ~ v0.10.91
+
+- unit-12 README 关于 vault_pass 入库状态的描述与 .gitignore 现状不符（原文说
+  .gitignore 排除 vault_pass，实际 v0.10.50 起 vault_pass 是故意入库的练习夹具）：
+  修正为"故意入库的练习夹具 + secrets.yml 被排除"。
+- unit-14 验收清单步骤 4 补充预期任务说明（--tags config 时不应出现建目录与
+  pid/服务检查任务），降低验收歧义。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.89
 
 - unit-01 "不擅长什么"清单补充 ansible-pull 例外说明（目标机主动拉取模式，
