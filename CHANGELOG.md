@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.76
+
+- references 新增"生态工具"小节：ansible-lint / ansible-navigator / molecule，
+  明确标注非必学、学完核心后按需引入（与 unit-14 进阶改造呼应）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.75
 
 - references 的单元↔官方文档映射表补全 unit-00/01/03 三行（原表从 unit-02 开始，
