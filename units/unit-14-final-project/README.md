@@ -107,5 +107,10 @@ rm -rf /tmp/lab14
 ---
 
 🎉 **恭喜！完成本单元即走完了全部教程。**
-回看 [README](../../README.md) 的学习路线，把跳过的单元补上；
-用 [resources/references.md](../../resources/references.md) 深入官方文档对应章节。
+
+下一步建议：
+- 回看 [README](../../README.md) 的学习路线，把跳过的单元补上；
+- 用 [resources/references.md](../../resources/references.md) 深入官方文档对应章节；
+- 用 [resources/cheatsheet.md](../../resources/cheatsheet.md) 做一页纸复习；
+- 实战化：把 lab 指向一台真实的测试机（改 inventory 的 ansible_host/ansible_user，
+  去掉 ansible_connection: local），跑一遍同样的验收流程。
