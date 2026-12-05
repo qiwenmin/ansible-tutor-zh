@@ -91,6 +91,20 @@ rm -rf /tmp/lab14
 3. 把 `group_vars/workstations.yml` 里的敏感项（比如一个假的 api_token）挪进 vault 文件（unit-12 技能）。
 4. 修正 `service.yml` 中 pid 文件的 changed 语义：要么让内容稳定（去掉时间戳），要么用 `changed_when` 如实表达。
 5. 写一个 Makefile 封装常用命令：`make deploy`、`make check`、`make lint`。
+   参考形状（注意 Makefile 的命令行**必须用 Tab 缩进**，写空格会报 `missing separator`）：
+
+   ```makefile
+   ANSIBLE := ansible-playbook -i inventory.yml site.yml
+
+   deploy:            ## 真跑部署
+   	$(ANSIBLE)
+
+   check:             ## 干跑审查
+   	$(ANSIBLE) --check --diff
+
+   lint:              ## 静态检查
+   	ansible-lint .
+   ```
 
 ## 6. 结业自测
 
