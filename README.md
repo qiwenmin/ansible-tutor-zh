@@ -42,7 +42,7 @@ ansible-tutor/
 │   └── cheatsheet.md    # 30 秒速记卡（复习用）
 └── tools/
     ├── validate_lab.py  # lab YAML 语法校验
-    └── check_links.py   # 六项一致性检查（链接/引用/代码块/facts/路线图/编号）
+    └── check_links.py   # 八项一致性检查（链接/引用/代码块/facts/路线图/编号/hosts）
 ```
 
 ## 学习路线建议
@@ -66,8 +66,21 @@ ansible-tutor/
 
 ```bash
 python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 链接 + 引用 + 代码块 + facts + 路线图 + 编号 一致性
+python3 tools/check_links.py    # 八项一致性检查（见下方说明）
 ```
+
+`check_links.py` 依次检查这 8 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
+
+| # | 检查项 | 抓什么 |
+|---|--------|--------|
+| 1 | 相对链接 | README/资源页里指向不存在文件的 Markdown 链接 |
+| 2 | lab 引用 | 讲义里 `` `lab/xxx` `` 提到的文件是否存在（练习"新建"文件除外） |
+| 3 | yaml 代码块 | 讲义示例是否合法 YAML（`safe_load`） |
+| 4 | bash 代码块 | `bash -n` 语法；并单独报"含 `<占位符>` 却标成 bash" |
+| 5 | facts 字段 | 讲义引用的 `ansible_*` 是否在任何 lab 里真实出现过 |
+| 6 | 路线图元信息 | 顶层 README 的单元数/时长 vs 各单元"预计时长" |
+| 7 | 练习编号 | 各 README 练习/自测小节编号是否 1..n 连续 |
+| 8 | playbook hosts | `hosts:` 指向的组/主机是否在清单里存在 |
 
 依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——缺 pyyaml 时自动
 跳过 YAML 块校验、找不到 `bash` 时跳过 shell 块校验，其余五项照常；
