@@ -46,6 +46,8 @@ ansible-playbook site.yml --vault-id dev@~/.vault_pass_dev --vault-id prod@~/.va
 - **单变量加密**：`!vault | ...` 块标记住在明文文件里（部分加密，diff 友好，但管理分散）。
 
 > **给全栈工程师的类比**：vault 文件 ≈ 加密的 `.env` 提交进仓库，解密密钥只在部署环境的 secret store 里。
+> 注意它**不是**"密钥管理系统"：vault 只解决"密文可以入库"这一个问题，
+> 谁持有密码谁就能解密——所以密码本身的托管（谁能拿到、怎么轮换、怎么审计）仍在 vault 之外。
 > 更进一步的方案是接 HashiCorp Vault / AWS Secrets Manager 做动态密钥——本教程教 vault 文件这一层就够了。
 
 ## 2. 实践
@@ -100,6 +102,7 @@ head -3 secrets.yml
 1. 完成上面实践 1~4，记录"不传密码文件"时的报错关键词（以后在 CI 日志里一眼认出）。
 2. 用 `ansible-vault rekey` 给 `secrets.yml` 换一个新密码（改 `vault_pass` 内容前先想想顺序：rekey 需要旧密码）。
 3. 思考题：`group_vars/all/vault.yml` 和 `group_vars/all/vars.yml` 同时存在时，推荐怎么划分内容？为什么？
+   注意这两者**都**属于 unit-05 优先级表里的 `group_vars` 层，同名变量的覆盖关系不由"谁是 vault"决定。
 
 <details>
 <summary>参考答案</summary>
