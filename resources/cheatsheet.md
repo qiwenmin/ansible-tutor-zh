@@ -144,6 +144,7 @@ ansible-playbook site.yml --skip-tags debug    # 排除 debug
 ansible-vault encrypt/decrypt/view/edit/rekey <file>
 ansible-playbook ... --ask-vault-pass
 ansible-playbook ... --vault-password-file <f>   # CI 用
+ansible-playbook ... --vault-id dev@~/.vault_pass  # 多密码源（按 label 区分环境）
 ```
 
 约定：密文文件（如 `group_vars/all/vault.yml`）可入库；密码文件绝不入库；
