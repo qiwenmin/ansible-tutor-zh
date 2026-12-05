@@ -135,12 +135,17 @@ ansible-playbook -i inventory.yml idempotent.yml --step
 
 1. **`command` + `creates:`/`removes:`** 是另一种幂等技巧（文件存在则跳过），适合跑脚本，但语义不如状态模块精确：
 
-```yaml
-- name: 初始化脚本（已生成过则跳过）
-  ansible.builtin.command: /opt/scripts/init.sh
-  args:
-    creates: /opt/scripts/.initialized    # 该文件存在时任务直接 skipped
-```
+   ```yaml
+   # 片段速查：嵌在 task 里看，不是独立文件
+   - name: 初始化脚本（已生成过则跳过）
+     ansible.builtin.command: /opt/scripts/init.sh
+     args:
+       creates: /opt/scripts/.initialized    # 该文件存在时任务直接 skipped
+   ```
+
+   注意 `creates` 只保证"文件存在就跳过"，**不会**在脚本更新后重跑——
+   真正"内容驱动"的幂等还是应该用 `copy`/`template`。
+
 2. **rescue 吞掉所有错误**：rescue 范围太大 = 掩盖问题。block 只包"真正可能失败的一步"。
 3. **`--check` 不是万能**：依赖前序任务产物的模块（如读取刚生成的文件）在 check 模式下行为有限，关键流程仍要真跑验证。
 4. **changed 统计失真**：一堆 `changed_when: true` 会让"这次部署到底改了什么"失去信号。changed 是运维雷达，别让它撒谎。
