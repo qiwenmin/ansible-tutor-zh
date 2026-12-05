@@ -10,6 +10,82 @@
 
 ---
 
+## v0.10.122 ~ v0.10.124
+
+### v0.10.122
+
+- unit-05 常见坑新增第 5 条：`host_vars/` 与 `group_vars/` 同名变量时主机变量会赢，
+  但两处定义同一变量是典型的"后人误判生效来源"隐患，建议一处定义。
+
+### v0.10.123
+
+- unit-12 常见坑补完两条 vault 实操细节：
+  ① `no_log: true` 会一并掉该 task 的 `--diff`/`-v` 详情（排查时的取舍）；
+  ② 密码文件建议 `chmod 600`；写成带 shebang 的可执行程序时，密码从它的 stdout 读取
+  （CI 里接 secret 管理器命令的常见做法）。
+
+### v0.10.124
+
+- unit-08 常见坑新增第 5 条：`loop` 与 `when` 共存时 `when` 对**每一轮**生效（逐轮 skipped），
+  不是整个 task 一刀切；要整段跳过应把 `when` 提到 `block` 上。
+  （unit-08 lab 的 `loop-combined.yml` 正是这个形态，与讲义互相印证。）
+
+**回归**：validate_lab（50 文件）+ check_links（link/yaml/bash 均 0 问题）全部通过。
+
+---
+
+## v0.10.119 ~ v0.10.121
+
+### v0.10.119
+
+- unit-06 补充 `ansible_facts` 与旧式写法（`ansible_local_facts` 等）的取舍，
+  避免学员在网上老教程里看到旧写法后不确定该用哪个。
+
+### v0.10.120
+
+- unit-09 常见坑新增第 5 条：`--start-at-task` 跳过被 notify 的任务时，handler 队列为空，
+  会出现"配置已改但服务未 reload"的不一致状态——调试时的真实陷坑。
+
+### v0.10.121
+
+- unit-11 常见坑新增第 6 条：`roles:` 里写的是**目录名**（Galaxy 下来的目录常带
+  `名称-version` 后缀），不是 role 的内部标题；同时修正了本次新增导致的编号乱序。
+
+**回归**：validate_lab（50 文件）+ check_links（link/yaml/bash 均 0 问题）全部通过。
+
+---
+
+## v0.10.117 ~ v0.10.118
+
+### v0.10.117
+
+- unit-10 补上 `src` 的查找路径规则（role 内相对 `templates/`；非 role 时相对 playbook
+  同级或 `templates/`），并点明写错路径的典型报错 `Could not find or access ...`；
+  新增常见坑第 7 条：`-e` 改完发现渲染结果没变，先排查是不是改错了变量名/来源。
+
+### v0.10.118
+
+- troubleshooting 第 1 类标题的报错关键词修正：原写的是
+  `Failed to ... matching supplied host pattern`（并不存在的措辞），
+  改为真实的 `Could not match supplied host pattern`，并附完整告警原文 +
+  `provided hosts list is empty` 的后续行，方便学员直接 grep。
+
+**回归**：validate_lab（50 文件）+ check_links（link/yaml/bash 均 0 问题）全部通过。
+
+---
+
+## v0.10.116
+
+- **质量工具再升级**：`tools/check_links.py` 新增 ```bash 代码块的 `bash -n` 语法校验
+  （只解析不执行，零风险）。
+- 新规则立即抓出 3 处不可执行的占位符命令：cheatsheet 的"命令形态"块改为 ```text
+  （尖括号占位）、Vault 块改写为真实可执行形式；troubleshooting 的 `ansible-doc -s <模块>`
+  改为具体例子 `-s copy`。今后讲义里的 bash 块要么是合法命令，要么是 text 块。
+
+**回归**：validate_lab（50 文件）+ check_links（link/yaml/bash 均 0 问题）全部通过。
+
+---
+
 ## v0.10.113 ~ v0.10.115
 
 ### v0.10.113
