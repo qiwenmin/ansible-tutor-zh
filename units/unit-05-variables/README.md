@@ -31,10 +31,13 @@
 
 ### 引用语法
 
+> 下面是片段速查（嵌在 task 里看），不是独立文件；task 完整写法见 unit-04。
+
 ```yaml
-msg: "端口是 {{ http_port }}"        # 插值
-msg: "{{ 'a' if flag else 'b' }}"    # 表达式（Jinja2）
-when: http_port is defined           # 测试（tests）
+- name: 演示引用语法
+  ansible.builtin.debug:
+    msg: "端口是 {{ http_port }}"        # 插值（也可写 "{{ 'a' if flag else 'b' }}" 这类表达式）
+  when: http_port is defined           # 测试（tests）；when 里不加 {{ }}，见 unit-07
 ```
 
 常用过滤器（unit-10 模板里也会用，先混脸熟）：`default`、`upper/lower`、`join`、

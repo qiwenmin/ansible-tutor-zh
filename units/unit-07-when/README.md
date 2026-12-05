@@ -42,9 +42,13 @@ when: http_result.status_code == 200       # register 结果参与判断（regis
 ### 多条条件：列表 = and
 
 ```yaml
-when:
-  - env_name == "prod"
-  - tier == "web"
+# 完整形态：一个 task 下只写一个 when，值是条件列表
+- name: 只给 web 层的 prod 环境做一件事
+  ansible.builtin.debug:
+    msg: hit
+  when:
+    - env_name == "prod"
+    - tier == "web"
 # 等价于 and；or 要在单条表达式里用括号写
 ```
 
