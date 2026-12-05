@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.105
+
+- unit-03 "模块速查"小节补全今天用的 5 个模块名单（原文标题说 5 个但没列出是哪 5 个），
+  并补 `ansible-doc -s` snippet 模式（与 troubleshooting 备忘呼应）。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.104
 
 - unit-04 示例输出中的 "Gathering Facts" 任务加注释说明（默认 facts 采集也占一个
