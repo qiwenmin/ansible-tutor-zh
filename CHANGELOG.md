@@ -10,6 +10,16 @@
 
 ---
 
+## v0.10.69
+
+- 顶层 README "一个重要说明"重写：明确全部 lab 都是本地回环
+  （ansible_connection: local + mybox 别名 + /tmp/lab* 产物），
+  并链接到 troubleshooting 第 12 类的真实服务器迁移指南。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.67 ~ v0.10.68
 
 - v0.10.67：unit-14 项目目标补充 base_dir 默认值（/tmp/lab14），与步骤 3/6 的路径呼应。
