@@ -506,9 +506,52 @@ for f in sorted(glob.glob(os.path.join(root, "units", "unit-*/README.md"))):
         print(f"NO NEXT STOP {rel}: 结尾缺少下一站链接或结业提示")
         end_problems += 1
 print(f"next-stop check done, problems={end_problems}")
+
+# 20) 讲义引用的 lab 文件名必须真实存在（v0.10.224 起）
+#     第 2 项只查 `lab/xxx` 这种带前缀的写法；但学员更常看到的是裸文件名
+#     （"运行 handlers.yml"、"改 templates/app.conf.j2"）。这类引用写错时
+#     学员要自己在目录里猜，且讲义看起来完全正常——是很隐蔽的一类腐化。
+#     排除：学员被要求新建的文件（exercise.yml / exercise-answer.yml 等）。
+# 学员被要求新建/自行创建的、或讲义里作为"通用示例名"出现的文件名
+STUDENT_FILES = {
+    "exercise.yml", "exercise-answer.yml", "secrets.yml", "site-local.yml",
+    # unit-06 练习 3 要求学员自己写（答案在 exercise-answer.yml 里）
+    "df-check.yml",
+    # unit-12 讨论的是"生产项目里"的通用文件布局，不是本 lab 的文件
+    "vault.yml", "vars.yml",
+}
+file_problems = 0
+file_targets = sorted(glob.glob(os.path.join(root, "units", "unit-*/README.md")))
+for f in file_targets:
+    rel = os.path.relpath(f, root)
+    d = os.path.dirname(f)
+    lab = os.path.join(d, "lab")
+    if not os.path.isdir(lab):
+        continue
+    # 本单元 lab 下所有真实文件名（含子目录里的）
+    known = set()
+    for rootdir, _dirs, files in os.walk(lab):
+        for fn in files:
+            known.add(fn)
+    text = open(f, encoding="utf-8").read()
+    for m in set(re.findall(r"`([\w.-]+\.(?:yml|yaml|j2|sh|ini|py))`", text)):
+        if m in STUDENT_FILES or m in known:
+            continue
+        # 反例/教学用途：出现在"故意写错"语境里的允许不存在
+        line = next((l for l in text.splitlines() if f"`{m}`" in l), "")
+        if any(k in line for k in ("故意", "写错", "报错", "反例", "改成", "而不是")):
+            continue
+        # 跨单元引用：讲义里"unit-14 的 `app.conf.j2`"这类写法，
+        # 指的是**那个单元**的 lab，本单元没有它是正常的。
+        # 只在同一行里找单元号，且要求单元号出现在文件名之前。
+        if re.search(r"unit-\d\d[^`\n]*`" + re.escape(m) + "`", line):
+            continue
+        print(f"UNKNOWN LAB FILE {rel}: `{m}` 在本单元 lab/ 下不存在")
+        file_problems += 1
+print(f"lab filename check done, problems={file_problems}")
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
                or fence_problems or lang_problems or pit_problems
                or count_problems or ans_problems or tab_problems
-               or labdir_problems or end_problems) else 0)
+               or labdir_problems or end_problems or file_problems) else 0)
