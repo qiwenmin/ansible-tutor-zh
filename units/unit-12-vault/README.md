@@ -72,8 +72,9 @@ head -3 secrets.yml
 
 > `vault_pass` 文件在本 lab 里是**练习用假密码**，内容 `lab-only-not-real`。
 > 真实项目里这个文件绝不进 git（写进 `.gitignore`），CI 里由 secret 管理器注入。
-> 本仓库的 `.gitignore` 已排除 `vault_pass` 类文件；若你执行了实践 1，
-> 生成的 `secrets.yml`（密文）可以提交，但练习结束后建议删除，保持仓库干净。
+> 本仓库的 `vault_pass` 是**故意入库的练习夹具**（见 .gitignore 注释）；
+> 你执行实践 1 生成的 `secrets.yml`（密文）已被 .gitignore 排除，
+> 练习结束后建议删除，保持仓库干净。
 
 ## 3. 常见坑
 
