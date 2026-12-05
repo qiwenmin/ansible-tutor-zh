@@ -126,4 +126,4 @@ ansible-inventory -i inventory-local.yml --graph
 </details>
 
 ---
-**下一站**：[Unit 03 · ad-hoc 命令](../unit-03-adhoc/README.md)
+**下一站**：[Unit 03 · ad-hoc 命令：不写文件也能自动化](../unit-03-adhoc/README.md)

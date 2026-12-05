@@ -90,4 +90,4 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
 
 ---
 **阶段二完成。** 接下来进入阶段三：工程化。
-**下一站**：[Unit 10 · 模板 Jinja2](../unit-10-templates/README.md)
+**下一站**：[Unit 10 · 模板 Jinja2：配置文件动态生成](../unit-10-templates/README.md)

@@ -90,4 +90,4 @@ ansible-playbook -i inventory.yml when-block.yml
 </details>
 
 ---
-**下一站**：[Unit 08 · 循环 loop](../unit-08-loops/README.md)
+**下一站**：[Unit 08 · 循环 loop：批量重复的正确姿势](../unit-08-loops/README.md)
