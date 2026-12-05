@@ -5,7 +5,7 @@
 > **学习目标**：
 > 1. 掌握 `when` 的表达式写法
 > 2. 掌握常用判断：比较、`is defined`、`in/not in`、逻辑组合
-> 3. 理解 when 与 `block` 的组合（大括号包裹）
+> 3. 理解 when 与 `block` 的组合（条件写在 block 上，内部任务共享）
 > 4. 知道 `failed_when` / `changed_when` 的区别（unit-13 深入）
 
 ---
@@ -76,7 +76,7 @@ ansible-playbook -i inventory.yml when-block.yml
 ## 4. 练习
 
 1. 运行 `when-basic.yml` 两次（默认 / `-e env_name=production`），确认 skipped 数量变化。
-2. 写 `exercise.yml`：仅当 `/tmp/lab7-marker` 存在时才打印其内容（提示：`stat` + `register` + `when: stat_result.stat.exists`）。先手动 `touch /tmp/lab7-marker` 验证存在分支，删掉再验证跳过分支。
+2. 写 `exercise.yml`：仅当 `/tmp/lab7-marker` 存在时才打印其内容（提示：`stat` + `register` + `when: marker.stat.exists`；读文件内容用 `slurp` 模块，unit-07 答案里有示例）。先手动 `touch /tmp/lab7-marker` 并写入一点内容验证存在分支，删掉再验证跳过分支。
 3. 思考题：`when` 判断为假的任务在 RECAP 里计入哪个计数？这对"巡检类 Playbook 的健康判断"有什么意义？
 
 <details>
