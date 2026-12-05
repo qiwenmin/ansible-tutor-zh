@@ -15,6 +15,8 @@
 
 - Play 默认执行第一个任务前采集 facts（可用 `gather_facts: false` 关闭以提速）。
 - 采集结果是一棵 `ansible_facts` 字典，同时展开为 `ansible_` 前缀变量。
+  （网上老教程里的 `ansible_local_facts`、以及"不展开的 `ansible_` 写法"已逐步废弃，
+  新代码直接用 `ansible_facts.xxx` 或展开后的 `ansible_xxx` 即可。）
 - 常用字段（以本机实际值为准）：
 
 | 变量 | 含义 |
