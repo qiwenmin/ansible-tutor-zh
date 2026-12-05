@@ -10,6 +10,86 @@
 
 ---
 
+## v0.10.157 ~ v0.10.164
+
+### v0.10.157 ~ v0.10.161（讲义细节与 unit-00 体验）
+
+- v0.10.157 unit-01 的 CI 关注点表格新增"先看看会改什么"一行，并修正两条章节指向
+  （`--tags` 指向 unit-13 知识 III 而不是笼统的 unit-13）。
+- v0.10.158 unit-11 练习 1 补"如何让 role defaults 真正生效"的提示（临时注释 group_vars，
+  而不是改 role 源码），并修正练习编号断档（2 → 4）。
+- v0.10.159 **check_links 新增练习/自测编号连续性校验**（1..n），全仓 0 问题；
+  用注入假编号的方式验证过规则确实会触发。
+- v0.10.160 顶层 README 补全 `check_links.py` 的降级行为说明（缺 pyyaml / 缺 bash 各跳过什么）。
+- v0.10.161 unit-00 `check_env.sh` 失败时追加一行提示：pyyaml 属选修项，不影响学习。
+
+### v0.10.162 ~ v0.10.164（外部引用的可验证性，本轮重点）
+
+网络恢复后对 references.md 里的**全部官方链接做了一次真实可达性核对**，结论比预想的严重：
+
+- 旧映射表用的是 **rst 文件名**而不是 URL 路径，其中 4 条实际是 404：
+  `ansible_core/installation`、`intro_network_infrastructure`、
+  `playbook_guide/playbooks_startnstep`、`playbook_guide/playbooks_debugger`
+  （后两条真实存在但必须是 `.html` 而非 `/index.html`）。
+- 逐条 curl 核对后重写了映射表：统一给出 URL 前缀 `https://docs.ansible.com/ansible/latest/`，
+  unit-00 → `installation_guide/intro_installation`、unit-03 → `command_guide/intro_adhoc`
+  等，全部 200。
+- 新增 **"延伸章节"** 小节：把 playbook_guide 下本教程有意没讲的主题（提权、委托、异步、
+  交互提示、执行策略、lookup、模板未定义处理、变量校验、敏感屏蔽）列表化，
+  并说明**为什么**没讲——尤其是 `lookup`：明确声明"有意不教"及其团队协作风险，
+  避免读者以为教程漏了。
+- 移除两处**无法验证/更替频繁**的第三方站点（一个中文翻译站、一个无法连通的仓库页），
+  改为可复现的检索建议；原则：宁可少给链接，也不给读者一条走不通的路。
+- 国内加速小节改为强调两条**完全离线**的替代路径（`ansible-doc`、克隆文档源仓库），
+  不再预设"配代理"。
+
+**回归**：validate_lab（50 文件）+ check_links（六项均 0 问题）全部通过；
+本轮新增的外部链接均为 curl 实测 200。
+
+---
+
+## v0.10.150 ~ v0.10.156
+
+### v0.10.150
+
+- **check_links 新增第 6 项检查：路线图元信息一致性**——顶层 README 路线图的单元数、
+  时长必须与各单元 README 的"预计时长"一致，且每个 unit-* 目录都有 README。
+  （此前这类一致性只靠人工核对过一遍。）
+
+### v0.10.151
+
+- unit-05 `inventory.yml` 的注释还是旧的"（同 unit-04）"，补上一轮漏改的第 9 个文件。
+
+### v0.10.152
+
+- `UNKNOWN FACT` 报错现在会附带**匹配到的原文片段**，便于人工判断是"字段记错"
+  还是"散文里提到"。同样用注入假字段的方式验证过。
+
+### v0.10.153
+
+- unit-03 的"命令形态"块从 ```bash 改为 ```text（`ansible <主机/组> -m <模块>` 含占位符，
+  本就不可能通过 `bash -n`）。
+- **check_links 新增"含 `<占位符>` 却标成 bash"的专项报错**，并在报错里直接提示改 text；
+  含占位符时不再重复报"语法错误"噪音。
+
+### v0.10.154
+
+- unit-05 补一条重要澄清：`ansible-inventory --host` 看到的是**清单层**变量，
+  **不含** playbook 里的 `vars:`——学员常据此误判变量优先级。
+
+### v0.10.155
+
+- cheatsheet 补 `ansible-inventory --host <主机>` 用法，同样标注"仅清单层"。
+
+### v0.10.156
+
+- cheatsheet 新增 **"干跑与差异预览"** 小节：`--check` 的三条局限
+  （command 类行为有限、handler 不真正执行、需配 `--diff` 才看到内容）+ `no_log` 与 diff 的关系。
+
+**回归**：validate_lab（50 文件）+ check_links（各项 0 问题）全部通过。
+
+---
+
 ## v0.10.147 ~ v0.10.149
 
 ### v0.10.147
