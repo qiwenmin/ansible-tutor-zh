@@ -10,6 +10,16 @@
 
 ---
 
+## v0.10.95 ~ v0.10.96
+
+- 补充 `ansible.builtin.fail` 前置校验模式（unit-13 错误处理小节 + cheatsheet）：
+  unit-14 的 service.yml 已用它校验 app.conf 生成，但 unit-13 知识部分从未提过 fail 模块，
+  学员到 unit-14 会看到未学过的关键词；同时补 ignore_errors 与 block/rescue 的取舍提醒。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.92 ~ v0.10.94
 
 - 调试命令补全 `--list-tasks`（只列任务不执行，探索陌生 playbook 的入口命令）：
