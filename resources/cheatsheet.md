@@ -115,6 +115,9 @@ ansible-playbook ... --ask-vault-pass
 ansible-playbook ... --vault-password-file <f>   # CI 用
 ```
 
+约定：密文文件（如 `group_vars/all/vault.yml`）可入库；密码文件绝不入库；
+敏感变量与明文配置分文件存放（unit-12 练习 3）。
+
 ## 铁律
 
 1. 能用状态模块就不用 command/shell；用了就声明 changed_when/failed_when。
