@@ -10,6 +10,15 @@
 
 ---
 
+## v0.10.84
+
+- troubleshooting 第 1 类补充本教程别名提醒（主机 mybox、组 workstations，
+  不是 localhost），避免学员拿教程外的主机名排查时困惑。
+
+**回归**：validate_lab（50 文件）+ check_links 全部通过。
+
+---
+
 ## v0.10.83
 
 - cheatsheet 的 Role 小节补充 tasks 拆分与 include_tasks/import_tasks 区别
