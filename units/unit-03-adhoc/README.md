@@ -41,11 +41,10 @@ ansible-doc -l          # 列出所有模块
 
 ## 2. 实践
 
-以下命令都在仓库根目录执行（用 local 连接，不动你的系统）：
+以下命令不依赖 lab 目录里的文件（ad-hoc 就是"不写文件也能自动化"，
+本单元也没有 lab 目录），在任意目录执行都可以：
 
 ```bash
-cd units/unit-03-adhoc/lab
-
 # 1. 连通性测试（ping 模块，注意：不是 ICMP ping）
 ansible localhost -m ping -c local
 # 返回 pong 即通
@@ -71,8 +70,8 @@ cat /tmp/dst.txt
 # 7. file：确保目录存在
 ansible localhost -m file -a "path=/tmp/ansible-lab dir_mode=0755 state=directory" -c local
 
-# 8. 用 inventory 的方式跑（unit-02 的组）
-ansible mybox -m ping -i ../unit-02-inventory/lab/inventory-local.yml
+# 8. 用 inventory 的方式跑（unit-02 的组；路径相对仓库根目录）
+ansible mybox -m ping -i units/unit-02-inventory/lab/inventory-local.yml
 # 注意这里不需要 -c local，因为清单里已声明 ansible_connection=local；
 # 目标写清单别名 mybox（组 workstations 里的主机）
 ```
