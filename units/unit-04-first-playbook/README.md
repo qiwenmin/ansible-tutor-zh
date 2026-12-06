@@ -101,7 +101,7 @@ ansible-playbook -i inventory.yml hello.yml -v
 
 1. 运行 `hello.yml`，记下 PLAY RECAP 里 `ok` 的数字（应当是 5，见上方"执行输出怎么读"）；
    然后在 `hello.yml` 末尾加一个 `debug` task，打印 `ansible_processor_vcpus`（CPU 核数），再跑，`ok` 应该 +1。
-   注意别选 `ansible_version.string`——`hello.yml` 里**已经**有一个打印它的任务，
+   注意别选 `ansible_version.string`——`hello.yml` 里 **已经** 有一个打印它的任务，
    再加一遍等于抄作业。（facts 在 unit-06 展开，这里先会用。）
 2. 创建 `exercise.yml`：包含两个 task——先用 `file` 确保 `/tmp/lab4` 存在，再用 `copy` 写入一个文件。运行两次，观察第二次的 RECAP 中 `changed` 变化。
 3. 思考题：为什么 task 名字值得花心思写？
@@ -110,7 +110,7 @@ ansible-playbook -i inventory.yml hello.yml -v
 <summary>参考答案</summary>
 
 1. `debug` 里打印任意 facts 字段即可让 `ok` +1（`msg` 要用 `{{ }}` 包裹）。
-   注意 `ansible_version.string` 这个字段 `hello.yml` 里**已经用过**，
+   注意 `ansible_version.string` 这个字段 `hello.yml` 里 **已经用过**，
    所以你的新任务应换一个字段（如 `ansible_processor_vcpus` 或 `ansible_nodename`），
    否则等于把已有任务抄了一遍。（facts 在 unit-06 展开，这里先会用。）
 2. 见 `lab/exercise-answer.yml`。第一次运行 `changed=2`；第二次运行两个任务都是 `ok`（幂等！），`changed=0`。这是 Ansible 最有价值特性的第一次亲身体验。

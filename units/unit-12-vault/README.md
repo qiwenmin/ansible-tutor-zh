@@ -36,7 +36,7 @@ ansible-playbook site.yml --vault-id dev@~/.vault_pass_dev --vault-id prod@~/.va
 
 ### 生产模式（CI/CD）
 
-1. vault 密码**不进 git**：放在 CI 的 secret 管理器（GitHub Actions secrets、Vault、KMS…）。
+1. vault 密码 **不进 git**：放在 CI 的 secret 管理器（GitHub Actions secrets、Vault、KMS…）。
 2. CI 运行时把密码写入临时文件或环境变量，`--vault-password-file` 引用。
 3. 本地开发用 `--ask-vault-pass` 或个人密码文件。
 
@@ -46,7 +46,7 @@ ansible-playbook site.yml --vault-id dev@~/.vault_pass_dev --vault-id prod@~/.va
 - **单变量加密**：`!vault | ...` 块标记住在明文文件里（部分加密，diff 友好，但管理分散）。
 
 > **给全栈工程师的类比**：vault 文件 ≈ 加密的 `.env` 提交进仓库，解密密钥只在部署环境的 secret store 里。
-> 注意它**不是**"密钥管理系统"：vault 只解决"密文可以入库"这一个问题，
+> 注意它 **不是**"密钥管理系统"：vault 只解决"密文可以入库"这一个问题，
 > 谁持有密码谁就能解密——所以密码本身的托管（谁能拿到、怎么轮换、怎么审计）仍在 vault 之外。
 > 更进一步的方案是接 HashiCorp Vault / AWS Secrets Manager 做动态密钥——本教程教 vault 文件这一层就够了。
 
@@ -75,14 +75,14 @@ ansible-playbook -i inventory.yml use-vault.yml 2>&1 | head -5
 head -3 secrets.yml
 ```
 
-> 重点观察最后一个 task：它**故意没加** `no_log`，所以 `db_password` 的明文会直接出现在
+> 重点观察最后一个 task：它 **故意没加** `no_log`，所以 `db_password` 的明文会直接出现在
 > 输出里——这就是"日志泄露"最朴素的发生方式。对照上一个 task 的 `no_log: true`，
-> 体会 vault 与 no_log 的分工：vault 管**存储**（文件是密文），no_log 管**输出**（日志里没有明文）。
+> 体会 vault 与 no_log 的分工：vault 管 **存储**（文件是密文），no_log 管 **输出**（日志里没有明文）。
 > 两者都需要，缺一个都会漏。
 
-> `vault_pass` 文件在本 lab 里是**练习用假密码**，内容 `lab-only-not-real`。
+> `vault_pass` 文件在本 lab 里是 **练习用假密码**，内容 `lab-only-not-real`。
 > 真实项目里这个文件绝不进 git（写进 `.gitignore`），CI 里由 secret 管理器注入。
-> 本仓库的 `vault_pass` 是**故意入库的练习夹具**（见 .gitignore 注释）；
+> 本仓库的 `vault_pass` 是 **故意入库的练习夹具**（见 .gitignore 注释）；
 > 你执行实践 1 生成的 `secrets.yml`（密文）已被 .gitignore 排除，
 > 练习结束后建议删除，保持仓库干净。
 
@@ -101,9 +101,9 @@ head -3 secrets.yml
 
 1. 完成上面实践 1\~4，记录"不传密码文件"时的报错关键词（以后在 CI 日志里一眼认出）。
 2. 用 `ansible-vault rekey` 给 `secrets.yml` 换一个新密码，**并让新密码写回 `vault_pass`**
-   （否则后续实践全都解不开）。先想清楚顺序：rekey 解密时用的是**旧**密码。
+   （否则后续实践全都解不开）。先想清楚顺序：rekey 解密时用的是 **旧** 密码。
 3. 思考题：`group_vars/all/vault.yml` 和 `group_vars/all/vars.yml` 同时存在时，推荐怎么划分内容？为什么？
-   注意这两者**都**属于 unit-05 优先级表里的 `group_vars` 层，同名变量的覆盖关系不由"谁是 vault"决定。
+   注意这两者 **都** 属于 unit-05 优先级表里的 `group_vars` 层，同名变量的覆盖关系不由"谁是 vault"决定。
 
 <details markdown="block">
 <summary>参考答案</summary>

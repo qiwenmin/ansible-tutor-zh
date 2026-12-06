@@ -56,7 +56,7 @@ server {{ upstream.host }}:{{ upstream.port }};
 
 **开发心法**：模板就是代码——放进 git、review、用真实变量值本地渲染验证，不要在线上"盲改"。
 
-> **和 unit-14 的关系**：unit-14 的 `app.conf.j2` 与本 lab 的**同名但不是同一个文件**
+> **和 unit-14 的关系**：unit-14 的 `app.conf.j2` 与本 lab 的 **同名但不是同一个文件**
 > （变量名不同：unit-10 用 `env_name`/`http_port`，unit-14 用 `app_env`/`app_port`，
 > 段名也不同）。这是故意的——unit-10 练"模板语法"，unit-14 练"role 工程化"，
 > 两份模板各自服务一个目标。别指望它们能互相替换。
@@ -97,7 +97,7 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 
 ## 4. 练习
 
-1. 观察 + 验证：打开 `templates/app.conf.j2`，找出随变量变化的**所有**位置
+1. 观察 + 验证：打开 `templates/app.conf.j2`，找出随变量变化的 **所有** 位置
    （提示：有两处 `{% if %}` 和一处 `{% for %}`）。
    然后用 `-e` 分别以 development / production 渲染两次，
    `diff` 两份 `/tmp/lab10/app.conf`，确认每处条件/循环的行为与你在模板里读到的一致。
@@ -111,14 +111,14 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
 <details markdown="block">
 <summary>参考答案</summary>
 
-1. development 渲染结果**没有** `[database]` 段；production 有
+1. development 渲染结果 **没有** `[database]` 段；production 有
    （`host = localhost`、`ssl = true`）。另外 `worker_processes` 也随环境变化：
    production 分支用 `{{ ansible_processor_vcpus | default(2) }}`（按 CPU 核数），
    其余环境固定为 1；`log_level` 相应地是 `warn` / `debug`。
 2. 见 `lab/exercise-answer.yml`（playbook 侧）+ 下面这段模板侧写法：
    `{% if env_name == "production" %}` 包裹 `[cache]` 段，host 用
    `{{ cache_host | default('localhost') }}`；playbook vars 里再加一个
-   `cache_host: localhost` 作为显式默认值——两边都写是**双重保险**：
+   `cache_host: localhost` 作为显式默认值——两边都写是 **双重保险**：
    模板的 `default` 保证"忘了定义变量也能渲染"，playbook vars 保证"值有据可查、可被 -e 覆盖"。
 3. 一次性、无变量、内容极短的字符串用 `copy: content` 更直白；任何"随环境变化"的内容都应该进模板。判断标准：内容里出现变量需求 → template。
 

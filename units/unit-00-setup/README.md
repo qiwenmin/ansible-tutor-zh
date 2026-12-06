@@ -26,7 +26,7 @@ Ansible 是一个 **纯 Python 客户端工具**（不像 Jenkins 需要服务�
 ## 2. 实践：安装
 
 > **路径约定**：本教程所有命令中的相对路径（如 `cd lab`、`-i inventory.yml`）
-> 都相对于**当前单元的 lab/ 目录**（unit-00 除外，它的脚本直接在 lab/ 下；
+> 都相对于 **当前单元的 lab/ 目录**（unit-00 除外，它的脚本直接在 lab/ 下；
 > unit-03 是纯 ad-hoc，没有 lab 目录，命令任意目录可跑）。
 > 每个单元实践小节的开头会给出进入命令。
 
@@ -64,10 +64,10 @@ bash check_env.sh
 ```
 
 脚本检查 5 项：python3 版本、`ansible`、`ansible-playbook`、localhost 连通、pyyaml。
-**前 4 项**是学本教程的前提；**pyyaml** 只在你想跑仓库自带的校验工具时才需要
+**前 4 项** 是学本教程的前提；**pyyaml** 只在你想跑仓库自带的校验工具时才需要
 （见 [README 的质量工具小节](../../README.md)），它没通过不影响你继续学习。
 
-如果你是在**没有安装 Ansible 的机器上先读教程**（比如先通读讲义、之后再搭环境），
+如果你是在 **没有安装 Ansible 的机器上先读教程**（比如先通读讲义、之后再搭环境），
 脚本会在前 4 项报 ❌——这是预期行为，不影响阅读后面的单元。
 
 ## 3. 实践：10 秒体验
@@ -83,7 +83,7 @@ ansible localhost -m command -a "uptime" -c local
 
 看懂输出里的这几个字段：
 
-- `changed: true/false` —— 这次执行是否**改变了系统状态**（Ansible 核心概念，unit-13 深入）
+- `changed: true/false` —— 这次执行是否 **改变了系统状态**（Ansible 核心概念，unit-13 深入）
 - `stdout` —— 命令的标准输出
 - `rc` —— 退出码（0 = 成功）
 
@@ -106,9 +106,9 @@ ansible localhost -m command -a "uptime" -c local
 <summary>参考答案</summary>
 
 1. 不需要。Ansible 通过 SSH（或 local connection）推送 Python 代码执行，目标机只需系统自带的 Python 解释器。
-2. 不要紧。`ansible --version` 里的 `python version` 指的是**控制节点上运行 ansible 命令的那个解释器**
+2. 不要紧。`ansible --version` 里的 `python version` 指的是 **控制节点上运行 ansible 命令的那个解释器**
    （用 pipx/venv 安装时通常就是那个隔离环境的解释器），它只需要满足 ansible-core 的版本要求；
-   而**被管理节点**用的是它自己的解释器（本教程的 local 连接下就是同一个）。
+   而 **被管理节点** 用的是它自己的解释器（本教程的 local 连接下就是同一个）。
 3. 本次执行没有改变目标系统状态——"幂等"的直接体现（unit-13 会展开）。
 
 </details>

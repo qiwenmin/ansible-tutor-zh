@@ -2,7 +2,7 @@
 
 > **预计时长**：15 分钟
 > **前置要求**：Unit 04、Unit 05 完成
-> **与 Unit 05 的分工**：Unit 05 的变量是你定义的；本单元的 facts 是 **Ansible 在 play 开始时自动采集**的目标机信息（OS、内核、IP、内存、磁盘…），存进 `ansible_*` 变量。
+> **与 Unit 05 的分工**：Unit 05 的变量是你定义的；本单元的 facts 是 **Ansible 在 play 开始时自动采集** 的目标机信息（OS、内核、IP、内存、磁盘…），存进 `ansible_*` 变量。
 > **学习目标**：
 > 1. 理解 facts 的采集时机与 `gather_facts`
 > 2. 会用常用 facts 变量做跨发行版适配

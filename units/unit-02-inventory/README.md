@@ -77,7 +77,7 @@ all:
 ### localhost 的特殊性
 
 `localhost` 和 `127.0.0.1` 是 Ansible 内置的特殊主机名（不在任何清单里也能用）。
-默认情况下对它们的任务是**模拟远程**（仍起 Python 子进程，表现得像远程）。
+默认情况下对它们的任务是 **模拟远程**（仍起 Python 子进程，表现得像远程）。
 想真正本地直跑，设 `ansible_connection=local`。
 
 本教程的做法：清单里定义主机别名 `mybox` 并声明 `ansible_connection: local`，
@@ -128,7 +128,7 @@ ansible-inventory -i inventory-local.yml --graph
 
 1. **INI 里组变量容易写错位置**：`[webservers:vars]` 段里的才是组变量；写在主机行后面的是主机变量。
 2. **YAML inventory 忘了 `all:` 根节点** → 解析为空。用 `--graph` 第一时间能看出来。
-3. **清单名带下划线开头**没问题，但主机名尽量用可解析的名字，方便日志排查。
+3. **清单名带下划线开头** 没问题，但主机名尽量用可解析的名字，方便日志排查。
 
 ## 4. 练习
 

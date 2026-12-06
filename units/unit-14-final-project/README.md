@@ -80,7 +80,7 @@ rm -rf /tmp/lab14
 
 - [ ] 步骤 2 第二次运行 `changed=0`
 - [ ] 步骤 3 后 `/tmp/lab14/conf/app.conf` 中 `env = production`、`port = 9090`，
-      且**去掉了** development 分支的 `log_level = debug`、出现了 `log_level = warn` 与 `ssl = true`
+      且 **去掉了** development 分支的 `log_level = debug`、出现了 `log_level = warn` 与 `ssl = true`
       （模板里用 `app_env != 'development'` 分支控制；`[upstreams]` 段来自 group_vars 的列表循环）
 - [ ] 步骤 4 的 `--tags config` 只执行了 config 相关任务。看 TASK 输出时注意：
       三个入口任务 `目录结构` / `应用配置` / `服务部署` 都会出现在 TASK 行里
@@ -98,7 +98,7 @@ rm -rf /tmp/lab14
 5. 写一个 Makefile 封装常用命令：`make deploy`、`make check`、`make lint`。
    形状很简单：先定义变量 `ANSIBLE := ansible-playbook -i inventory.yml site.yml`，
    再让 `deploy` / `check` / `lint` 三个目标各自调用它（`check` 目标加 `--check --diff`）。
-   **唯一容易踩的坑**：Makefile 的命令行**必须以 Tab 开头**，写成空格会报
+   **唯一容易踩的坑**：Makefile 的命令行 **必须以 Tab 开头**，写成空格会报
    `missing separator`——很多编辑器会把 Tab 自动转成空格，改完记得检查。
 
 ## 6. 结业自测

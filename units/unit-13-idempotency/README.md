@@ -143,14 +143,14 @@ ansible-playbook -i inventory.yml idempotent.yml --step
        creates: /opt/scripts/.initialized    # 该文件存在时任务直接 skipped
    ```
 
-   注意 `creates` 只保证"文件存在就跳过"，**不会**在脚本更新后重跑——
+   注意 `creates` 只保证"文件存在就跳过"，**不会** 在脚本更新后重跑——
    真正"内容驱动"的幂等还是应该用 `copy`/`template`。
 
 2. **rescue 吞掉所有错误**：rescue 范围太大 = 掩盖问题。block 只包"真正可能失败的一步"。
 3. **`--check` 不是万能**：依赖前序任务产物的模块（如读取刚生成的文件）在 check 模式下行为有限，关键流程仍要真跑验证。
 4. **changed 统计失真**：一堆 `changed_when: true` 会让"这次部署到底改了什么"失去信号。changed 是运维雷达，别让它撒谎。
-5. **`--tags` 与 `--start-at-task` 叠加使用**：`--start-at-task` 按**任务名**定位，
-   而过滤掉的任务**根本不在执行序列里**（注意：不是 `skipped` 状态——
+5. **`--tags` 与 `--start-at-task` 叠加使用**：`--start-at-task` 按 **任务名** 定位，
+   而过滤掉的任务 **根本不在执行序列里**（注意：不是 `skipped` 状态——
    `skipped` 专指 `when` 条件为假；被 tag 过滤的任务连 task 都不会出现），
    这时定位会失效或跑错位置。两个选项同时用之前，
    先用 `--list-tasks --tags <tag>` 确认过滤后的任务清单。
@@ -173,7 +173,7 @@ ansible-playbook -i inventory.yml idempotent.yml --step
    两者应当吻合（unit-04 讲过 RECAP 怎么读）。
    状态模块写法：第一次 `changed=2`（file 建目录 + copy 写文件；另外两个任务
    一个 `changed_when: false`、一个是 debug，都不算变更），第二次全部 `ok`，`changed=0`。
-   command 写法（`mkdir -p`）：`mkdir -p` 对已存在的目录不报错，所以**它每次都报 changed 却不真的改任何东西**——
+   command 写法（`mkdir -p`）：`mkdir -p` 对已存在的目录不报错，所以 **它每次都报 changed 却不真的改任何东西**——
    这是"changed 撒谎"最典型的例子：RECAP 数字一直在涨，实际系统毫无变化。
    （如果你换成不带 `-p` 的 `mkdir`，第二次会直接 `failed`，那是另一种失真。）
 2. `changed_when: false` + `failed_when: false` + register，然后

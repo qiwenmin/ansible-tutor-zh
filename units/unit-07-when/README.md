@@ -23,7 +23,7 @@
 
 ### 表达式语法要点
 
-- `when` 后面的表达式**不需要** `{{ }}`（写了也兼容，但官方风格是不写）。
+- `when` 后面的表达式 **不需要** `{{ }}`（写了也兼容，但官方风格是不写）。
 - 底层是 Jinja2 表达式 + Ansible 测试：
 
 ```yaml
@@ -92,7 +92,7 @@ ansible-playbook -i inventory.yml when-block.yml
    ```
 
    （`set_fact` 在本教程其余章节没有再用到，这里当作"可读性技巧"提前让你混个脸熟：
-   它把表达式的结果存成变量，作用域是**当前主机 + 当前 play**，不会跨 play 传播。）
+   它把表达式的结果存成变量，作用域是 **当前主机 + 当前 play**，不会跨 play 传播。）
 
 ## 4. 练习
 
@@ -111,7 +111,7 @@ ansible-playbook -i inventory.yml when-block.yml
 1. 默认 `env_name=development` 时，production 分支 skipped；`-e` 覆盖后变为执行，skipped 减少。
 2. 见 `lab/exercise-answer.yml`。要点：`stat` 本身永远 ok（检查不存在也不报错），然后用 `when: marker.stat.exists` 控制后续。
    `slurp` 模块把目标文件内容读回来（base64 编码），所以打印前要 `b64decode`。
-3. 计入 `skipped`。意义：巡检 Playbook 里大量任务按条件跳过是**正常状态**，监控"failed/unreachable"才是告警依据；如果把 skipped 当失败处理会产生噪音。
+3. 计入 `skipped`。意义：巡检 Playbook 里大量任务按条件跳过是 **正常状态**，监控"failed/unreachable"才是告警依据；如果把 skipped 当失败处理会产生噪音。
 
 </details>
 

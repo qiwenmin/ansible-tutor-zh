@@ -33,7 +33,7 @@ handlers:
 语义要点：
 
 1. **notify 只是登记**：task 执行且 `changed=true` 时，才把对应 handler 加入"待触发队列"。
-2. **执行时机**：默认在**当前 play 的所有 task 跑完之后**统一执行（不是 task 后立即执行）。
+2. **执行时机**：默认在 **当前 play 的所有 task 跑完之后** 统一执行（不是 task 后立即执行）。
 3. **去重**：同一 handler 被通知 10 次也只执行 1 次。
 4. **只有 changed 才触发**：task 结果是 ok（无变化）时不通知。——这正是"配置没改就不重启服务"的保证。
 
@@ -78,7 +78,7 @@ ansible-playbook -i inventory.yml handlers.yml
 ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
 ```
 
-重点观察第二次运行输出里**没有** `RUNNING HANDLER` 段——这就是 handler 的价值。
+重点观察第二次运行输出里 **没有** `RUNNING HANDLER` 段——这就是 handler 的价值。
 
 ## 3. 常见坑
 
@@ -94,7 +94,7 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
 1. 运行三次 lab（两次默认 + 一次 `-e config_version=2`），把三次的 RECAP 中 changed 数字和 handler 是否执行记下来，解释为什么。
 2. 修改 `handlers.yml`，做三件事：
    - 加一个 `restart-marker` handler：用 `copy` 把 `/tmp/lab9/marker.txt` 的内容设为 `"restarted at version {{ config_version }}"`；
-   - 让上面那个 `copy` 任务**同时** notify 这两个 handler（`notify` 的值可以是列表）；
+   - 让上面那个 `copy` 任务 **同时** notify 这两个 handler（`notify` 的值可以是列表）；
    - 跑两次（默认 + `-e config_version=2`），验证版本不变时 `restart-marker` 也不执行。
 
    提示：notify 的名字必须与 handler 的 `name` 逐字符一致；想确认是否真的触发，看输出里的 `RUNNING HANDLER` 段。
@@ -113,7 +113,7 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
    `ansible.builtin.copy: {dest: /tmp/lab9/marker.txt, content: "restarted at version {{ config_version }}\n"}`；
    再把那个 `copy` 任务的 `notify` 从单值改成列表：
    `notify: [reload app, restart-marker]`。
-   验证：默认跑两次，第二次应看到 `RUNNING HANDLER` 段**消失**（两个 handler 都不跑）；
+   验证：默认跑两次，第二次应看到 `RUNNING HANDLER` 段 **消失**（两个 handler 都不跑）；
    `-e config_version=2` 跑一次，两个 handler 都应执行。
    （注意 handler 之间按 `handlers` 段里的定义顺序执行，与 notify 的书写顺序无关。）
 3. 一次（去重）。两个同名 handler：官方行为是同名 handler 只保留一个（后定义的会覆盖先定义的），这是个容易踩的坑——handler 名字要有全局区分度。排查“handler 没跑”时，先用 `-v` 确认名字匹配与重复情况。

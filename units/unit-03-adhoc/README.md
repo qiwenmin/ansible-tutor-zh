@@ -12,7 +12,7 @@
 
 ## 1. 知识：ad-hoc 命令
 
-`ansible` 命令行工具用于执行**单条、临时**的任务，不需要写 Playbook：
+`ansible` 命令行工具用于执行 **单条、临时** 的任务，不需要写 Playbook：
 
 ```text
 ansible <主机/组> -m <模块> -a "<模块参数>" [-i inventory] [-e 额外变量] [--become]
@@ -29,7 +29,7 @@ ansible <主机/组> -m <模块> -a "<模块参数>" [-i inventory] [-e 额外�
 
 | 模块 | 特点 |
 |------|------|
-| `command`（默认） | 不经过 shell，**不支持**管道 `\|`、重定向 `>`、`&&`、通配符展开。更安全。 |
+| `command`（默认） | 不经过 shell，**不支持** 管道 `\|`、重定向 `>`、`&&`、通配符展开。更安全。 |
 | `shell` | 经过 `/bin/sh`，支持管道重定向。注入风险略高，参数含用户输入时小心。 |
 
 > **给全栈工程师的类比**：`command` 像 `subprocess.run(list)`（不经 shell 解析），`shell` 像 `subprocess.run(cmd, shell=True)`。默认用前者，需要 shell 特性才用后者。

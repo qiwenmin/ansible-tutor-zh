@@ -2,7 +2,7 @@
 
 > **预计时长**：20 分钟
 > **前置要求**：Unit 04 完成
-> **与 Unit 06 的分工**：本单元讲**你显式定义的变量**（inventory、vars 文件、命令行…）；Unit 06 讲 **Ansible 自动采集的 facts**。两者都叫"变量"，但来源不同。
+> **与 Unit 06 的分工**：本单元讲 **你显式定义的变量**（inventory、vars 文件、命令行…）；Unit 06 讲 **Ansible 自动采集的 facts**。两者都叫"变量"，但来源不同。
 > **学习目标**：
 > 1. 掌握变量定义与引用语法 `{{ }}`
 > 2. 背下"最常撞车三组"优先级，并会用一条命令验证它
@@ -14,7 +14,7 @@
 ## 1. 知识：变量从哪来（优先级）
 
 同一变量可能在多处定义，**高优先级覆盖低优先级**。官方有 20+ 级，完整表见
-官方文档 `playbook_guide/playbooks_variables`；日常只需要记住**三组最常撞车的比较**
+官方文档 `playbook_guide/playbooks_variables`；日常只需要记住 **三组最常撞车的比较**
 （本仓库各处、cheatsheet、unit-11 用的都是这三组的口径，保持一致）：
 
 | # | 比较（左 > 右） | 什么时候会用到 |
@@ -24,7 +24,7 @@
 | 3 | `role vars` > `group_vars` / `host_vars` | role 作者硬性钉死某个值（**慎用**，见 unit-11） |
 
 > **核心直觉**：越靠近"本次执行的意图"（`-e`、task 参数）优先级越高；
-> 而 role 的 `defaults/main.yml` 是**最低**的一档——它是"作者给使用方的契约"，
+> 而 role 的 `defaults/main.yml` 是 **最低** 的一档——它是"作者给使用方的契约"，
 > 设计上就是等着被 inventory / group_vars 覆盖的。
 
 **两条容易记错的边界**：
@@ -32,7 +32,7 @@
 - `group_vars/all.yml` 与 `group_vars/<组>.yml` 都算 inventory 层；同名时 `all` 最低、
   具体组更高。
 - `host_vars` 与 `group_vars` 都定义同一个变量时，**主机层赢**（离主机更近）。
-  但这会让后人分不清生效来源，团队里建议**一个变量只在一处定义**。
+  但这会让后人分不清生效来源，团队里建议 **一个变量只在一处定义**。
 
 ### 引用语法
 
@@ -48,7 +48,7 @@
 常用过滤器（unit-10 模板里也会用，先混脸熟）：`default`、`upper/lower`、`join`、
 `int/float`、`trim`、`list`、`to_json`、`basename/dirname`（从路径取文件名/目录名）。
 
-> 过滤器很多，别试图记全。**随查随用**的两条路：
+> 过滤器很多，别试图记全。**随查随用** 的两条路：
 > ① 模块手册底部的 `SEE ALSO` / 示例里常带过滤器用法（`ansible-doc copy`）；
 > ② 官方文档的两页：[playbooks_templating](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_templating.html)
 > 讲模板语法与常用过滤器，[playbooks_filters](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html)
@@ -63,7 +63,7 @@
 >     app_dir: "{{ deploy_root }}/{{ env_name }}"
 > ```
 >
-> 它与 `vars:` 的区别：`set_fact` 是**运行时**赋值（能引用 register/facts 结果），
+> 它与 `vars:` 的区别：`set_fact` 是 **运行时** 赋值（能引用 register/facts 结果），
 > 作用域为当前主机 + 当前 play。unit-07 里也用它拆过复杂条件。
 
 > 变量与 facts 的关系：vars 是你显式定义的，facts 是 Ansible 自动采集的（unit-06），
@@ -114,13 +114,13 @@ ansible-inventory -i inventory.yml --host mybox | head -30
    是本练习真正想让你建立的直觉（见下方提示框）。
 2. 创建 `exercise.yml`：定义一个变量 `deploy_dir`，让 `file` 模块创建 `{{ deploy_dir }}` 目录；
    然后用 `-e` 覆盖成 `/tmp/lab5-override`，验证目录建在了覆盖后的位置。
-   两个注意点：① YAML 里 `path: "{{ deploy_dir }}"` 的**引号必须保留**（以 `{` 开头的值不加引号会解析歧义，见常见坑 3）；
+   两个注意点：① YAML 里 `path: "{{ deploy_dir }}"` 的 **引号必须保留**（以 `{` 开头的值不加引号会解析歧义，见常见坑 3）；
    ② 建完用 `ls -d /tmp/lab5 /tmp/lab5-override` 确认两次分别建在了不同位置——
    "目录真的建到覆盖后的路径了"才算验证成功，光看输出不够。
 3. 思考题：CI 里想临时把"部署环境"从 staging 改成 canary，但不改代码仓库，最佳做法是什么？
 
 > 验证优先级的小技巧：`ansible-inventory -i inventory.yml --host mybox` 看到的是
-> **清单层**的变量（inventory + group_vars/host_vars），**不包含** playbook 里的 `vars:`。
+> **清单层** 的变量（inventory + group_vars/host_vars），**不包含** playbook 里的 `vars:`。
 > 想看 play/task 层定义的值，得在 playbook 里用 `debug` 把它打印出来（本 lab 就是这么做的）。
 > 所以：`--host` 能看到 → 说明它在清单层；`--host` 看不到但 playbook 输出里有 → 它在 play/task 层。
 

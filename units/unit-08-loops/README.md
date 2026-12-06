@@ -23,7 +23,7 @@
     - carol
 ```
 
-- `loop` 是一个**列表**，每个元素在当前轮次绑定到 `item`。
+- `loop` 是一个 **列表**，每个元素在当前轮次绑定到 `item`。
 - 元素可以是任意类型：字符串、数字、字典、列表的列表。
 - **每一轮是一次完整的模块调用**——这决定了幂等性、错误处理都是"按轮"独立生效的。
 
@@ -82,7 +82,7 @@ ansible-playbook -i inventory.yml loop-basic.yml -v
 2. **字典循环忘写 `item.` 前缀** → undefined。
 3. **`with_items` 已废弃**：新代码统一用 `loop`。老教程里的 `with_items`/`with_dict` 都能工作但别学。
 4. **循环大列表的性能**：每轮一个 task 记录，1000 项的循环会让输出爆炸——用 `loop_control.label` 压缩日志，或考虑模块级批量能力。
-5. **`loop` 与 `when` 同时存在时**，`when` 对**每一轮**生效（不满足的轮次单独显示 skipped），
+5. **`loop` 与 `when` 同时存在时**，`when` 对 **每一轮** 生效（不满足的轮次单独显示 skipped），
    而不是整个 task 一刀切；想“整段跳过”就把 `when` 提到 `block` 上。
 
 ## 4. 练习
