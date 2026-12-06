@@ -1,12 +1,12 @@
 # Unit 03 · ad-hoc 命令：不写文件也能自动化
 
-> **预计时长**：15 分钟
-> **前置要求**：Unit 00 完成
-> **学习目标**：
-> 1. 掌握 `ansible` 命令行（ad-hoc）的基本用法
-> 2. 区分 `command` 与 `shell` 模块
-> 3. 掌握最常用的 5 个模块：command / shell / copy / file / ping
-> 4. 知道 `ansible-doc` 是随身的模块手册
+> - **预计时长**：15 分钟
+> - **前置要求**：Unit 00 完成
+> - **学习目标**：
+>   1. 掌握 `ansible` 命令行（ad-hoc）的基本用法
+>   2. 区分 `command` 与 `shell` 模块
+>   3. 掌握最常用的 5 个模块：command / shell / copy / file / ping
+>   4. 知道 `ansible-doc` 是随身的模块手册
 
 ---
 

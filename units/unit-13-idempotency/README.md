@@ -1,13 +1,13 @@
 # Unit 13 · 幂等性与错误处理：放心重跑
 
-> **预计时长**：20 分钟
-> **前置要求**：Unit 04、07、09 完成
-> **学习目标**：
-> 1. 深入理解幂等：哪些模块天然幂等、哪些容易破坏幂等
-> 2. 掌握 `changed_when` / `failed_when` 修正语义
-> 3. 掌握 `block/rescue/always` 错误处理
-> 4. 掌握调试工具箱：`--check --diff`、`--start-at-task`、`--step`、`--list-tasks`
-> 5. 知道 tags 的选择性执行
+> - **预计时长**：20 分钟
+> - **前置要求**：Unit 04、07、09 完成
+> - **学习目标**：
+>   1. 深入理解幂等：哪些模块天然幂等、哪些容易破坏幂等
+>   2. 掌握 `changed_when` / `failed_when` 修正语义
+>   3. 掌握 `block/rescue/always` 错误处理
+>   4. 掌握调试工具箱：`--check --diff`、`--start-at-task`、`--step`、`--list-tasks`
+>   5. 知道 tags 的选择性执行
 
 ---
 

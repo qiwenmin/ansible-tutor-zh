@@ -1,12 +1,12 @@
 # Unit 07 · 条件判断 when：按情况执行
 
-> **预计时长**：15 分钟
-> **前置要求**：Unit 05、Unit 06 完成
-> **学习目标**：
-> 1. 掌握 `when` 的表达式写法
-> 2. 掌握常用判断：比较、`is defined`、`in/not in`、逻辑组合
-> 3. 理解 when 与 `block` 的组合（条件写在 block 上，内部任务共享）
-> 4. 知道 `failed_when` / `changed_when` 的区别（unit-13 深入）
+> - **预计时长**：15 分钟
+> - **前置要求**：Unit 05、Unit 06 完成
+> - **学习目标**：
+>   1. 掌握 `when` 的表达式写法
+>   2. 掌握常用判断：比较、`is defined`、`in/not in`、逻辑组合
+>   3. 理解 when 与 `block` 的组合（条件写在 block 上，内部任务共享）
+>   4. 知道 `failed_when` / `changed_when` 的区别（unit-13 深入）
 
 ---
 

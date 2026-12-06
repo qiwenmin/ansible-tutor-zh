@@ -1,13 +1,13 @@
 # Unit 09 · Handlers：只在变化时触发
 
-> **预计时长**：15 分钟
-> **前置要求**：Unit 04、Unit 05 完成（handlers 是 task 的一种，结构相同；
-> 变量用于 notify 消息与 handler 内容）
-> **学习目标**：
-> 1. 理解 handler 的"通知-触发"模型与执行时机
-> 2. 掌握 `notify` 与 handler 的对应关系
-> 3. 理解"多次通知只执行一次"的去重语义
-> 4. 知道 handler 与 `changed_when` 的配合（unit-13 深入）
+> - **预计时长**：15 分钟
+> - **前置要求**：Unit 04、Unit 05 完成（handlers 是 task 的一种，结构相同；
+> - 变量用于 notify 消息与 handler 内容）
+> - **学习目标**：
+>   1. 理解 handler 的"通知-触发"模型与执行时机
+>   2. 掌握 `notify` 与 handler 的对应关系
+>   3. 理解"多次通知只执行一次"的去重语义
+>   4. 知道 handler 与 `changed_when` 的配合（unit-13 深入）
 
 ---
 

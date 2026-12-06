@@ -1,12 +1,12 @@
 # Unit 02 · Inventory：目标机器清单
 
-> **预计时长**：20 分钟
-> **前置要求**：Unit 00 完成（ansible 已安装）
-> **学习目标**：
-> 1. 掌握 inventory 的 INI 与 YAML 两种写法
-> 2. 掌握主机分组与组变量
-> 3. 会用 `ansible-inventory` 查看解析结果
-> 4. 理解 localhost 的特殊性
+> - **预计时长**：20 分钟
+> - **前置要求**：Unit 00 完成（ansible 已安装）
+> - **学习目标**：
+>   1. 掌握 inventory 的 INI 与 YAML 两种写法
+>   2. 掌握主机分组与组变量
+>   3. 会用 `ansible-inventory` 查看解析结果
+>   4. 理解 localhost 的特殊性
 
 ---
 
