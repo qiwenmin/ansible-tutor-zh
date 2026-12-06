@@ -17,5 +17,8 @@ requirements.lock.txt
 # vault 练习产物（学员本地生成，不入库）
 units/unit-12-vault/lab/secrets.yml
 
+# 学员练习答案文件（不入库，避免抄袭）
+units/*/lab/exercise.yml
+
 # 注：units/unit-12-vault/lab/vault_pass 是教程自带的练习用假密码文件，
 # 故意入库供学员复现；真实项目中密码文件绝不入库。
