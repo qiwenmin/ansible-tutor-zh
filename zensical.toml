@@ -171,6 +171,9 @@ pygments_lang_class = true
 [project.markdown_extensions.pymdownx.betterem]
 smart_enable = "all"
 
+[project.markdown_extensions.pymdownx.tasklist]
+clickable_checkbox = true
+
 # =============================================================================
 # 插件
 # =============================================================================
