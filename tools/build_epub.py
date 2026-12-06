@@ -105,7 +105,8 @@ def build(check: bool) -> int:
         "-o", EPUB_FILE,
         "--css", CSS_FILE,          # 内联自定义样式
         "--metadata", "title=Ansible 自动化运维实战教程",
-        "--metadata", "author=bg1ren",
+        "--metadata", "author=BG1REN",
+        "--metadata", "description=在 Pi Agent 下用 qwen4:35b-a3b 模型制作",
         "--metadata", "lang=zh-CN",
         "--metadata", "rights=本教程可自由学习与分享",
         "--table-of-contents",      # 生成目录
