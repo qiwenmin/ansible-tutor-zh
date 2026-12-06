@@ -222,7 +222,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## 许可协议
 
-本教程采用 **知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）**授权。
+本教程采用 **知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）** 授权。
 你可以自由共享与改编（含商业用途），但须署名并以相同协议共享衍生作品。
 
 - 简明说明（人类可读）：[LICENSE-CC-BY-SA-4.0.md](LICENSE-CC-BY-SA-4.0.md)
