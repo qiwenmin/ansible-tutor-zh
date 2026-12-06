@@ -103,7 +103,7 @@ ansible mybox -m ping -i units/unit-02-inventory/lab/inventory-local.yml
    **先创建文件还是先建目录？为什么？**
 3. 用 `ansible-doc file` 查文档，说出 `state` 参数除 `directory` 外的至少两个取值。
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. `ansible localhost -m command -a "uname -r" -c local`

@@ -124,7 +124,7 @@ ansible-inventory -i inventory.yml --host mybox | head -30
 > 想看 play/task 层定义的值，得在 playbook 里用 `debug` 把它打印出来（本 lab 就是这么做的）。
 > 所以：`--host` 能看到 → 说明它在清单层；`--host` 看不到但 playbook 输出里有 → 它在 play/task 层。
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. `env_name` 来自 `group_vars/workstations.yml`（目录约定自动加载）。`-e "env_name=staging"` 后输出变为 staging——命令行 extra-vars 优先级高于 group_vars。

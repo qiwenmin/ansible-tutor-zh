@@ -105,7 +105,7 @@ ansible-playbook -i inventory.yml when-block.yml
    只验证其中一个分支等于没验证——`when` 的 bug 恰恰藏在"假"的那一侧。
 3. 思考题：`when` 判断为假的任务在 RECAP 里计入哪个计数？这对"巡检类 Playbook 的健康判断"有什么意义？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 默认 `env_name=development` 时，production 分支 skipped；`-e` 覆盖后变为执行，skipped 减少。

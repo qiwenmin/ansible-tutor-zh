@@ -96,7 +96,7 @@ ansible-playbook -i inventory.yml loop-basic.yml -v
    ④ `mode` 记得加引号（`"0755"`），否则 YAML 会当成八进制整数以外的东西处理。
 3. 思考题：为什么"循环里每一轮独立调用模块"对幂等性重要？举一个"如果循环不独立会怎样"的反例。
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 见输出：条件为假的轮次显示 skipped。

@@ -107,7 +107,7 @@ rm -rf /tmp/lab14
 2. 如果这套配置要应用到 50 台真实服务器，你需要改动哪些文件、不需要改动哪些？
 3. `--check` 模式下步骤 3 的模板任务会真正写文件吗？为什么你还需要真跑一次？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 模板/复制任务的源内容没变 → 任务结果 ok（非 changed）→ notify 不登记 → handler 队列空 → 不执行。链条：内容一致 → changed=false → 无通知 → 无执行。

@@ -32,6 +32,13 @@ site_url = "https://bg1ren.github.io/ansible-tutor/"
 docs_dir = "."
 site_dir = "site"
 
+# 关掉"目录式 URL"：默认行为是把 units/unit-05/ 这种**目录**作为链接目标，
+# 交给 web 服务器去找 index.html。用 http(s) 访问时没问题，
+# 但**用 file:// 直接打开本地文件时浏览器不会自动补 index.html**，
+# 用户点一下只进到目录、还得再点一次才能看到页面。
+# 关掉后链接显式指向 index.html，两种打开方式都一次点到。
+use_directory_urls = false
+
 # 不发布的文件：工具、虚拟环境、git 元数据。
 # 注意 lab/ 下的 yml/j2/ini 是**要发布**的——讲义里大量"打开这个文件看"的指引，
 # 站内能直接读到原文对学员很重要（Zensical 会把它们原样输出为文本页）。
@@ -141,8 +148,18 @@ accent = "amber"
 # Markdown 扩展
 # =============================================================================
 [project.markdown_extensions.admonition]
-[project.markdown_extensions.attr_list]
-[project.markdown_extensions.pymdownx.details]
+# 注意一：必须显式声明 md_in_html！
+# Zensical 的默认扩展列表里虽然有它，但只要配置里出现了
+# [project.markdown_extensions.*] 任何一段，默认列表就被覆盖，
+# 必须把用到的都显式写出来。缺了它，<details markdown="block"> 内部的
+# Markdown 不会被解析，参考答案会原样输出成一行。
+[project.markdown_extensions.md_in_html]
+# 注意二：不要加 attr_list 和 pymdownx.details！
+# 两者都会干扰 md_in_html 对 <details markdown="block"> 的处理：
+#   - attr_list 会接管 markdown="block" 属性，导致内部内容不被解析；
+#   - pymdownx.details 是给 `??? note` 简写语法用的，会拦截 <details> 块。
+# 后果：参考答案里的多题答案原样输出成一行，不会被解析成 <ol>/<li>。
+# 本教程用的是原生 <details markdown="block"> HTML，两个扩展都不需要。
 [project.markdown_extensions.pymdownx.smartsymbols]
 [project.markdown_extensions.pymdownx.tilde]
 [project.markdown_extensions.tables]

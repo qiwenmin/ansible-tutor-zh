@@ -92,7 +92,7 @@ ansible-playbook -i inventory.yml show-facts.yml --start-at-task="只挑常用�
    但如果你要用管道/通配符就得换 `shell` 模块（unit-03 讲过）。
    动手前先跑 `ansible localhost -m command -a "df -P /" -c local` 看一眼真实输出。
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 见实际输出（值因机器而异）。

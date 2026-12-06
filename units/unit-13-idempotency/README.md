@@ -166,7 +166,7 @@ ansible-playbook -i inventory.yml idempotent.yml --step
    - `command` 模块按空格切分参数，`-P` 作为独立参数是安全的；需要管道时才换 `shell`。
 3. 思考题：生产部署脚本里，"拉取最新代码"（git pull）这一步应该幂等吗？`changed_when` 怎么定？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 先自己数一遍 `idempotent.yml` 里的 task（含 `Gathering Facts`），再对照 RECAP 的 `ok=` 数字——

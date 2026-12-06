@@ -144,7 +144,7 @@ dependencies:
 > 练习 1 的提示：想看到 role 的 `defaults` 真正生效，最干净的办法是临时注释掉
 > `group_vars/workstations.yml` 里的 `app_port`（跑完再改回来），而不是去改 role 源码。
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 默认 → defaults 的值（但注意：group_vars/workstations.yml 已把 app_port 设为 8080，

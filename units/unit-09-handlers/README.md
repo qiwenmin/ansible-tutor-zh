@@ -101,7 +101,7 @@ ansible-playbook -i inventory.yml handlers.yml -e "config_version=2"
    另外注意 `copy` 的 `dest` 与 `content` 是常用组合（本 lab 已有示例）。
 3. 思考题：如果两个不同的 task 都 notify 同一个 handler，handler 执行几次？如果两个 handler 名字相同呢？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 第 1 次：file 建目录 changed=1 + copy 创建文件 changed=1，handler 执行

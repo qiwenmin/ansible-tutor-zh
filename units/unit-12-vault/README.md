@@ -105,7 +105,7 @@ head -3 secrets.yml
 3. 思考题：`group_vars/all/vault.yml` 和 `group_vars/all/vars.yml` 同时存在时，推荐怎么划分内容？为什么？
    注意这两者**都**属于 unit-05 优先级表里的 `group_vars` 层，同名变量的覆盖关系不由"谁是 vault"决定。
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 报错含 `Attempting to decrypt but no vault secrets found` 或要求输入密码后失败。

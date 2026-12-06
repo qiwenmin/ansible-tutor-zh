@@ -102,7 +102,7 @@ ansible localhost -m command -a "uptime" -c local
 2. `ansible --version` 显示的 python version 和 `python3 --version` 不一致要紧吗？
 3. ad-hoc 输出中 `changed: false` 意味着什么？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 不需要。Ansible 通过 SSH（或 local connection）推送 Python 代码执行，目标机只需系统自带的 Python 解释器。

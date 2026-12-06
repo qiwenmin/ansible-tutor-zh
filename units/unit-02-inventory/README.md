@@ -140,7 +140,7 @@ ansible-inventory -i inventory-local.yml --graph
      可以拿它当"第三种写法"参考，但它的注释更多、不是你要交的答案。
 3. 思考题：如果 web1 和 web2 是同一台机器在不同环境（测试/生产）的角色，你会怎么组织 inventory？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 见 `lab/exercise-answer.yml`。

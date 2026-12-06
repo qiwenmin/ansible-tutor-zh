@@ -73,7 +73,7 @@
 2. Playbook 和 Play 是什么关系？
 3. 你的团队要"给 50 台 Linux 机器统一下发 SSH 加固配置"，这适合 Ansible 吗？为什么？
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. 幂等 = 执行 N 次和执行 1 次效果相同。典型反例：`echo "xxx" >> /etc/hosts` 每跑一次追加一行；`useradd deploy` 第二次报错；`sed -i` 反复替换可能改坏已改过的内容。

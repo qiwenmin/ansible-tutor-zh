@@ -108,7 +108,7 @@ ansible-playbook -i inventory.yml template-basic.yml --check --diff -e "env_name
    但整份配置只有那一行会变、也没有任何循环/条件，用 `copy` 反而更直白；
    一旦变化点多于一个或需要分支，就该换 `template`。）
 
-<details>
+<details markdown="block">
 <summary>参考答案</summary>
 
 1. development 渲染结果**没有** `[database]` 段；production 有
