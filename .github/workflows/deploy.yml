@@ -1,0 +1,70 @@
+# 构建静态站点并发布到 GitHub Pages
+#
+# 触发条件：push 到 main 分支，或手动触发（workflow_dispatch）
+# 产物：site/ 目录（由 tools/build_site.py 生成）
+#
+# 注意：首次运行前需要在仓库 Settings → Pages 里把 Source 设为 "GitHub Actions"
+
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 只允许同一个并发部署，避免相互覆盖
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# 部署到 Pages 所需的权限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          # 创建项目 venv 并装依赖——和 build_site.py 的预期一致
+          # （build_site.py 强制用 .venv/bin/zensical，避免系统环境干扰）
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Build site
+        run: |
+          # build_site.py 会在仓库内生成 site/ 目录
+          # 用项目 venv 里的 python 调用，确保 zensical 可用
+          .venv/bin/python tools/build_site.py --check
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
