@@ -99,6 +99,23 @@ hr {
   margin: 1.5em 0;
 }
 
+/* ---- 目录（toc）---- */
+/* pandoc 用 <ol class="toc"> 生成目录，<ol> 默认会给每个条目自动编号。
+ * 但我们的标题文字里本来就带编号（如 troubleshooting 的"2. Syntax Error..."），
+ * 自动编号叠加上去就会出现"2.  2. Syntax Error..."的重复编号。
+ * 注意：--css 注入会**替换**（不是追加）pandoc 内置样式表，
+ * 内置样式表里的 list-style:none 会随之丢失，必须在这里显式补回。 */
+nav#toc ol,
+nav#toc ul,
+.toc ol,
+.toc ul {
+  list-style: none;
+  padding-left: 1em;
+}
+nav#toc > ol {
+  padding-left: 0;
+}
+
 /* ---- 章节分页 ---- */
 section h1 { page-break-before: always; }
 section h1:first-child { page-break-before: avoid; }
