@@ -4,6 +4,13 @@ __pycache__/
 .env
 .pi/
 
+# 站点构建产物（纯派生物：内容只存在于 Markdown 里，随时可重建）
+site/
+.cache/
+
+# 需要完全可复现的依赖锁定文件时自行生成，不入库（见 requirements.txt 说明）
+requirements.lock.txt
+
 # vault 练习产物（学员本地生成，不入库）
 units/unit-12-vault/lab/secrets.yml
 

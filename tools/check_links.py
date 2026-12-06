@@ -434,8 +434,16 @@ count_problems = 0
 root_readme = os.path.join(root, "README.md")
 if os.path.isfile(root_readme):
     txt = open(root_readme, encoding="utf-8").read()
-    # 只数"## 仓库自带的质量工具"这一节里的表格行，避免把路线图等其他表算进来
-    sec = txt[txt.index("## 仓库自带的质量工具"):]
+    # 只数检查表所在小节里的表格行，避免把路线图等其他表算进来。
+    # 小节标题从"仓库自带的质量工具"改成了"工具链"，这里做兼容：
+    # 两个标题都认，找不到再报错（而不是静默跳过检查）。
+    for anchor in ("## 仓库自带的质量工具", "## 工具链"):
+        if anchor in txt:
+            sec = txt[txt.index(anchor):]
+            break
+    else:
+        print("SELF-COUNT: 找不到检查表所在小节（## 工具链）")
+        sys.exit(1)
     sec = sec.split("\n## ")[0]
     rows = len(re.findall(r"^\|\s*\d+\s*\|", sec, re.M))
     stated = re.findall(r"(\d+)\s*项一致性检查|这\s*(\d+)\s*类问题", txt)

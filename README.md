@@ -40,9 +40,12 @@ ansible-tutor/
 │   ├── references.md    # 参考资料汇总（官方文档等）
 │   ├── troubleshooting.md  # 常见报错速查表（14 类，含迁移真实服务器）
 │   └── cheatsheet.md    # 30 秒速记卡（复习用）
-└── tools/
-    ├── validate_lab.py  # lab YAML 语法校验
-    └── check_links.py   # 十九项一致性检查（见下方表格）
+├── tools/
+│   ├── validate_lab.py  # lab YAML 语法校验
+│   ├── check_links.py   # 二十项一致性检查（见下方表格）
+│   └── build_site.py    # 静态站点构建（Zensical 封装）
+├── zensical.toml        # 站点配置（导航/主题/扩展/离线化）
+└── requirements.txt     # 第三方依赖（装进项目 .venv）
 ```
 
 ## 学习路线建议
@@ -61,16 +64,24 @@ ansible-tutor/
 这样既能一眼看出是哪个单元的产物，清理也简单：`rm -rf /tmp/lab*`。
 迁移到真实服务器的步骤见 [troubleshooting 第 12 类](resources/troubleshooting.md)。
 
-## 仓库自带的质量工具
+## 工具链
+
+所有第三方依赖装在**项目自带的虚拟环境**里，不污染系统环境：
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
 
 修改教程后请跑一遍回归检查：
 
 ```bash
-python3 tools/validate_lab.py   # lab YAML 语法校验（需 pyyaml）
-python3 tools/check_links.py    # 十九项一致性检查（见下方说明）
+.venv/bin/python tools/validate_lab.py   # lab YAML 语法校验
+.venv/bin/python tools/check_links.py    # 二十项一致性检查（见下方说明）
+.venv/bin/python tools/build_site.py --check   # 站点严格校验（坏链接即失败）
 ```
 
-`check_links.py` 依次检查这 19 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
+`check_links.py` 依次检查这 20 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
 
 | # | 检查项 | 抓什么 |
 |---|--------|--------|
@@ -93,6 +104,7 @@ python3 tools/check_links.py    # 十九项一致性检查（见下方说明）
 | 17 | Tab 缩进 | lab YAML 里出现 Tab 缩进时报行号（可读版报错） |
 | 18 | lab 目录存在 | 除 unit-01/03 外，每个单元的 `lab/` 必须存在且非空 |
 | 19 | 下一站链接 | 每个单元 README 结尾必须有"下一站"或结业提示 |
+| 20 | lab 文件名 | 讲义里裸文件名引用（如 `` `handlers.yml` ``）必须在该单元 lab/ 下真实存在 |
 
 接入 CI 的形态（任选其一即可，两个工具都很轻）：
 
@@ -113,13 +125,41 @@ jobs:
       - run: python3 tools/check_links.py
 ```
 
+## 静态网站
+
+教程可以构建成**零依赖静态网站**：纯 HTML/CSS/JS，不引 CDN、不需要服务器，
+任何有浏览器的设备（含离线）都能读。站点生成使用成熟开源工具
+[Zensical](https://zensical.org/)（Material for MkDocs 原团队的继任者），
+我们只维护配置与内容，不自己实现 Markdown 解析。
+
+```bash
+.venv/bin/python tools/build_site.py           # 构建到 site/
+.venv/bin/python tools/build_site.py --serve   # 构建并本地预览 http://127.0.0.1:8000
+.venv/bin/python tools/build_site.py --check   # 严格校验（坏链接/坏锚点即失败）
+.venv/bin/python tools/build_site.py --all     # 严格构建 + 全部回归检查
+```
+
+站点的关键特性（都在 `zensical.toml` 里配置，无需写代码）：
+
+- **单一信息源**：内容只存在于 Markdown；`docs_dir` 指向仓库根，
+  讲义里的相对链接在 GitHub 和站内都能直接跳，不需要为建站改写任何链接。
+- **构建即校验**：严格模式下坏链接/坏锚点直接让构建失败，不会悄悄发布坏站点。
+- **完全离线**：`privacy` 插件在构建期把 Google Fonts 下载到站点内，
+  产出零外链页面；中文使用系统字体栈，不额外下载几百 KB 字形。
+- **站内搜索**：索引构建期生成（lunr），运行时纯本地 JS，离线可用。
+- **lab 文件也发布**：讲义里大量"打开这个文件看"的指引，
+  站内能直接读到 `lab/` 下的 YAML/J2 原文。
+
+`site/` 是纯派生产物，已加入 `.gitignore`——内容改动后重跑构建即可，
+不会在 git 里制造无意义 diff。
+
 依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——
 缺 pyyaml 时自动跳过第 3 项（yaml 代码块）与第 8 项（playbook hosts，需要解析 YAML），
 找不到 `bash` 时跳过第 4 项（bash 代码块），**其余各项照常执行**；
 要得到完整校验，装一个 pyyaml 即可：
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pyyaml
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python tools/validate_lab.py
 .venv/bin/python tools/check_links.py
 ```

@@ -1,0 +1,185 @@
+# =============================================================================
+# Zensical 站点配置 —— 把本仓库的 Markdown 构建成零依赖静态网站
+# =============================================================================
+#
+# 为什么是 Zensical
+# -----------------
+# Zensical 是 Material for MkDocs 原团队推出的继任者（Material 2027-05 EOL），
+# Rust 内核、构建极快，内置严格模式（坏链接直接让构建失败），
+# 且产物是纯静态 HTML/CSS/JS——任何有浏览器的设备都能读，也能离线读。
+#
+# 用法
+# ----
+#     python3 -m venv .venv
+#     .venv/bin/pip install -r requirements.txt
+#     .venv/bin/zensical build            # 产出到 site/
+#     .venv/bin/zensical build --strict   # 坏链接即失败（CI 用）
+#     .venv/bin/zensical serve            # 本地预览 http://127.0.0.1:8000
+#
+# 单一信息源原则
+# --------------
+# 内容只存在于 Markdown 里（units/*/README.md、resources/*.md、根 README）。
+# 站点是派生产物：本文件只做"组装"，不承载任何内容。
+# Markdown 里的相对链接（`../unit-06-facts/README.md`）在 GitHub 上本来就能跳，
+# 在站内也能跳——因为 docs_dir 就是仓库根，目录结构原样映射，无需改写链接。
+
+[project]
+site_name = "Ansible 自动化运维教程"
+site_description = "面向有经验的全栈工程师的 Ansible 自动化运维教程：每单元 10~30 分钟，知识 + 动手实践结合，全部实验本机可跑。"
+site_url = "https://bg1ren.github.io/ansible-tutor/"
+# docs_dir 设为仓库根：这样 units/、resources/ 的相对链接原样可用，
+# 不必为了建站而改动任何一篇讲义。
+docs_dir = "."
+site_dir = "site"
+
+# 不发布的文件：工具、虚拟环境、git 元数据。
+# 注意 lab/ 下的 yml/j2/ini 是**要发布**的——讲义里大量"打开这个文件看"的指引，
+# 站内能直接读到原文对学员很重要（Zensical 会把它们原样输出为文本页）。
+exclude_docs = """
+.env
+tools/
+.venv/
+.git/
+.pi/
+.cache/
+site/
+out/
+requirements.txt
+CHANGELOG.md
+"""
+
+# 仓库根 README.md 作为首页
+[[project.nav]]
+"首页 · 学习路线" = "README.md"
+
+# ---- 单元（顺序即学习顺序）----
+[[project.nav]]
+"00 · 环境准备" = "units/unit-00-setup/README.md"
+
+[[project.nav]]
+"01 · Ansible 是什么" = "units/unit-01-what-is-ansible/README.md"
+
+[[project.nav]]
+"02 · Inventory 清单" = "units/unit-02-inventory/README.md"
+
+[[project.nav]]
+"03 · Ad-Hoc 命令" = "units/unit-03-adhoc/README.md"
+
+[[project.nav]]
+"04 · 第一个 Playbook" = "units/unit-04-first-playbook/README.md"
+
+[[project.nav]]
+"05 · 变量" = "units/unit-05-variables/README.md"
+
+[[project.nav]]
+"06 · Facts 收集" = "units/unit-06-facts/README.md"
+
+[[project.nav]]
+"07 · 条件判断 when" = "units/unit-07-when/README.md"
+
+[[project.nav]]
+"08 · 循环 loop" = "units/unit-08-loops/README.md"
+
+[[project.nav]]
+"09 · Handlers" = "units/unit-09-handlers/README.md"
+
+[[project.nav]]
+"10 · 模板 Jinja2" = "units/unit-10-templates/README.md"
+
+[[project.nav]]
+"11 · Roles 角色" = "units/unit-11-roles/README.md"
+
+[[project.nav]]
+"12 · Vault 加密" = "units/unit-12-vault/README.md"
+
+[[project.nav]]
+"13 · 幂等性" = "units/unit-13-idempotency/README.md"
+
+[[project.nav]]
+"14 · 综合项目" = "units/unit-14-final-project/README.md"
+
+# ---- 随查资源 ----
+[[project.nav]]
+"速查表" = "resources/cheatsheet.md"
+
+[[project.nav]]
+"排错手册" = "resources/troubleshooting.md"
+
+[[project.nav]]
+"参考资料" = "resources/references.md"
+
+# =============================================================================
+# 主题
+# =============================================================================
+[project.theme]
+language = "zh"
+# classic 变体对中文长文更友好（modern 变体字号偏大、留白多）
+variant = "classic"
+features = [
+    "navigation.sections",     # 侧栏分组折叠
+    "navigation.top",          # 返回顶部
+    "search.share",            # 搜索结果分享
+    "toc.follow",              # 滚动时高亮当前小节
+    "content.code.copy",       # 代码块复制按钮
+    "navigation.indexes",      # 目录页
+]
+
+# 中文排版：在 Material 默认字体栈前补中文字体。
+# 不额外下载中文字体文件——系统自带的思源黑体/苹方/微软雅黑足够，
+# 且避免为几百 KB 的字形拖慢离线站点。
+[project.theme.icon]
+logo = "lucide/wrench"
+
+# 配色：跟随系统深浅色
+[project.theme.palette]
+scheme = "default"     # 跟随系统
+primary = "indigo"
+accent = "amber"
+
+# =============================================================================
+# Markdown 扩展
+# =============================================================================
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.smartsymbols]
+[project.markdown_extensions.pymdownx.tilde]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = false        # 中文标题的 ¶ 锚点符号在目录里很吵
+[project.markdown_extensions.pymdownx.highlight]
+pygments_lang_class = true
+
+[project.markdown_extensions.pymdownx.betterem]
+smart_enable = "all"
+
+# =============================================================================
+# 插件
+# =============================================================================
+# 站内搜索：Zensical 内置 lunr 分词搜索，索引在构建期生成，
+# 运行时纯本地 JS——离线可用，不需要任何外部服务。
+[project.plugins.search]
+separator = '[^\u4e00-\u9fff]+'   # 中文按字切分，英文按词切分
+
+# 离线化：构建期把外部资源（Google Fonts）下载到站点内，
+# 产出零外链的纯本地站点。这是"任何设备离线可读"的关键。
+# mermaid/ace/plyr 等是可选依赖，本站不用，排除掉避免白下载几 MB。
+[project.plugins.privacy]
+assets = true
+assets_exclude = [
+    "unpkg.com/*",
+    "cdn.plyr.io/*",
+    "*.googlesyndication.com/*",
+    "imasdk.googleapis.com/*",
+    "s0.2mdn.net/*",
+]
+
+# =============================================================================
+# 构建行为
+# =============================================================================
+[project.extra]
+# 页脚提示：告诉读者这是派生产物，改动请改 Markdown
+generator = false
+
+[project.extra.version]
+notice = "本页面由 Zensical 从仓库 Markdown 自动构建"
