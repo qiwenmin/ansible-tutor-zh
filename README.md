@@ -43,7 +43,8 @@ ansible-tutor/
 ├── tools/
 │   ├── validate_lab.py  # lab YAML 语法校验
 │   ├── check_links.py   # 二十二项一致性检查（见下方表格）
-│   └── build_site.py    # 静态站点构建（Zensical 封装）
+│   ├── build_site.py    # 静态站点构建（Zensical 封装）
+│   └── build_epub.py    # EPUB 电子书构建（pandoc 封装）
 ├── zensical.toml        # 站点配置（导航/主题/扩展/离线化）
 └── requirements.txt     # 第三方依赖（装进项目 .venv）
 ```
@@ -154,6 +155,23 @@ jobs:
 
 `site/` 是纯派生产物，已加入 `.gitignore`——内容改动后重跑构建即可，
 不会在 git 里制造无意义 diff。
+
+## EPUB 电子书
+
+同一套 Markdown 还能构建成 **EPUB 电子书**，适合在 Kindle / 手机 /
+平板等电子墨水屏或移动端阅读器上阅读。生成使用成熟工具 **pandoc**
+（系统安装：`sudo pacman -S pandoc` / `sudo apt install pandoc`），
+我们不自己实现 Markdown 解析。
+
+```bash
+python3 tools/build_epub.py           # 生成 epub/ansible-tutor.epub
+python3 tools/build_epub.py --check   # 生成后用 epubcheck 校验（若已安装）
+```
+
+章节结构：README 总览 + 15 个单元（每单元一章）+ 3 个资源页作为附录，
+自动生成目录。自定义 CSS（`tools/epub_assets/style.css`）针对中文阅读
+优化：系统中文字体栈、代码块自动换行（墨水屏不横向滚动）、
+折叠答案保底可见。`epub/` 是纯派生产物，已加入 `.gitignore`。
 
 依赖说明：`check_links.py` 在零依赖的纯系统 `python3` 下也能跑——
 缺 pyyaml 时自动跳过第 3 项（yaml 代码块）与第 8 项（playbook hosts，需要解析 YAML），

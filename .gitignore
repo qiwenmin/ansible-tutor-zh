@@ -8,6 +8,9 @@ __pycache__/
 site/
 .cache/
 
+# EPUB 电子书产物（同为派生物，由 tools/build_epub.py 生成）
+epub/
+
 # 需要完全可复现的依赖锁定文件时自行生成，不入库（见 requirements.txt 说明）
 requirements.lock.txt
 

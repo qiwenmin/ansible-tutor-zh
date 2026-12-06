@@ -135,4 +135,5 @@ ansible-inventory -i inventory.yml --host mybox | head -30
 </details>
 
 ---
+
 **下一站**：[Unit 06 · Facts：让 Playbook 感知目标机器](../unit-06-facts/README.md)
