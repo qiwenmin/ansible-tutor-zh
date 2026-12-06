@@ -180,7 +180,8 @@ clickable_checkbox = true
 # 站内搜索：Zensical 内置 lunr 分词搜索，索引在构建期生成，
 # 运行时纯本地 JS——离线可用，不需要任何外部服务。
 [project.plugins.search]
-separator = '[^\u4e00-\u9fff]+'   # 中文按字切分，英文按词切分
+# 中英文混合分词：按非字母数字字符切分
+separator = '[^a-zA-Z0-9\u4e00-\u9fff]+'
 
 # 离线化：构建期把外部资源（Google Fonts）下载到站点内，
 # 产出零外链的纯本地站点。这是"任何设备离线可读"的关键。
