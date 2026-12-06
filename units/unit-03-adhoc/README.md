@@ -118,6 +118,7 @@ ansible mybox -m ping -i units/unit-02-inventory/lab/inventory-local.yml
 
    （注意 copy 可用 `content` 参数直接给内容；`content` 与 `src` 二选一，
    用 `content` 时不要再写 `src=...`。）
+
 3. `state` 常见取值：`absent`（删除文件/目录/链接）、`link`（创建软链接）、`touch`（touch 文件）、`file` 等。详见 `ansible-doc file`。
 
 </details>
