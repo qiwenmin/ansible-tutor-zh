@@ -99,7 +99,7 @@ head -3 secrets.yml
 
 ## 4. 练习
 
-1. 完成上面实践 1~4，记录"不传密码文件"时的报错关键词（以后在 CI 日志里一眼认出）。
+1. 完成上面实践 1\~4，记录"不传密码文件"时的报错关键词（以后在 CI 日志里一眼认出）。
 2. 用 `ansible-vault rekey` 给 `secrets.yml` 换一个新密码，**并让新密码写回 `vault_pass`**
    （否则后续实践全都解不开）。先想清楚顺序：rekey 解密时用的是**旧**密码。
 3. 思考题：`group_vars/all/vault.yml` 和 `group_vars/all/vars.yml` 同时存在时，推荐怎么划分内容？为什么？

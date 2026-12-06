@@ -153,7 +153,7 @@ dependencies:
    group_vars → 高于 defaults 低于 -e。
 2. ① 第二次全部 ok、无 RUNNING HANDLER 段；② 模板内容变了 → changed → handler 执行；
    ③ 新 handler 名字与 notify 逐字符一致即可触发。
-3. 信号包括：① 第二个 playbook 开始复制粘贴这段 tasks；② tasks 超过 ~100 行、需要分主题阅读；③ 这段逻辑需要带自己的变量契约/模板/文件；④ 想发布给其他团队/项目用（此时进一步考虑打包成 Galaxy collection）。
+3. 信号包括：① 第二个 playbook 开始复制粘贴这段 tasks；② tasks 超过 \~100 行、需要分主题阅读；③ 这段逻辑需要带自己的变量契约/模板/文件；④ 想发布给其他团队/项目用（此时进一步考虑打包成 Galaxy collection）。
 
 </details>
 
