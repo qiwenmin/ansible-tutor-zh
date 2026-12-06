@@ -10,6 +10,21 @@
 
 ---
 
+## v0.10.232
+
+### 添加 CC BY-SA 4.0 许可协议（为开源到 GitHub 做准备）
+
+用户决定用 CC-BY-SA 协议共享仓库。按 CC 官方推荐做法组织：
+
+- `LICENSE`：CC BY-SA 4.0 **完整法律文本**（GitHub 会识别并展示）；
+- `LICENSE-CC-BY-SA-4.0.md`：**人类可读简明版** + 本仓库署名信息
+  （作者 BG1REN / 制作工具 Pi Agent + qwen4:35b-a3b / 源仓库地址）；
+- README 新增"许可协议"小节链接两者，并附官方页面链接。
+
+法律文本从 creativecommons.org 官方地址获取（`legalcode.txt`），非手抄。
+
+---
+
 ## v0.10.231
 
 ### 作者署名改为 BG1REN + 新增"这本教程有什么不同"介绍页
