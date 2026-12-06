@@ -10,6 +10,23 @@
 
 ---
 
+## v0.10.241
+
+### 修复 unit-03 file 模块参数错误
+
+用户实测发现：`ansible localhost -m file -a "path=/tmp/ansible-lab dir_mode=0755 state=directory"` 报错。
+
+**问题**：`file` 模块不支持 `dir_mode` 参数。
+
+**查证**：`file` 模块创建目录时用 `mode` 参数设置权限（如 `mode=0755`），
+`dir_mode` 是 `unarchive`、`template` 等模块的参数（用于解压/渲染时设置目录权限）。
+
+**修复**：`dir_mode=0755` → `mode=0755`。
+
+**教训**：教程中的命令应该实际跑过再写，不能凭记忆或推测。
+
+---
+
 ## v0.10.239
 
 ### 开头引用块改用列表项格式，改善排版
