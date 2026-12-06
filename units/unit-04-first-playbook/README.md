@@ -89,6 +89,14 @@ ansible-playbook -i inventory.yml hello.yml -v
    `ansible_processor_vcpus`（CPU 核数）。目的不是记住字段名，而是体验 unit-06 会教的方法：
    **字段名不确定时先跑 `ansible mybox -m setup` 实测，不要背**。
 
+   **怎么写**：用 `debug` 模块，`msg` 里用 `{{ }}` 引用变量：
+
+   ```yaml
+   - name: 打印 CPU 核数
+     ansible.builtin.debug:
+       msg: "CPU 核数：{{ ansible_processor_vcpus }}"
+   ```
+
 ## 3. 常见坑
 
 1. **缩进用了 Tab** → YAML 直接报错。编辑器设置"显示不可见字符"。
