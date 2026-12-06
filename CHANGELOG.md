@@ -10,6 +10,36 @@
 
 ---
 
+## v0.10.249
+
+### 启用任务列表渲染为 checkbox
+
+用户反馈：unit-14 验收清单的 `- [ ] xxx` 在静态网页中没有渲染成 checkbox，
+只是显示为普通的 `[ ]` 文本。
+
+**原因**：Zensical 默认不支持任务列表语法（GitHub Flavored Markdown 的
+task list），需要启用 `pymdownx.tasklist` 扩展。
+
+**修复**：在 `zensical.toml` 中添加：
+
+```toml
+[project.markdown_extensions.pymdownx.tasklist]
+clickable_checkbox = true
+```
+
+**效果**：
+- `- [ ]` 渲染为 `<input type="checkbox"/>`（未勾选）
+- `- [x]` 渲染为 `<input type="checkbox" checked/>`（已勾选）
+- `clickable_checkbox = true` 让 checkbox 可点击（交互性）
+
+**验证**：构建后检查 HTML，确认 unit-14 的验收清单渲染为 checkbox。
+
+**教训**：
+- Zensical/Material 的扩展需要显式启用，不是所有 GFM 语法都默认支持；
+- 任务列表是常见的验收清单格式，应该启用以改善用户体验。
+
+---
+
 ## v0.10.248
 
 ### unit-04 补充 debug 模块打印 facts 变量的示例
