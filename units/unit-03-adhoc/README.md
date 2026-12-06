@@ -107,17 +107,18 @@ ansible mybox -m ping -i units/unit-02-inventory/lab/inventory-local.yml
 <summary>参考答案</summary>
 
 1. `ansible localhost -m command -a "uname -r" -c local`
+
 2. 顺序无所谓：`copy` 模块会自动创建缺失的父目录，但显式先建目录是好习惯——语义清晰、权限可控。
 
-   ```bash
-   # 先建目录
-   ansible localhost -m file -a "path=/tmp/lab3 state=directory mode=0755" -c local
-   # 再写文件
-   ansible localhost -m copy -a "content='managed by ansible' dest=/tmp/lab3/motd mode=0644" -c local
-   ```
+```bash
+# 先建目录
+ansible localhost -m file -a "path=/tmp/lab3 state=directory mode=0755" -c local
+# 再写文件
+ansible localhost -m copy -a "content='managed by ansible' dest=/tmp/lab3/motd mode=0644" -c local
+```
 
-   （注意 copy 可用 `content` 参数直接给内容；`content` 与 `src` 二选一，
-   用 `content` 时不要再写 `src=...`。）
+（注意 copy 可用 `content` 参数直接给内容；`content` 与 `src` 二选一，
+用 `content` 时不要再写 `src=...`。）
 
 3. `state` 常见取值：`absent`（删除文件/目录/链接）、`link`（创建软链接）、`touch`（touch 文件）、`file` 等。详见 `ansible-doc file`。
 
