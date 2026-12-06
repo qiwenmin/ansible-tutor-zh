@@ -10,6 +10,50 @@
 
 ---
 
+## v0.10.235
+
+### 修复 README 许可协议加粗渲染问题
+
+用户反馈：`**知识共享...（CC BY-SA 4.0）**授权` 中的 `**` 没被渲染成加粗，
+而是显示出了字面的 `**`。
+
+**根因**：CommonMark 规范的 right-flanking delimiter 规则——闭合的 `**` 后
+紧跟全角标点 `）` 再接中文字符时，部分渲染器（pandoc/EPUB、某些静态站点
+生成器）会判定为"非右侧闭合"，导致加粗不生效。GitHub 的渲染器对此较宽松，
+但 pandoc 更严格。
+
+**修复**：在 `**` 和 `授权` 之间加空格 → `**...）** 授权`。
+
+**全仓库扫描**：确认这是唯一一处 `**...）**中文` 模式，其它 25 处类似
+模式（如 `**被管理节点**：`）在 GitHub 上渲染正常，无需修改。
+
+---
+
+## v0.10.234
+
+### 添加 GitHub Pages 自动部署 workflow
+
+用户要求把站点发布到 GitHub Pages。
+
+**方案选择**：对比了三种方案后选 GitHub Actions 自动构建：
+- A. GitHub Actions（选中）：push 后 CI 自动构建+部署，全自动；
+- B. `gh-pages` 分支：手动推送构建产物，容易忘；
+- C. 直接推 `site/` 到 main：污染仓库，破坏"派生产物不入库"原则。
+
+**workflow 设计**（`.github/workflows/deploy.yml`）：
+- 触发：push 到 main 或手动触发；
+- 流程：checkout → 创建 venv + 装依赖 → `build_site.py --check` → 部署到 Pages；
+- 用 `actions/configure-pages` + `upload-pages-artifact` + `deploy-pages`（官方推荐）；
+- 并发控制：同一时间只允许一个部署，避免覆盖。
+
+**CI 验证**：在干净副本里模拟完整流程（创建 venv → 装依赖 → 构建），
+8.72 秒完成，零 issue。证明 workflow 在 GitHub Actions 里能正常工作。
+
+**用户操作**：推送后需要在仓库 Settings → Pages 里把 Source 设为
+"GitHub Actions"，并删掉旧域名配置（用户有多年前的自定义域名残留）。
+
+---
+
 ## v0.10.233
 
 ### 转义波浪号，避免被渲染成删除线
