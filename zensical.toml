@@ -46,6 +46,7 @@ site/
 out/
 requirements.txt
 CHANGELOG.md
+zensical.toml
 """
 
 # 仓库根 README.md 作为首页
