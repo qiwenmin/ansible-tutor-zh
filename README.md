@@ -219,3 +219,12 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 版本管理：本仓库用 git 管理，每次迭代一个提交，遵循约定式提交规范
 （feat / fix / docs / refactor / chore），迭代细节见 CHANGELOG.md。
 版本号以提交信息中的标注为准，连续不跳号（规则见 CHANGELOG 头部）。
+
+## 许可协议
+
+本教程采用 **知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）**授权。
+你可以自由共享与改编（含商业用途），但须署名并以相同协议共享衍生作品。
+
+- 简明说明（人类可读）：[LICENSE-CC-BY-SA-4.0.md](LICENSE-CC-BY-SA-4.0.md)
+- 完整法律文本：[LICENSE](LICENSE)
+- 官方页面：<https://creativecommons.org/licenses/by-sa/4.0/>
