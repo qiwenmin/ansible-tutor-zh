@@ -42,7 +42,7 @@ ansible-tutor/
 │   └── cheatsheet.md    # 30 秒速记卡（复习用）
 ├── tools/
 │   ├── validate_lab.py  # lab YAML 语法校验
-│   ├── check_links.py   # 二十项一致性检查（见下方表格）
+│   ├── check_links.py   # 二十二项一致性检查（见下方表格）
 │   └── build_site.py    # 静态站点构建（Zensical 封装）
 ├── zensical.toml        # 站点配置（导航/主题/扩展/离线化）
 └── requirements.txt     # 第三方依赖（装进项目 .venv）
@@ -77,11 +77,11 @@ python3 -m venv .venv
 
 ```bash
 .venv/bin/python tools/validate_lab.py   # lab YAML 语法校验
-.venv/bin/python tools/check_links.py    # 二十项一致性检查（见下方说明）
+.venv/bin/python tools/check_links.py    # 二十二项一致性检查（见下方说明）
 .venv/bin/python tools/build_site.py --check   # 站点严格校验（坏链接即失败）
 ```
 
-`check_links.py` 依次检查这 20 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
+`check_links.py` 依次检查这 22 类问题，任一项非 0 即以非零码退出（可直接接进 CI）：
 
 | # | 检查项 | 抓什么 |
 |---|--------|--------|
@@ -105,6 +105,8 @@ python3 -m venv .venv
 | 18 | lab 目录存在 | 除 unit-01/03 外，每个单元的 `lab/` 必须存在且非空 |
 | 19 | 下一站链接 | 每个单元 README 结尾必须有"下一站"或结业提示 |
 | 20 | lab 文件名 | 讲义里裸文件名引用（如 `` `handlers.yml` ``）必须在该单元 lab/ 下真实存在 |
+| 21 | 站点答案渲染 | 构建产物里每个单元的 `<details>` 必须解析成 `<ol>`/`<ul>`（防 md_in_html 配置回退） |
+| 22 | 站点目录链接 | 构建产物里不允许纯目录链接（防 file:// 打开需二次点击） |
 
 接入 CI 的形态（任选其一即可，两个工具都很轻）：
 

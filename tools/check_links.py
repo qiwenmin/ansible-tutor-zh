@@ -557,9 +557,72 @@ for f in file_targets:
         print(f"UNKNOWN LAB FILE {rel}: `{m}` 在本单元 lab/ 下不存在")
         file_problems += 1
 print(f"lab filename check done, problems={file_problems}")
+# ===========================================================================
+# 21. 参考答案的 details 必须能被解析成列表（用户视角验收）
+# ===========================================================================
+# 背景：v0.10.227 用户反馈"多题答案显示在一行"。根因是 Zensical 的
+# markdown_extensions 配置会覆盖默认扩展列表，md_in_html 没显式声明时
+# <details markdown="block"> 内部不解析。这类问题构建不报错、链接检查也全绿，
+# 只有看渲染结果才发现——所以固化成检查：站点产物里每个单元的
+# <details> 段必须含 <ol>/<ul>，且不得残留原样的 "N. " 行首文本。
+# 注意：本检查针对**构建产物** site/，site/ 不存在时跳过（没构建就没得查）。
+def _read(fp):
+    try:
+        with open(fp, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+details_problems = 0
+site_dir = os.path.join(root, "site")
+if os.path.isdir(site_dir):
+    for root_dir, _dirs, files in os.walk(site_dir):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            fp = os.path.join(root_dir, fn)
+            txt = _read(fp)
+            i = txt.find("<details")
+            if i < 0:
+                continue
+            j = txt.find("</details>", i)
+            seg = txt[i:j] if j > 0 else txt[i:]
+            has_list = "<ol>" in seg or "<ul>" in seg
+            raw = re.search(r"\n\d+\.\s", seg)
+            if not has_list or raw:
+                details_problems += 1
+                print(f"DETAILS: {os.path.relpath(fp, root)} 的参考答案未解析成列表"
+                      f"（list={has_list} raw={bool(raw)}）——检查 zensical.toml 的 "
+                      f"markdown_extensions 是否显式声明了 md_in_html")
+else:
+    print("DETAILS: skipped（site/ 不存在，先跑 tools/build_site.py）")
+print(f"details render check done, problems={details_problems}")
+
+# ===========================================================================
+# 22. 站点里不允许出现纯目录链接（file:// 打开要能一次点到页面）
+# ===========================================================================
+# 背景：v0.10.227 用户反馈 file:// 打开时点链接只进目录、要再点一次
+# index.html。根因是 use_directory_urls 默认为 true。设为 false 后
+# 链接显式指向 index.html。本检查防止有人改回 true 或新页面引入目录链接。
+dirlink_problems = 0
+if os.path.isdir(site_dir):
+    for root_dir, _dirs, files in os.walk(site_dir):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            fp = os.path.join(root_dir, fn)
+            txt = _read(fp)
+            for m in re.finditer(r'(?:href|src)="(\.\.?/[^"#]*)"', txt):
+                if m.group(1).endswith("/"):
+                    dirlink_problems += 1
+                    print(f"DIRLINK: {os.path.relpath(fp, root)} 含纯目录链接 "
+                          f"{m.group(1)}——检查 zensical.toml 的 use_directory_urls")
+print(f"directory link check done, problems={dirlink_problems}")
+
 sys.exit(1 if (problems or yaml_problems or sh_problems or field_problems
                or meta_problems or num_problems or play_problems
                or path_problems or ref_problems or xref_problems
                or fence_problems or lang_problems or pit_problems
                or count_problems or ans_problems or tab_problems
-               or labdir_problems or end_problems or file_problems) else 0)
+               or labdir_problems or end_problems or file_problems
+               or details_problems or dirlink_problems) else 0)
